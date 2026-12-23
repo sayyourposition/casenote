@@ -20,10 +20,12 @@ label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);bo
 .sync{display:flex;justify-content:space-between;align-items:center;gap:8px}.sync button{font-size:14px;padding:4px 10px;white-space:nowrap}
 .gone{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.gone button{white-space:nowrap}
 section{margin-top:24px;border-top:3px solid var(--sky)}section h2{margin:10px 0 4px}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 4px}.item b{overflow-wrap:anywhere}.gone .item{border:0}#vbody h2{overflow-wrap:anywhere}
+.foot{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+.find input{flex:1;width:auto;min-width:0}.find button{white-space:nowrap;padding:10px 24px}
 </style></head><body><main>
 <div class="top"><h1>비정상상황 사례노트</h1><button id="theme"></button></div>
 <div class="warn">학습 참고용입니다. 실제 적용은 최신 POM, FOM, MEL 등을 따르세요.</div>
-<div class="row"><input id="q" type="search" placeholder="검색어 입력"></div>
+<form id="sform" class="row find"><input id="q" type="search" enterkeyhint="search" placeholder="검색어 입력"><button class="main">검색</button></form>
 <div class="row"><select id="fp"></select><select id="fs"></select><select id="fm"></select></div>
 <div class="row acts"><button class="main" id="add">새 보고서</button><button id="favbtn">★ 즐겨찾기</button><button id="exp">내보내기</button><button id="imp">가져오기</button><input id="file" type="file" accept=".txt,.json" hidden></div>
 <div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
@@ -57,11 +59,12 @@ const opts=(a,v,first)=>`<option value="">${first}</option>`+a.map(x=>`<option${
 $('fp').innerHTML=opts(P,'','모든 비행단계');$('fs').innerHTML=opts(S,'','모든 계통');
 const ym=m=>m?`${m.slice(0,4)}년 ${+m.slice(5,7)}월`:'';
 const item=(r,full)=>`<button class="item" data-v="${esc(r.id)}"><b>${favs.has(r.id)?'★ ':''}${esc(r.title)}</b><small>${esc((full?[ym(r.month),r.phase,sys(r),r.author||'작성자 미상',day(r.created||r.updated)+' 작성']:[r.author||'작성자 미상',day(r.created||r.updated)+' 작성']).filter(Boolean).join(', '))}</small></button>`;
-let viewId='';
+let viewId='',applied={q:'',p:'',s:'',m:''};
 function renderView(){
  const r=data.find(x=>x.id===viewId);if(!r){$('view').close();return}
- const meta=[['발생 월',ym(r.month)],['비행단계',r.phase],['계통',sys(r)],['작성자',r.author||'미상'],['작성일',day(r.created||r.updated)],[r.deleted?'삭제일':'수정일',day(r.updated)]].filter(x=>x[1]);
- $('vbody').innerHTML=`<h2>${esc(r.title)}</h2><small>${meta.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${sec(r,['body','fix','ref','lesson'])}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div>`;
+ const meta=[['발생 월',ym(r.month)],['비행단계',r.phase],['계통',sys(r)]].filter(x=>x[1]);
+ const foot=[['작성자',r.author||'미상'],['작성일',day(r.created||r.updated)],[r.deleted?'삭제일':'수정일',day(r.updated)]];
+ $('vbody').innerHTML=`<h2>${esc(r.title)}</h2><small>${meta.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${sec(r,['body','fix','ref','lesson'])}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div><small class="foot">${foot.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>`;
 }
 function show(id){viewId=id;renderView();$('view').showModal();$('view').scrollTop=0}
 function renderFav(){
@@ -70,15 +73,15 @@ function renderFav(){
 function render(){
  if($('favdlg').open)renderFav();
  if($('view').open)renderView();
- const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),p=$('fp').value,s=$('fs').value;
+ const words=applied.q.toLowerCase().split(/\s+/).filter(Boolean),p=applied.p,s=applied.s;
  const all=data.filter(r=>!r.deleted).sort((a,b)=>b.updated-a.updated),cur=$('fm').value,cnt={};
  all.forEach(r=>{const k=r.month||'none';cnt[k]=(cnt[k]||0)+1});
  if(cur&&!cnt[cur])cnt[cur]=0;
  $('fm').innerHTML='<option value="">모든 월</option>'+Object.keys(cnt).sort().reverse().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${k==='none'?'월 미지정':esc(ym(k))} (${cnt[k]}건)</option>`).join('');
- const m=$('fm').value,searching=words.length||p||s||m;
+ const m=applied.m,searching=words.length||p||s||m;
  const hit=searching?all.filter(r=>(!p||r.phase===p)&&(!s||sys(r)===s)&&(!m||(r.month||'none')===m)&&(!words.length||words.some(w=>[...F.map(f=>r[f[0]]),sys(r),r.author].join(' ').toLowerCase().includes(w)))):[];
  $('count').textContent=searching?`${hit.length}건 / 전체 ${all.length}건`:'';
- $('list').innerHTML=hit.map(r=>item(r,true)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색어를 입력하거나 조건을 선택하면 여기에 표시됩니다.'}</p>`;
+ $('list').innerHTML=hit.map(r=>item(r,true)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색어를 입력하거나 조건을 선택한 뒤 검색을 누르세요.'}</p>`;
  $('recent').innerHTML=(showAll?all:all.slice(0,5)).map(r=>item(r)).join('')||'<p>‘새 보고서’를 눌러 첫 사례를 입력하세요.</p>';
  $('more').hidden=all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':`전체 보고서 보기 (${all.length}건)`;
  const gone=data.filter(r=>r.deleted&&r.title).sort((a,b)=>b.updated-a.updated);
@@ -93,7 +96,7 @@ function edit(r={}){
   connect().then(()=>{if(me.id&&$('login').open){$('login').close();edit()}}).catch(()=>note('서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.'));
   return}
  const author=r.id?r.author||'':me.id;
- $('form').innerHTML=`<div class="bar"><b>${r.id?'보고서 수정':'새 보고서'}</b><button type="button" id="x" aria-label="닫기">✕</button></div><div class="warn">편명, 편조 등 개인 신상이 특정될 수 있는 정보는 제외하고 작성해주세요.</div>`+F.map(([k,n,t])=>`<label>${n}${Array.isArray(t)?`<select name="${k}">${opts(t,k==='system'?sys(r):r[k],'선택 안 함')}</select>`:t===0?`<textarea name="${k}" rows="4">${esc(r[k])}</textarea>`:`<input name="${k}" type="${k==='month'?'month':'text'}" value="${esc(k==='month'&&!r.id?new Date().toLocaleDateString('sv').slice(0,7):r[k])}"${k==='title'?' required':''}>`}</label>`).join('')+`<p>작성자: ${esc(author||'미상')}</p>`+'<div class="row"><button class="main" value="ok">저장</button><button type="button" id="cancel">취소</button></div>';
+ $('form').innerHTML=`<div class="bar"><b>${r.id?'보고서 수정':'새 보고서'}</b><button type="button" id="x" aria-label="닫기">✕</button></div><div class="warn">편명, 편조 등 개인 신상이 특정될 수 있는 정보는 제외하고 작성해주세요.</div>`+F.map(([k,n,t])=>`<label>${n}${Array.isArray(t)?`<select name="${k}">${opts(t,k==='system'?sys(r):r[k],'선택 안 함')}</select>`:t===0?`<textarea name="${k}" rows="4">${esc(r[k])}</textarea>`:`<input name="${k}" type="${k==='month'?'month':'text'}" value="${esc(k==='month'&&!r.id?new Date().toLocaleDateString('sv').slice(0,7):r[k])}"${k==='title'?' required':''}>`}</label>`).join('')+`<small>작성자: ${esc(author||'미상')}</small>`+'<div class="row"><button class="main" value="ok">저장</button><button type="button" id="cancel">취소</button></div>';
  const snap=()=>JSON.stringify([...new FormData($('form'))]),first=snap();
  const close=()=>{if(snap()===first||confirm('저장하지 않고 닫을까요?'))$('dlg').close()};
  $('cancel').onclick=$('x').onclick=close;
@@ -120,7 +123,7 @@ let saved;try{saved=localStorage.getItem('casenote-theme')}catch(e){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('casenote-theme',t)}catch(e){}};
 $('favbtn').onclick=()=>{renderFav();$('favdlg').showModal()};$('favx').onclick=()=>$('favdlg').close();
-['q','fp','fs','fm'].forEach(i=>$(i).oninput=render);
+$('sform').onsubmit=e=>{e.preventDefault();applied={q:$('q').value,p:$('fp').value,s:$('fs').value,m:$('fm').value};$('q').blur();render()};
 $('exp').onclick=async()=>{
  const name=`사례노트_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
