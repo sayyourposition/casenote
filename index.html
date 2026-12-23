@@ -19,6 +19,7 @@ label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);bo
 .acts{display:grid;grid-template-columns:repeat(4,1fr)}.acts button{padding:10px 2px;white-space:nowrap;min-width:0}@media(max-width:420px){.acts{grid-template-columns:1fr 1fr}}
 .sync{display:flex;justify-content:space-between;align-items:center;gap:8px}.sync button{font-size:14px;padding:4px 10px;white-space:nowrap}
 .gone{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.gone button{white-space:nowrap}
+section{margin-top:24px;border-top:3px solid var(--sky)}section h2{margin:10px 0 4px}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 4px}.item b{overflow-wrap:anywhere}.gone .item{border:0}#vbody h2{overflow-wrap:anywhere}
 </style></head><body><main>
 <div class="top"><h1>비정상상황 사례노트</h1><button id="theme"></button></div>
 <div class="warn">학습 참고용입니다. 실제 적용은 최신 POM, FOM, MEL 등을 따르세요.</div>
@@ -27,8 +28,10 @@ label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);bo
 <div class="row acts"><button class="main" id="add">새 보고서</button><button id="favbtn">★ 즐겨찾기</button><button id="exp">내보내기</button><button id="imp">가져오기</button><input id="file" type="file" accept=".txt,.json" hidden></div>
 <div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
 <p id="err" class="warn" hidden></p>
-<h2 id="head"></h2><small id="count"></small><div id="list"></div><div class="row"><button id="more"></button></div><details id="trash"><summary id="trashhead"></summary><div id="trashlist"></div></details>
-<small>버전 16</small></main><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<section><h2>검색 결과</h2><small id="count"></small><div id="list"></div></section>
+<section><h2>최근 보고서</h2><div id="recent"></div><div class="row"><button id="more"></button></div></section>
+<section><h2 id="trashhead">삭제된 보고서</h2><div id="trashlist"></div><div class="row"><button id="trashmore"></button></div></section>
+<small style="text-align:right;margin-top:16px">버전 1.1</small></main><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -53,29 +56,35 @@ function save(next){if(locked)return false;try{localStorage.setItem(KEY,JSON.str
 const opts=(a,v,first)=>`<option value="">${first}</option>`+a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
 $('fp').innerHTML=opts(P,'','모든 비행단계');$('fs').innerHTML=opts(S,'','모든 계통');
 const ym=m=>m?`${m.slice(0,4)}년 ${+m.slice(5,7)}월`:'';
-const card=(r,open,brief)=>`<details data-id="${esc(r.id)}"${open.has(r.id)?' open':''}><summary>${favs.has(r.id)?'★ ':''}${esc(r.title)}<small>${esc((brief?[r.author||'작성자 미상',day(r.created||r.updated)+' 작성']:[ym(r.month),r.phase,sys(r),r.author,day(r.created||r.updated)+' 작성']).filter(Boolean).join(', '))}</small></summary>${sec(r,['body','fix','ref','lesson'])}<div class="row"><button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}</div></details>`;
+const item=(r,full)=>`<button class="item" data-v="${esc(r.id)}"><b>${favs.has(r.id)?'★ ':''}${esc(r.title)}</b><small>${esc((full?[ym(r.month),r.phase,sys(r),r.author||'작성자 미상',day(r.created||r.updated)+' 작성']:[r.author||'작성자 미상',day(r.created||r.updated)+' 작성']).filter(Boolean).join(', '))}</small></button>`;
+let viewId='';
+function renderView(){
+ const r=data.find(x=>x.id===viewId);if(!r){$('view').close();return}
+ const meta=[['발생 월',ym(r.month)],['비행단계',r.phase],['계통',sys(r)],['작성자',r.author||'미상'],['작성일',day(r.created||r.updated)],[r.deleted?'삭제일':'수정일',day(r.updated)]].filter(x=>x[1]);
+ $('vbody').innerHTML=`<h2>${esc(r.title)}</h2><small>${meta.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${sec(r,['body','fix','ref','lesson'])}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div>`;
+}
+function show(id){viewId=id;renderView();$('view').showModal();$('view').scrollTop=0}
 function renderFav(){
- const open=new Set([...document.querySelectorAll('#favlist>details[open]')].map(x=>x.dataset.id));
- $('favlist').innerHTML=data.filter(r=>!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>card(r,open)).join('')||'<p>보고서를 펼쳐 ☆ 즐겨찾기를 누르면 여기에 모입니다.</p>';
+ $('favlist').innerHTML=data.filter(r=>!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>item(r)).join('')||'<p>보고서를 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>';
 }
 function render(){
  if($('favdlg').open)renderFav();
+ if($('view').open)renderView();
  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),p=$('fp').value,s=$('fs').value;
- const all=data.filter(r=>!r.deleted),cur=$('fm').value,cnt={};
+ const all=data.filter(r=>!r.deleted).sort((a,b)=>b.updated-a.updated),cur=$('fm').value,cnt={};
  all.forEach(r=>{const k=r.month||'none';cnt[k]=(cnt[k]||0)+1});
  if(cur&&!cnt[cur])cnt[cur]=0;
  $('fm').innerHTML='<option value="">모든 월</option>'+Object.keys(cnt).sort().reverse().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${k==='none'?'월 미지정':esc(ym(k))} (${cnt[k]}건)</option>`).join('');
- const m=$('fm').value;
- const hit=all.filter(r=>(!p||r.phase===p)&&(!s||sys(r)===s)&&(!m||(r.month||'none')===m)&&(!words.length||words.some(w=>[...F.map(f=>r[f[0]]),sys(r),r.author].join(' ').toLowerCase().includes(w)))).sort((a,b)=>b.updated-a.updated);
- const home=!words.length&&!p&&!s&&!m,shown=home&&!showAll?hit.slice(0,5):hit;
- $('head').textContent=home?(showAll?'전체 보고서':'최근 보고서'):'검색 결과';
- const open=new Set([...document.querySelectorAll('#list>details[open]')].map(x=>x.dataset.id));
- $('count').textContent=`${shown.length}건 / 전체 ${all.length}건`;
- $('more').hidden=!home||all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':'전체 보고서 보기';
+ const m=$('fm').value,searching=words.length||p||s||m;
+ const hit=searching?all.filter(r=>(!p||r.phase===p)&&(!s||sys(r)===s)&&(!m||(r.month||'none')===m)&&(!words.length||words.some(w=>[...F.map(f=>r[f[0]]),sys(r),r.author].join(' ').toLowerCase().includes(w)))):[];
+ $('count').textContent=searching?`${hit.length}건 / 전체 ${all.length}건`:'';
+ $('list').innerHTML=hit.map(r=>item(r,true)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색어를 입력하거나 조건을 선택하면 여기에 표시됩니다.'}</p>`;
+ $('recent').innerHTML=(showAll?all:all.slice(0,5)).map(r=>item(r)).join('')||'<p>‘새 보고서’를 눌러 첫 사례를 입력하세요.</p>';
+ $('more').hidden=all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':`전체 보고서 보기 (${all.length}건)`;
  const gone=data.filter(r=>r.deleted&&r.title).sort((a,b)=>b.updated-a.updated);
- $('trash').hidden=!home;$('trashhead').textContent=`최근 삭제된 보고서 (${gone.length}건)`;
- $('trashlist').innerHTML=gone.map(r=>`<div class="gone"><span>${esc(r.title)}<small>${esc(r.author||'작성자 미상')}, ${day(r.updated)} 삭제</small></span>${can(r)?`<button data-r="${esc(r.id)}">복구</button>`:''}</div>`).join('')||'<p>삭제된 보고서가 없습니다.</p>';
- $('list').innerHTML=shown.map(r=>card(r,open,home&&!showAll)).join('')||`<p>${all.length?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'‘새 보고서’를 눌러 첫 사례를 입력하세요.'}</p>`;
+ $('trashhead').textContent=`삭제된 보고서 (${gone.length}건)`;
+ $('trashlist').innerHTML=(allGone?gone:gone.slice(0,5)).map(r=>`<div class="gone"><button class="item" data-v="${esc(r.id)}"><b>${esc(r.title)}</b><small>${esc(r.author||'작성자 미상')}, ${day(r.updated)} 삭제</small></button>${can(r)?`<button data-r="${esc(r.id)}">복구</button>`:''}</div>`).join('')||'<p>삭제된 보고서가 없습니다.</p>';
+ $('trashmore').hidden=gone.length<=5;$('trashmore').textContent=allGone?'최근 5건만 보기':'삭제된 보고서 모두 보기';
 }
 function edit(r={}){
  if(!r.id&&!me.id){
@@ -93,16 +102,24 @@ function edit(r={}){
  $('dlg').showModal();$('dlg').scrollTop=0;
 }
 $('add').onclick=()=>edit();
-$('list').onclick=e=>{const {e:ed,d,f}=e.target.dataset;if(f){favs.has(f)?favs.delete(f):favs.add(f);saveFav();render()}if(ed)edit(data.find(r=>r.id===ed));if(d&&confirm('이 보고서를 삭제할까요? 동기 모두에게서 삭제되며, 최근 삭제된 보고서에서 복구할 수 있습니다.'))mark(d,true)};
+function act(e){
+ const t=e.target.closest('button');if(!t)return;const {v,f,e:ed,d,r}=t.dataset;
+ if(v)show(v);
+ if(f){favs.has(f)?favs.delete(f):favs.add(f);saveFav();render()}
+ if(ed){$('view').close();edit(data.find(x=>x.id===ed))}
+ if(d&&confirm('이 보고서를 삭제할까요? 동기 모두에게서 삭제되며, 삭제된 보고서에서 복구할 수 있습니다.')){$('view').close();mark(d,true)}
+ if(r)mark(r,false);
+}
+['list','recent','trashlist','favlist','vbody'].forEach(i=>$(i).onclick=act);
+$('vx').onclick=()=>$('view').close();
 function mark(id,deleted){const r=data.find(x=>x.id===id);if(r&&can(r))save(data.map(x=>x.id===id?{...x,deleted,updated:Date.now()}:x))}
-$('trashlist').onclick=e=>{const id=e.target.dataset.r;if(id)mark(id,false)};
-let showAll=false;$('more').onclick=()=>{showAll=!showAll;render()};
+let showAll=false,allGone=false;$('more').onclick=()=>{showAll=!showAll;render()};
+$('trashmore').onclick=()=>{allGone=!allGone;render()};
 function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ 주간':'🌙 야간'}
 let saved;try{saved=localStorage.getItem('casenote-theme')}catch(e){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('casenote-theme',t)}catch(e){}};
 $('favbtn').onclick=()=>{renderFav();$('favdlg').showModal()};$('favx').onclick=()=>$('favdlg').close();
-$('favlist').onclick=e=>$('list').onclick(e);
 ['q','fp','fs','fm'].forEach(i=>$(i).oninput=render);
 $('exp').onclick=async()=>{
  const name=`사례노트_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});

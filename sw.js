@@ -1,4 +1,4 @@
-const C='casenote-16';
+const C='casenote-18';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./icon.png']))));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
