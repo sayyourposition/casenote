@@ -1,9 +1,10 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="사례노트">
+<link rel="apple-touch-icon" href="icon.png">
 <title>비정상상황 사례노트</title><style>
 :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14202e;--sub:#566577;--line:#b9e1f5;--blue:#0077b3;--on:#fff;--btn:#d94f00;--amber:#ff6a00;--sky:#3db7e4}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1621;--card:#182333;--ink:#e8eef6;--sub:#9fb0c3;--line:#33445a;--blue:#7fb2f0;--on:#0e1621;--btn:#7fb2f0;--amber:#ffb000;--sky:#33445a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1621;--card:#182333;--ink:#e8eef6;--sub:#9fb0c3;--line:#33445a;--blue:#7fb2f0;--on:#0e1621;--btn:#7fb2f0;--amber:#7fb2f0;--sky:#33445a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:760px;margin:auto;padding:16px}h1{font-size:22px;margin:0}h2{font-size:18px;margin:14px 0 4px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 12px;padding-bottom:8px;border-bottom:4px solid var(--sky)}.top button{white-space:nowrap}
 .warn{border-left:6px solid var(--amber);padding:2px 10px;color:var(--sub);font-size:14px}
@@ -14,50 +15,73 @@ details{background:var(--card);border-bottom:1px solid var(--line);padding:12px}
 small{display:block;color:var(--sub);font-weight:400}h3{font-size:14px;color:var(--blue);margin:12px 0 0}p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .bar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-1em;background:var(--bg);padding:8px 0}.bar button{min-width:44px;min-height:44px}
+[aria-pressed=true]{border:2px solid var(--amber);font-weight:700}.top h1{line-height:32px}#theme{height:32px;padding:0 10px;font-size:14px;line-height:30px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr)}.acts button{padding:10px 2px;white-space:nowrap;min-width:0}@media(max-width:420px){.acts{grid-template-columns:1fr 1fr}}
 </style></head><body><main>
 <div class="top"><h1>비정상상황 사례노트</h1><button id="theme"></button></div>
 <div class="warn">학습 참고용입니다. 실제 적용은 최신 POM, FOM, MEL 등을 따르세요.</div>
 <div class="row"><input id="q" type="search" placeholder="검색어 입력"></div>
-<div class="row"><select id="fp"></select><select id="fs"></select></div>
-<div class="row"><button class="main" id="add">새 보고서</button><button id="exp">내보내기</button><button id="imp">가져오기</button><input id="file" type="file" accept=".txt,.json" hidden></div>
+<div class="row"><select id="fp"></select><select id="fs"></select><select id="fm"></select></div>
+<div class="row acts"><button class="main" id="add">새 보고서</button><button id="favbtn">★ 즐겨찾기</button><button id="exp">내보내기</button><button id="imp">가져오기</button><input id="file" type="file" accept=".txt,.json" hidden></div>
 <h2 id="head"></h2><small id="count"></small><div id="list"></div><div class="row"><button id="more"></button></div>
-</main><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+</main><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 const KEY='casenote-v1',$=id=>document.getElementById(id);
 const P=['지상','이륙','상승','순항','강하','접근','착륙','기타'],S=['엔진','유압','전기','연료','비행조종','착륙장치','여압·공조','화재','항법·통신','객실·승객','기상','기타'];
-const F=[['title','제목'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치·해결방안',0],['ref','관련근거',0],['lesson','기타',0],['author','작성자']];
+const F=[['title','제목'],['month','발생 월'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치·해결방안',0],['ref','관련근거',0],['lesson','기타',0],['author','작성자']];
 let data=[],locked=false;
 try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))throw 0}catch(e){data=[];locked=true;alert('저장된 자료를 읽지 못해 저장을 중단합니다. 사파리 설정을 확인하세요.')}
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('casenote-fav')||'[]'))}catch(e){}
+function saveFav(){try{localStorage.setItem('casenote-fav',JSON.stringify([...favs]))}catch(e){alert('즐겨찾기를 저장하지 못했습니다.')}}
+const sec=(r,keys)=>keys.filter(k=>r[k]).map(k=>`<h3>${F.find(f=>f[0]===k)[1]}</h3><p>${esc(r[k])}</p>`).join('');
 const esc=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function save(next){if(locked)return false;try{localStorage.setItem(KEY,JSON.stringify(next));data=next;render();return true}catch(e){alert('저장하지 못했습니다. 저장 공간을 확인하세요.');return false}}
 const opts=(a,v,first)=>`<option value="">${first}</option>`+a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
 $('fp').innerHTML=opts(P,'','모든 비행단계');$('fs').innerHTML=opts(S,'','모든 계통');
+const ym=m=>m?`${m.slice(0,4)}년 ${+m.slice(5,7)}월`:'';
+const card=(r,open)=>`<details data-id="${esc(r.id)}"${open.has(r.id)?' open':''}><summary>${favs.has(r.id)?'★ ':''}${esc(r.title)}<small>${esc([ym(r.month),r.phase,r.system,r.author].filter(Boolean).join(', '))}, ${new Date(r.updated).toLocaleDateString('ko-KR')} 수정</small></summary>${sec(r,['fix','body','ref','lesson'])}<div class="row"><button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button><button data-d="${esc(r.id)}">삭제</button></div></details>`;
+function renderFav(){
+ const open=new Set([...document.querySelectorAll('#favlist>details[open]')].map(x=>x.dataset.id));
+ $('favlist').innerHTML=data.filter(r=>!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>card(r,open)).join('')||'<p>보고서를 펼쳐 ☆ 즐겨찾기를 누르면 여기에 모입니다.</p>';
+}
 function render(){
+ if($('favdlg').open)renderFav();
  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),p=$('fp').value,s=$('fs').value;
- const all=data.filter(r=>!r.deleted);
- const hit=all.filter(r=>(!p||r.phase===p)&&(!s||r.system===s)&&(!words.length||words.some(w=>F.map(f=>r[f[0]]).join(' ').toLowerCase().includes(w)))).sort((a,b)=>b.updated-a.updated);
- const home=!words.length&&!p&&!s,shown=home&&!showAll?hit.slice(0,5):hit;
+ const all=data.filter(r=>!r.deleted),cur=$('fm').value,cnt={};
+ all.forEach(r=>{const k=r.month||'none';cnt[k]=(cnt[k]||0)+1});
+ if(cur&&!cnt[cur])cnt[cur]=0;
+ $('fm').innerHTML='<option value="">모든 월</option>'+Object.keys(cnt).sort().reverse().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${k==='none'?'월 미지정':esc(ym(k))} (${cnt[k]}건)</option>`).join('');
+ const m=$('fm').value;
+ const hit=all.filter(r=>(!p||r.phase===p)&&(!s||r.system===s)&&(!m||(r.month||'none')===m)&&(!words.length||words.some(w=>F.map(f=>r[f[0]]).join(' ').toLowerCase().includes(w)))).sort((a,b)=>b.updated-a.updated);
+ const home=!words.length&&!p&&!s&&!m,shown=home&&!showAll?hit.slice(0,5):hit;
  $('head').textContent=home?(showAll?'전체 보고서':'최근 보고서'):'검색 결과';
+ const open=new Set([...document.querySelectorAll('#list>details[open]')].map(x=>x.dataset.id));
  $('count').textContent=`${shown.length}건 / 전체 ${all.length}건`;
  $('more').hidden=!home||all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':'전체 보고서 보기';
- $('list').innerHTML=shown.map(r=>`<details><summary>${esc(r.title)}<small>${esc([r.phase,r.system,r.author].filter(Boolean).join(', '))}, ${new Date(r.updated).toLocaleDateString('ko-KR')} 수정</small></summary>${['fix','body','ref','lesson'].filter(k=>r[k]).map(k=>`<h3>${F.find(f=>f[0]===k)[1]}</h3><p>${esc(r[k])}</p>`).join('')}<div class="row"><button data-e="${esc(r.id)}">수정</button><button data-d="${esc(r.id)}">삭제</button></div></details>`).join('')||`<p>${all.length?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'‘새 보고서’를 눌러 첫 사례를 입력하세요.'}</p>`;
+ $('list').innerHTML=shown.map(r=>card(r,open)).join('')||`<p>${all.length?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'‘새 보고서’를 눌러 첫 사례를 입력하세요.'}</p>`;
 }
 function edit(r={}){
- $('form').innerHTML=`<div class="bar"><b>${r.id?'보고서 수정':'새 보고서'}</b><button type="button" id="x" aria-label="닫기">✕</button></div>`+F.map(([k,n,t])=>`<label>${n}${Array.isArray(t)?`<select name="${k}">${opts(t,r[k],'선택 안 함')}</select>`:t===0?`<textarea name="${k}" rows="4">${esc(r[k])}</textarea>`:`<input name="${k}" value="${esc(r[k])}"${k==='title'?' required':''}>`}</label>`).join('')+'<div class="row"><button class="main" value="ok">저장</button><button type="button" id="cancel">취소</button></div>';
- $('cancel').onclick=$('x').onclick=()=>$('dlg').close();
+ $('form').innerHTML=`<div class="bar"><b>${r.id?'보고서 수정':'새 보고서'}</b><button type="button" id="x" aria-label="닫기">✕</button></div>`+F.map(([k,n,t])=>`<label>${n}${Array.isArray(t)?`<select name="${k}">${opts(t,r[k],'선택 안 함')}</select>`:t===0?`<textarea name="${k}" rows="4">${esc(r[k])}</textarea>`:`<input name="${k}" type="${k==='month'?'month':'text'}" value="${esc(k==='month'&&!r.id?new Date().toLocaleDateString('sv').slice(0,7):r[k])}"${k==='title'?' required':''}>`}</label>`).join('')+'<div class="row"><button class="main" value="ok">저장</button><button type="button" id="cancel">취소</button></div>';
+ const snap=()=>JSON.stringify([...new FormData($('form'))]),first=snap();
+ const close=()=>{if(snap()===first||confirm('저장하지 않고 닫을까요?'))$('dlg').close()};
+ $('cancel').onclick=$('x').onclick=close;
+ $('dlg').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
  $('form').onsubmit=e=>{e.preventDefault();const n={...Object.fromEntries(new FormData(e.target)),id:r.id||Date.now().toString(36)+Math.random().toString(36).slice(2),updated:Date.now()};if(save([...data.filter(x=>x.id!==n.id),n]))$('dlg').close()};
  $('dlg').showModal();
 }
 $('add').onclick=()=>edit();
-$('list').onclick=e=>{const {e:ed,d}=e.target.dataset;if(ed)edit(data.find(r=>r.id===ed));if(d&&confirm('이 보고서를 삭제할까요? 파일을 합치면 동기에게도 삭제가 반영됩니다.'))save(data.map(r=>r.id===d?{id:d,deleted:true,updated:Date.now()}:r))};
+$('list').onclick=e=>{const {e:ed,d,f}=e.target.dataset;if(f){favs.has(f)?favs.delete(f):favs.add(f);saveFav();render()}if(ed)edit(data.find(r=>r.id===ed));if(d&&confirm('이 보고서를 삭제할까요? 파일을 합치면 동기에게도 삭제가 반영됩니다.'))save(data.map(r=>r.id===d?{id:d,deleted:true,updated:Date.now()}:r))};
 let showAll=false;$('more').onclick=()=>{showAll=!showAll;render()};
 function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️ 주간':'🌙 야간'}
 let saved;try{saved=localStorage.getItem('casenote-theme')}catch(e){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('casenote-theme',t)}catch(e){}};
-['q','fp','fs'].forEach(i=>$(i).oninput=render);
+$('favbtn').onclick=()=>{renderFav();$('favdlg').showModal()};$('favx').onclick=()=>$('favdlg').close();
+$('favlist').onclick=e=>$('list').onclick(e);
+['q','fp','fs','fm'].forEach(i=>$(i).oninput=render);
 $('exp').onclick=async()=>{
- const name=`사례노트_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify(data)],name,{type:'text/plain'});
+ const name=`사례노트_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
 };
@@ -65,7 +89,9 @@ $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
  try{const inc=JSON.parse(await e.target.files[0].text()),m=new Map(data.map(r=>[r.id,r]));let n=0;
   if(!Array.isArray(inc))throw 0;
+  const restore=!data.length;
   for(const r of inc){if(!r||typeof r.id!=='string'||typeof r.updated!=='number')continue;const o=m.get(r.id);if(!o||r.updated>o.updated){m.set(r.id,r);n++}}
+  if(restore){for(const r of inc)if(r&&Array.isArray(r.favs))r.favs.forEach(i=>favs.add(i));saveFav()}
   if(save([...m.values()]))alert(`${n}건을 반영했습니다.`)}catch(x){alert('가져올 수 없는 파일입니다. 사례노트에서 내보낸 파일을 선택하세요.')}
  e.target.value='';
 };
