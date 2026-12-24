@@ -1,4 +1,4 @@
-const C='casenote-23',SDK='https://www.gstatic.com/firebasejs/';
+const C='casenote-24',SDK='https://www.gstatic.com/firebasejs/';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C)
  .then(c=>c.addAll(['./','./index.html','./icon.png'].map(u=>new Request(u,{cache:'reload'}))))
  .then(()=>self.skipWaiting())));

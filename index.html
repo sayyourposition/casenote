@@ -21,18 +21,32 @@ label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);bo
 section{margin-top:24px;border-top:3px solid var(--sky)}section h2{margin:10px 0 4px}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 4px}.item b{overflow-wrap:anywhere}#vbody h2{overflow-wrap:anywhere}
 .foot{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
 .find input{flex:1;width:auto;min-width:0}.find button{white-space:nowrap;padding:10px 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.tabs button{font-weight:700}.tabs [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on)}
+.two{display:grid;grid-template-columns:1fr 1fr}.apsec{border-top:1px solid var(--line);padding:10px 0}.caution{border:2px solid var(--amber);border-radius:10px;padding:10px}.sechead,.tipfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.sechead h3{margin:0;font-size:16px}.sechead button,.tipfoot button{font-size:14px;padding:4px 10px}.tip{padding:8px 0}.tipfoot strong{color:var(--amber)}#apbody h2{overflow-wrap:anywhere}
 </style></head><body><main>
-<div class="top"><h1>비정상상황 casenote</h1><button id="theme"></button></div>
+<div class="top"><h1>casenote</h1><button id="theme"></button></div>
+<div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
+<p id="err" class="warn" hidden></p>
+<nav class="tabs"><button id="tfor">FOR</button><button id="tap">AIRPORT</button></nav>
+<div id="forview">
 <div class="warn">학습 참고용입니다. 실제 적용은 최신 POM, FOM, MEL 등을 따르세요.</div>
 <form id="sform" class="row find"><input id="q" type="search" enterkeyhint="search" placeholder="검색어 입력"><button class="main">검색</button><button type="button" id="reset">초기화</button></form>
 <div class="row"><select id="fp"></select><select id="fs"></select><select id="fm"></select></div>
 <div class="row acts"><button class="main" id="add">새 보고서</button><button id="favbtn">★ 즐겨찾기</button><button id="exp">내보내기</button><button id="imp">가져오기</button><input id="file" type="file" accept=".txt,.json" hidden></div>
-<div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
-<p id="err" class="warn" hidden></p>
 <section><h2>검색 결과</h2><small id="count"></small><div id="list"></div></section>
 <section><h2>최근 보고서</h2><div id="recent"></div><div class="row"><button id="more"></button></div></section>
 <section><h2 id="trashhead">삭제된 보고서</h2><div id="trashlist"></div><div class="row"><button id="trashmore"></button></div></section>
-<small style="text-align:right;margin-top:16px">버전 1.3</small></main><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+</div>
+<div id="apview" hidden>
+<div class="warn">참고용입니다. 최신 AIP, NOTAM, 차트, 회사 자료를 우선하세요.</div>
+<form id="apform" class="row find"><input id="apq" type="search" enterkeyhint="search" placeholder="ICAO, IATA, 공항명, 내용"><button class="main">검색</button><button type="button" id="apreset">초기화</button></form>
+<div class="row"><select id="apreg"></select></div>
+<div class="row two"><button class="main" id="apadd">새 팁</button><button id="apfav">★ 즐겨찾기</button></div>
+<section><h2>검색 결과</h2><small id="apcount"></small><div id="aphit"></div></section>
+<section><h2>공항 목록</h2><div id="aplist"></div></section>
+<section><h2 id="apgonehead">삭제된 팁</h2><div id="apgone"></div><div class="row"><button id="apmore"></button></div></section>
+</div>
+<small style="text-align:right;margin-top:16px">버전 2.0</small></main><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -61,19 +75,23 @@ const item=(r,full)=>`<button class="item" data-v="${esc(r.id)}"><b>${favs.has(r
 let viewId='',applied={q:'',p:'',s:'',m:''};
 function renderView(){
  const r=data.find(x=>x.id===viewId);if(!r||r.purged){$('view').close();return}
- const meta=[['발생 월',ym(r.month)],['비행단계',r.phase],['계통',sys(r)]].filter(x=>x[1]);
+ const tip=r.type==='tip';
+ const meta=tip?[]:[['발생 월',ym(r.month)],['비행단계',r.phase],['계통',sys(r)]].filter(x=>x[1]);
  const foot=[['작성자',r.author||'미상'],['작성일',day(r.created||r.updated)],[r.deleted?'삭제일':'수정일',day(r.updated)]];
- $('vbody').innerHTML=`<h2>${esc(r.title)}</h2><small>${meta.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${sec(r,['body','fix','ref','lesson'])}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button><button data-p="${esc(r.id)}">완전삭제</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div><small class="foot">${foot.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>`;
+ $('vbody').innerHTML=`<h2>${esc(r.title)}</h2><small>${meta.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${tip?`<p>${esc(r.body)}</p>`:sec(r,['body','fix','ref','lesson'])}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button><button data-p="${esc(r.id)}">완전삭제</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div><small class="foot">${foot.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>`;
 }
 function show(id){viewId=id;renderView();$('view').showModal();$('view').scrollTop=0}
 function renderFav(){
- $('favlist').innerHTML=data.filter(r=>!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>item(r)).join('')||'<p>보고서를 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>';
+ $('favlist').innerHTML=$('apview').hidden?data.filter(r=>r.type!=='tip'&&!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>item(r)).join('')||'<p>보고서를 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>'
+  :airports().filter(a=>favs.has('ap:'+a.icao)).map(apItem).join('')||'<p>공항을 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>';
 }
 function render(){
+ renderAirports();
+ if($('apdlg').open)renderAp();
  if($('favdlg').open)renderFav();
  if($('view').open)renderView();
  const words=applied.q.toLowerCase().split(/\s+/).filter(Boolean),p=applied.p,s=applied.s;
- const all=data.filter(r=>!r.deleted).sort((a,b)=>b.updated-a.updated),cur=$('fm').value,cnt={};
+ const all=data.filter(r=>!r.deleted&&r.type!=='tip').sort((a,b)=>b.updated-a.updated),cur=$('fm').value,cnt={};
  all.forEach(r=>{const k=r.month||'none';cnt[k]=(cnt[k]||0)+1});
  if(cur&&!cnt[cur])cnt[cur]=0;
  $('fm').innerHTML='<option value="">모든 월</option>'+Object.keys(cnt).sort().reverse().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${k==='none'?'월 미지정':esc(ym(k))} (${cnt[k]}건)</option>`).join('');
@@ -83,7 +101,7 @@ function render(){
  $('list').innerHTML=hit.map(r=>item(r,true)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색어를 입력하거나 조건을 선택한 뒤 검색을 누르세요.'}</p>`;
  $('recent').innerHTML=(showAll?all:all.slice(0,5)).map(r=>item(r)).join('')||'<p>‘새 보고서’를 눌러 첫 사례를 입력하세요.</p>';
  $('more').hidden=all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':`전체 보고서 보기 (${all.length}건)`;
- const gone=data.filter(r=>r.deleted&&!r.purged&&r.title).sort((a,b)=>b.updated-a.updated);
+ const gone=data.filter(r=>r.type!=='tip'&&r.deleted&&!r.purged&&r.title).sort((a,b)=>b.updated-a.updated);
  $('trashhead').textContent=`삭제된 보고서 (${gone.length}건)`;
  $('trashlist').innerHTML=(allGone?gone:gone.slice(0,5)).map(r=>`<button class="item" data-v="${esc(r.id)}"><b>${esc(r.title)}</b><small>${esc(r.author||'작성자 미상')}, ${day(r.updated)} 삭제</small></button>`).join('')||'<p>삭제된 보고서가 없습니다.</p>';
  $('trashmore').hidden=gone.length<=5;$('trashmore').textContent=allGone?'최근 5건만 보기':'삭제된 보고서 모두 보기';
@@ -109,14 +127,14 @@ function act(e){
  if(p&&confirm('완전히 삭제하면 복구할 수 없습니다. 삭제할까요?')){$('view').close();purge(p)}
  if(v)show(v);
  if(f){favs.has(f)?favs.delete(f):favs.add(f);saveFav();render()}
- if(ed){$('view').close();edit(data.find(x=>x.id===ed))}
- if(d&&confirm('이 보고서를 삭제할까요? 동기 모두에게서 삭제되며, 삭제된 보고서에서 복구할 수 있습니다.')){$('view').close();mark(d,true)}
+ if(ed){$('view').close();const x=data.find(x=>x.id===ed);x&&x.type==='tip'?editTip(x):edit(x)}
+ if(d&&confirm('삭제할까요? 동기 모두에게서 삭제되며, 삭제 목록에서 복구할 수 있습니다.')){$('view').close();mark(d,true)}
  if(r){$('view').close();mark(r,false)}
 }
 function purge(id){const r=data.find(x=>x.id===id);if(!r||!r.deleted||!can(r))return;
  favs.delete(id);saveFav();save(data.map(x=>x.id===id?{id,author:r.author||'',deleted:true,purged:true,updated:Date.now()}:x))}
 $('reset').onclick=()=>{['q','fp','fs','fm'].forEach(i=>$(i).value='');applied={q:'',p:'',s:'',m:''};render()};
-['list','recent','trashlist','favlist','vbody'].forEach(i=>$(i).onclick=act);
+['list','recent','trashlist','vbody'].forEach(i=>$(i).onclick=act);
 $('vx').onclick=()=>$('view').close();
 function mark(id,deleted){const r=data.find(x=>x.id===id);if(r&&can(r))save(data.map(x=>x.id===id?{...x,deleted,updated:Date.now()}:x))}
 let showAll=false,allGone=false;$('more').onclick=()=>{showAll=!showAll;render()};
@@ -128,7 +146,7 @@ $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?
 $('favbtn').onclick=()=>{renderFav();$('favdlg').showModal()};$('favx').onclick=()=>$('favdlg').close();
 $('sform').onsubmit=e=>{e.preventDefault();applied={q:$('q').value,p:$('fp').value,s:$('fs').value,m:$('fm').value};$('q').blur();render()};
 $('exp').onclick=async()=>{
- const name=`사례노트_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});
+ const name=`casenote_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
 };
@@ -199,5 +217,97 @@ $('pwform').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target)
 addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+/* AIRPORT: 팁은 보고서와 같은 저장소에 type:'tip'으로 담아 동기화, 백업, 삭제 권한을 그대로 씁니다. */
+const SECS=['CAUTION','TAXI','DEPARTURE','ARRIVAL','ATC','PARKING / RAMP','WEATHER','ETC'];
+const REG=['국내','일본','중국·대만·홍콩','동남아','기타'];
+const AP={};
+['RKSI ICN 인천,RKSS GMP 김포,RKPC CJU 제주,RKPK PUS 김해,RKTN TAE 대구,RKTU CJJ 청주,RKJB MWX 무안,RKJJ KWJ 광주,RKNY YNY 양양,RKPU USN 울산,RKJY RSU 여수',
+ 'RJAA NRT 나리타,RJTT HND 하네다,RJBB KIX 간사이,RJGG NGO 주부,RJFF FUK 후쿠오카,RJCC CTS 신치토세,ROAH OKA 나하,RJFO OIT 오이타,RJOM MYJ 마쓰야마,RJOA HIJ 히로시마,RJFK KOJ 가고시마,RJFT KMJ 구마모토',
+ 'ZBAA PEK 베이징 서우두,ZBAD PKX 베이징 다싱,ZSPD PVG 상하이 푸둥,ZSQD TAO 칭다오,ZYHB HRB 하얼빈,ZYYJ YNJ 옌지,ZJSY SYX 싼야,RCTP TPE 타이베이 타오위안,RCKH KHH 가오슝,VHHH HKG 홍콩,VMMC MFM 마카오',
+ 'RPLL MNL 마닐라,RPVM CEB 세부,RPLC CRK 클락,VTBS BKK 방콕 수완나품,VTBD DMK 방콕 돈므앙,VTCC CNX 치앙마이,VVNB HAN 하노이,VVDN DAD 다낭,VVTS SGN 호찌민,VVCR CXR 나트랑,VVPQ PQC 푸꾸옥,WSSS SIN 싱가포르,WBKK BKI 코타키나발루,VLVT VTE 비엔티안',
+ 'PGUM GUM 괌,PGSN SPN 사이판,ZMCK UBN 울란바토르'].forEach((g,i)=>g.split(',').forEach(x=>{const [c,a,...n]=x.split(' ');AP[c]={iata:a,name:n.join(' '),region:REG[i]}}));
+const tips=()=>data.filter(r=>r.type==='tip'&&!r.deleted);
+function airports(){
+ const m=new Map();
+ for(const t of tips().sort((a,b)=>b.updated-a.updated)){
+  if(!m.has(t.icao))m.set(t.icao,{icao:t.icao,iata:t.iata||'',name:t.name||'',region:t.region||'기타',tips:[]});
+  m.get(t.icao).tips.push(t);
+ }
+ return [...m.values()].sort((a,b)=>a.icao.localeCompare(b.icao));
+}
+const apName=a=>[a.icao+(a.iata?' / '+a.iata:''),a.name].filter(Boolean).join('  ');
+const apItem=a=>`<button class="item" data-a="${esc(a.icao)}"><b>${favs.has('ap:'+a.icao)?'★ ':''}${esc(apName(a))}</b><small>팁 ${a.tips.length}건${a.tips.some(t=>t.section==='CAUTION')?', CAUTION 있음':''}</small></button>`;
+let apApplied={q:'',r:''},apId='',apGone=false;
+function stale(t){const [y,m]=(t.month||new Date(t.updated).toLocaleDateString('sv')).split('-').map(Number),n=new Date();return (n.getFullYear()-y)*12+n.getMonth()+1-m>=12}
+function renderAp(){
+ const a=airports().find(x=>x.icao===apId),info=a||{icao:apId,...AP[apId]},fav=favs.has('ap:'+apId);
+ $('apbody').innerHTML=`<h2>${esc(apName(info))}</h2><div class="row"><button data-af="${esc(apId)}">${fav?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button></div>`+SECS.map(s=>{
+  const list=a?a.tips.filter(t=>t.section===s):[];
+  return `<div class="apsec${s==='CAUTION'?' caution':''}"><div class="sechead"><h3>${s}</h3><button data-add="${s}">+ 팁</button></div>${list.map(t=>`<div class="tip"><p>${esc(t.body)}</p><div class="tipfoot"><small>${esc(t.author||'미상')}${t.month?', '+ym(t.month)+' 확인':''}${stale(t)?' <strong>확인 필요</strong>':''}</small>${can(t)?`<span><button data-e="${esc(t.id)}">수정</button> <button data-d="${esc(t.id)}">삭제</button></span>`:''}</div></div>`).join('')||'<small>등록된 팁이 없습니다.</small>'}</div>`}).join('');
+}
+function openAp(icao){apId=icao;renderAp();$('apdlg').showModal();$('apdlg').scrollTop=0}
+function renderAirports(){
+ const all=airports(),words=apApplied.q.toLowerCase().split(/\s+/).filter(Boolean),r=apApplied.r,searching=words.length||r;
+ const hit=searching?all.filter(a=>(!r||a.region===r)&&(!words.length||words.some(w=>[a.icao,a.iata,a.name,...a.tips.map(t=>t.body)].join(' ').toLowerCase().includes(w)))):[];
+ $('apcount').textContent=searching?`${hit.length}곳 / 전체 ${all.length}곳`:'';
+ $('aphit').innerHTML=hit.map(apItem).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'ICAO, IATA, 공항명, 팁 내용으로 검색하세요.'}</p>`;
+ $('aplist').innerHTML=REG.map(g=>{const l=all.filter(a=>a.region===g);return l.length?`<h3>${g}</h3>${l.map(apItem).join('')}`:''}).join('')||'<p>‘새 팁’을 눌러 첫 공항 정보를 입력하세요.</p>';
+ const gone=data.filter(t=>t.type==='tip'&&t.deleted&&!t.purged).sort((a,b)=>b.updated-a.updated);
+ $('apgonehead').textContent=`삭제된 팁 (${gone.length}건)`;
+ $('apgone').innerHTML=(apGone?gone:gone.slice(0,5)).map(t=>`<button class="item" data-v="${esc(t.id)}"><b>${esc(t.title)}</b><small>${esc(t.author||'작성자 미상')}, ${day(t.updated)} 삭제</small></button>`).join('')||'<p>삭제된 팁이 없습니다.</p>';
+ $('apmore').hidden=gone.length<=5;$('apmore').textContent=apGone?'최근 5건만 보기':'삭제된 팁 모두 보기';
+}
+function needLogin(then){
+ if(me.id)return false;
+ const note=t=>$('lnote').textContent=t;
+ note('작성하려면 먼저 로그인해 주세요.');$('login').showModal();
+ connect().then(()=>{if(me.id&&$('login').open){$('login').close();then()}}).catch(()=>note('서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.'));
+ return true;
+}
+function editTip(t={},preset={}){
+ if(!t.id&&needLogin(()=>editTip(t,preset)))return;
+ if(t.id&&!can(t))return;
+ const base=airports().find(a=>a.icao===preset.icao)||(preset.icao?{icao:preset.icao,...AP[preset.icao]}:{}),v={...base,section:preset.section,month:new Date().toLocaleDateString('sv').slice(0,7),...t},author=t.id?t.author||'':me.id;
+ const known=new Map([...Object.entries(AP).map(([c,x])=>[c,x]),...airports().map(a=>[a.icao,a])]);
+ $('form').innerHTML=`<div class="bar"><b>${t.id?'팁 수정':'새 팁'}</b><button type="button" id="x" aria-label="닫기">✕</button></div><div class="warn">편명, 편조 등 개인 신상이 특정될 수 있는 정보는 제외하고 작성해주세요.</div>
+ <label>ICAO 4자리 (예: RKPC)<input name="icao" list="codes" required pattern="[A-Za-z]{4}" maxlength="4" autocapitalize="characters" autocomplete="off" value="${esc(v.icao)}"></label><datalist id="codes">${[...known].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('')}</datalist>
+ <label>IATA 3자리<input name="iata" maxlength="3" autocapitalize="characters" value="${esc(v.iata)}"></label><label>공항명<input name="name" value="${esc(v.name)}"></label>
+ <label>지역<select name="region">${opts(REG,v.region,'선택 안 함')}</select></label><label>항목<select name="section" required>${opts(SECS,v.section,'선택하세요')}</select></label>
+ <label>팁<textarea name="body" rows="5" required>${esc(v.body)}</textarea></label><label>확인한 월<input name="month" type="month" value="${esc(v.month)}"></label><small>작성자: ${esc(author||'미상')}</small><div class="row"><button class="main">저장</button><button type="button" id="cancel">취소</button></div>`;
+ const f=$('form'),el=f.elements;
+ el.namedItem('icao').oninput=e=>{const x=known.get(e.target.value.toUpperCase());if(x)for(const k of ['iata','name','region'])el.namedItem(k).value=x[k]||''};
+ const snap=()=>JSON.stringify([...new FormData(f)]),first=snap();
+ const close=()=>{if(snap()===first||confirm('저장하지 않고 닫을까요?'))$('dlg').close()};
+ $('cancel').onclick=$('x').onclick=close;
+ $('dlg').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
+ f.onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(f));x.icao=x.icao.toUpperCase();x.iata=x.iata.trim().toUpperCase();x.name=x.name.trim();
+  if(!x.body.trim())return alert('팁 내용을 입력해 주세요.');
+  const n={...t,...x,type:'tip',title:`[${x.icao} ${x.section}] ${x.body.trim().slice(0,30)}`,region:x.region||'기타',author,created:t.id?t.created:Date.now(),id:t.id||Date.now().toString(36)+Math.random().toString(36).slice(2),updated:Date.now()};
+  if(save([...data.filter(r=>r.id!==n.id),n]))$('dlg').close()};
+ $('dlg').showModal();$('dlg').scrollTop=0;
+}
+function apAct(e){
+ const t=e.target.closest('button');if(!t)return;const {a,af,add}=t.dataset;
+ if(a)openAp(a);
+ else if(af){const k='ap:'+af;favs.has(k)?favs.delete(k):favs.add(k);saveFav();render()}
+ else if(add)editTip({},{icao:apId,section:add});
+ else act(e);
+}
+function tab(n){
+ const ap=n==='airport';$('forview').hidden=ap;$('apview').hidden=!ap;
+ $('tfor').setAttribute('aria-pressed',!ap);$('tap').setAttribute('aria-pressed',ap);
+ try{localStorage.setItem('casenote-tab',n)}catch(e){}
+}
+$('tfor').onclick=()=>tab('for');$('tap').onclick=()=>tab('airport');
+$('apreg').innerHTML=opts(REG,'','모든 지역');
+$('apform').onsubmit=e=>{e.preventDefault();apApplied={q:$('apq').value,r:$('apreg').value};$('apq').blur();renderAirports()};
+$('apreset').onclick=()=>{$('apq').value='';$('apreg').value='';apApplied={q:'',r:''};renderAirports()};
+$('apadd').onclick=()=>editTip();
+$('apfav').onclick=()=>$('favbtn').onclick();
+$('apmore').onclick=()=>{apGone=!apGone;renderAirports()};
+$('apx').onclick=()=>$('apdlg').close();
+['aphit','aplist','apgone','apbody','favlist'].forEach(i=>$(i).onclick=apAct);
+let lastTab;try{lastTab=localStorage.getItem('casenote-tab')}catch(e){}
+tab(lastTab==='airport'?'airport':'for');
 render();sync();
 </script></body></html>
