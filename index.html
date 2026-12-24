@@ -29,6 +29,11 @@ section{margin-top:10px}section h2{margin:5px 0 0;font-size:17px}section>p,secti
 .aphead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.aphead h2{margin:0}.aphead button{font-size:18px;font-weight:700;line-height:1.3;padding:3px 10px}
 .item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .forno{margin:10px 0;font-size:14px}.forno>div{display:flex;align-items:center;gap:8px}.forno input{width:6.5em;text-align:center;font-size:17px;letter-spacing:2px}.bad{color:#c62828;font-weight:700}#nogo{margin-top:4px;padding:5px 12px;font-size:14px}:root[data-theme=dark] .bad{color:#ff8a80}
+[hidden]{display:none!important}.pager{justify-content:center;align-items:center}.pager button:disabled{opacity:.4}.wide{width:100%}
+.apsec.caution{margin:4px -10px;padding:8px 8px 10px}
+.route,.altn{display:flex;align-items:flex-end;gap:8px}.route label,.altn label{flex:1;margin:6px 0;min-width:0}.route button,.altn button{margin-bottom:6px;white-space:nowrap}.brh{font-size:18px;margin:14px 0 2px;border-bottom:3px solid var(--sky)}
+#vbody p,#apbody .tip p,#brout .tip p{font-size:15px;line-height:1.5}
+#vbody .row button,.aphead button{font-size:14px;font-weight:400;line-height:1.6;padding:2px 10px}
 </style></head><body><main>
 <div class="top"><h1>casenote</h1><button id="theme"></button></div>
 <div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
@@ -36,10 +41,10 @@ section{margin-top:10px}section h2{margin:5px 0 0;font-size:17px}section>p,secti
 <nav class="tabs"><button id="tfor">FOR</button><button id="tap">AIRPORT</button></nav>
 <div id="forview">
 <div class="warn">학습 참고용입니다. 실제 적용은 최신 POM, FOM, MEL 등을 따르세요.</div>
-<form id="sform" class="row find"><input id="q" type="search" enterkeyhint="search" placeholder="검색어 입력"><button class="main">검색</button><button type="button" id="reset">초기화</button></form>
+<form id="sform" class="row find"><input id="q" type="search" enterkeyhint="search" placeholder="검색어 입력 (빈칸 검색 시 전체)"><button class="main">검색</button><button type="button" id="reset">초기화</button></form>
 <div class="row"><select id="fp"></select><select id="fs"></select><select id="fm"></select></div>
 <div class="row acts"><button class="main" id="add">새 보고서</button><button id="favbtn">★ 즐겨찾기</button><button id="exp">내보내기</button><button id="imp">가져오기</button><input id="file" type="file" accept=".txt,.json" hidden></div>
-<section><h2>검색 결과</h2><small id="count"></small><div id="list"></div></section>
+<section><h2>검색 결과</h2><small id="count"></small><div id="list"></div><div class="row pager" id="pager" hidden><button id="prev">이전</button><small id="pageno"></small><button id="next">다음</button></div></section>
 <section><h2>최근 보고서</h2><div id="recent"></div><div class="row"><button id="more"></button></div></section>
 <section><h2 id="edhead">수정된 보고서</h2><div id="edlist"></div><div class="row"><button id="edmore"></button></div></section>
 <section><h2 id="trashhead">삭제된 보고서</h2><div id="trashlist"></div><div class="row"><button id="trashmore"></button></div></section>
@@ -49,12 +54,13 @@ section{margin-top:10px}section h2{margin:5px 0 0;font-size:17px}section>p,secti
 <form id="apform" class="row find"><input id="apq" type="search" enterkeyhint="search" placeholder="ICAO, IATA, 공항명, 내용"><button class="main">검색</button><button type="button" id="apreset">초기화</button></form>
 <div class="row"><select id="apreg"></select></div>
 <div class="row two"><button class="main" id="apadd">새 팁</button><button id="apfav">★ 즐겨찾기</button></div>
+<div class="row"><button id="brbtn" class="wide">출·도착 브리핑</button></div>
 <section><h2>검색 결과</h2><small id="apcount"></small><div id="aphit"></div></section>
-<section><h2>공항 목록</h2><div id="aplist"></div></section>
+<section><h2 id="aplisthead">최근 업데이트</h2><div id="aplist"></div><div class="row"><button id="apall"></button></div></section>
 <section><h2 id="apedhead">수정된 팁</h2><div id="apedlist"></div><div class="row"><button id="apedmore"></button></div></section>
 <section><h2 id="apgonehead">삭제된 팁</h2><div id="apgone"></div><div class="row"><button id="apmore"></button></div></section>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.6</small></main><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.8</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -82,7 +88,7 @@ const ym=m=>m?`${m.slice(0,4)}년 ${+m.slice(5,7)}월`:'';
 const ymd=t=>{const d=new Date(t);return [d.getFullYear()%100,d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('.')};
 const by=(r,t)=>esc(`${(r.author||'미상').split('@')[0]}, ${ymd(t)}`);
 const item=r=>`<button class="item" data-v="${esc(r.id)}"><b>${favs.has(r.id)?'★ ':''}${esc(r.title)}</b><small>${by(r,r.created||r.updated)}${isDupNo(r)?' <strong class="bad">번호 중복</strong>':''}</small></button>`;
-let viewId='',applied={q:'',p:'',s:'',m:''};
+let viewId='',page=0,applied={on:false,q:'',p:'',s:'',m:''};
 function renderView(){
  const r=data.find(x=>x.id===viewId);if(!r||r.purged){$('view').close();return}
  const tip=r.type==='tip';
@@ -97,6 +103,7 @@ function renderFav(){
 }
 function render(){
  renderAirports();renderEdited();
+ if($('brdlg').open)renderBrief();
  if($('apdlg').open)renderAp();
  if($('favdlg').open)renderFav();
  if($('view').open)renderView();
@@ -105,10 +112,12 @@ function render(){
  all.forEach(r=>{const k=r.month?r.month.slice(5,7):'none';cnt[k]=(cnt[k]||0)+1});
  if(cur&&!cnt[cur])cnt[cur]=0;
  $('fm').innerHTML='<option value="">모든 월</option>'+Object.keys(cnt).sort().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${k==='none'?'월 미지정':+k+'월'} (${cnt[k]}건)</option>`).join('');
- const m=applied.m,searching=words.length||p||s||m;
+ const m=applied.m,searching=applied.on;
  const hit=searching?all.filter(r=>(!p||r.phase===p)&&(!s||sys(r)===s)&&(!m||(r.month?r.month.slice(5,7):'none')===m)&&(!words.length||words.some(w=>[...F.map(f=>r[f[0]]),sys(r),r.author,r.forNo,(r.forNo||'').replace('-','')].join(' ').toLowerCase().includes(w)))):[];
  $('count').textContent=searching?`${hit.length}건 / 전체 ${all.length}건`:'';
- $('list').innerHTML=hit.map(r=>item(r)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색어를 입력하거나 조건을 선택한 뒤 검색을 누르세요.'}</p>`;
+ const pages=Math.max(1,Math.ceil(hit.length/10));page=Math.min(Math.max(page,0),pages-1);
+ $('pager').hidden=hit.length<=10;$('pageno').textContent=`${page+1} / ${pages}`;$('prev').disabled=!page;$('next').disabled=page>=pages-1;
+ $('list').innerHTML=hit.slice(page*10,page*10+10).map(r=>item(r)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색 결과가 여기에 표시됩니다.'}</p>`;
  $('recent').innerHTML=(showAll?all:all.slice(0,5)).map(r=>item(r)).join('')||'<p>‘새 보고서’를 눌러 첫 사례를 입력하세요.</p>';
  $('more').hidden=all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':`전체 보고서 보기 (${all.length}건)`;
  const gone=data.filter(r=>r.type!=='tip'&&r.deleted&&!r.purged&&r.title).sort((a,b)=>b.updated-a.updated);
@@ -157,9 +166,11 @@ function act(e){
 }
 function purge(id){const r=data.find(x=>x.id===id);if(!r||!r.deleted||!can(r))return;
  favs.delete(id);saveFav();save(data.map(x=>x.id===id?{id,author:r.author||'',deleted:true,purged:true,updated:Date.now()}:x))}
-$('reset').onclick=()=>{['q','fp','fs','fm'].forEach(i=>$(i).value='');applied={q:'',p:'',s:'',m:''};render()};
+$('reset').onclick=()=>{['q','fp','fs','fm'].forEach(i=>$(i).value='');applied={on:false,q:'',p:'',s:'',m:''};page=0;render()};
 ['list','recent','trashlist','vbody'].forEach(i=>$(i).onclick=act);
+if(matchMedia('(max-width:500px)').matches)$('q').placeholder='검색어 (비우면 전체)';
 $('vx').onclick=()=>$('view').close();
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 function mark(id,deleted){const r=data.find(x=>x.id===id);if(r&&can(r))save(data.map(x=>x.id===id?{...x,deleted,updated:Date.now()}:x))}
 let showAll=false,allGone=false;$('more').onclick=()=>{showAll=!showAll;render()};
 $('trashmore').onclick=()=>{allGone=!allGone;render()};
@@ -168,7 +179,7 @@ let saved;try{saved=localStorage.getItem('casenote-theme')}catch(e){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('casenote-theme',t)}catch(e){}};
 $('favbtn').onclick=()=>{renderFav();$('favdlg').showModal()};$('favx').onclick=()=>$('favdlg').close();
-$('sform').onsubmit=e=>{e.preventDefault();applied={q:$('q').value,p:$('fp').value,s:$('fs').value,m:$('fm').value};$('q').blur();render()};
+$('sform').onsubmit=e=>{e.preventDefault();applied={on:true,q:$('q').value,p:$('fp').value,s:$('fs').value,m:$('fm').value};page=0;$('q').blur();render()};
 $('exp').onclick=async()=>{
  const name=`casenote_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
@@ -261,7 +272,7 @@ function airports(){
 }
 const apName=a=>[a.icao+(a.iata?' / '+a.iata:''),a.name].filter(Boolean).join('  ');
 const apItem=a=>`<button class="item" data-a="${esc(a.icao)}"><b>${favs.has('ap:'+a.icao)?'★ ':''}${esc(apName(a))}</b><small>팁 ${a.tips.length}건${a.tips.some(t=>t.section==='CAUTION')?', CAUTION 있음':''}</small></button>`;
-let apApplied={q:'',r:''},apId='',apGone=false;
+let apApplied={q:'',r:''},apId='',apGone=false,apEvery=false;
 function stale(t){const [y,m]=(t.month||new Date(t.updated).toLocaleDateString('sv')).split('-').map(Number),n=new Date();return (n.getFullYear()-y)*12+n.getMonth()+1-m>=12}
 function renderAp(){
  const a=airports().find(x=>x.icao===apId),info=a||{icao:apId,...AP[apId]},fav=favs.has('ap:'+apId);
@@ -275,7 +286,12 @@ function renderAirports(){
  const hit=searching?all.filter(a=>(!r||a.region===r)&&(!words.length||words.some(w=>[a.icao,a.iata,a.name,...a.tips.map(t=>t.body)].join(' ').toLowerCase().includes(w)))):[];
  $('apcount').textContent=searching?`${hit.length}곳 / 전체 ${all.length}곳`:'';
  $('aphit').innerHTML=hit.map(apItem).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'ICAO, IATA, 공항명, 팁 내용으로 검색하세요.'}</p>`;
- $('aplist').innerHTML=REG.map(g=>{const l=all.filter(a=>a.region===g);return l.length?`<h3>${g}</h3>${l.map(apItem).join('')}`:''}).join('')||'<p>‘새 팁’을 눌러 첫 공항 정보를 입력하세요.</p>';
+ const newest=l=>[...l].sort((a,b)=>b.tips[0].updated-a.tips[0].updated).slice(0,5);
+ $('aplisthead').textContent=apEvery?'전체 공항':'최근 업데이트';
+ $('aplist').innerHTML=!all.length?'<p>‘새 팁’을 눌러 첫 공항 정보를 입력하세요.</p>':apEvery
+  ?REG.map(g=>{const l=all.filter(a=>a.region===g);return l.length?`<h3>${g}</h3>${l.map(apItem).join('')}`:''}).join('')
+  :[['국내',all.filter(a=>a.region==='국내')],['국외',all.filter(a=>a.region!=='국내')]].map(([g,l])=>`<h3>${g}</h3>${newest(l).map(apItem).join('')||'<p>등록된 공항이 없습니다.</p>'}`).join('');
+ $('apall').hidden=!all.length;$('apall').textContent=apEvery?'최근 업데이트만 보기':`전체 공항 보기 (${all.length}곳)`;
  const gone=data.filter(t=>t.type==='tip'&&t.deleted&&!t.purged).sort((a,b)=>b.updated-a.updated);
  $('apgonehead').textContent=`삭제된 팁 (${gone.length}건)`;
  $('apgone').innerHTML=(apGone?gone:gone.slice(0,5)).map(t=>`<button class="item" data-v="${esc(t.id)}"><b>${esc(t.title)}</b><small>${by(t,t.updated)}</small></button>`).join('')||'<p>삭제된 팁이 없습니다.</p>';
@@ -330,6 +346,7 @@ $('apadd').onclick=()=>editTip();
 $('apfav').onclick=()=>$('favbtn').onclick();
 $('apmore').onclick=()=>{apGone=!apGone;renderAirports()};
 $('apx').onclick=()=>$('apdlg').close();
+$('apall').onclick=()=>{apEvery=!apEvery;renderAirports()};
 ['aphit','aplist','apgone','apbody','favlist'].forEach(i=>$(i).onclick=apAct);
 let lastTab;try{lastTab=localStorage.getItem('casenote-tab')}catch(e){}
 tab(lastTab==='airport'?'airport':'for');
@@ -398,5 +415,36 @@ function bindNo(r){
  /* 붙여넣은 8자리는 두 칸에 나눠 넣습니다. */
  a.onpaste=e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'');if(d.length===8){e.preventDefault();a.value=d.slice(0,4);b.value=d.slice(4);check()}};
 }
+/* 출·도착 브리핑: 기기에 저장된 팁만 모아 비행 순서대로 보여줍니다. 읽기 전용. */
+const BR={dep:['PARKING / RAMP','TAXI','DEPARTURE','ATC','WEATHER','ETC'],arr:['ARRIVAL','TAXI','PARKING / RAMP','ATC','WEATHER','ETC']};
+const ROLE=[['dep','출발',BR.dep],['arr','도착',BR.arr],['altn','교체',BR.arr]];
+const known=()=>new Map([...Object.entries(AP),...airports().map(a=>[a.icao,a])]);
+/* ICAO, IATA, 공항명 어느 것으로 입력해도 ICAO로 바꿉니다. */
+function findCode(v){
+ const t=v.trim(),u=t.toUpperCase();if(!t)return '';
+ const m=known();if(m.has(u))return u;
+ for(const [c,x] of m)if((x.iata&&x.iata===u)||x.name===t)return c;
+ return '';
+}
+function renderBrief(){
+ const m=known();
+ const picked=ROLE.map(([k,label,secs])=>{const raw=$('br-'+k).value,icao=findCode(raw);return {k,label,secs,raw:raw.trim(),icao}});
+ const found=picked.filter(x=>x.icao).map(x=>{const a=airports().find(y=>y.icao===x.icao);return {...x,tips:a?a.tips:[],info:a||{icao:x.icao,...m.get(x.icao)}}});
+ const bad=picked.filter(x=>x.raw&&!x.icao).map(x=>`<p class="bad">${x.label} 공항 ‘${esc(x.raw)}’을(를) 찾지 못했습니다. ICAO 4자리를 확인해 주세요.</p>`).join('');
+ const tip=t=>`<div class="tip"><p>${esc(t.body)}</p><div class="tipfoot"><small>${esc(t.author||'미상')}${t.month?', '+ym(t.month)+' 확인':''}${stale(t)?' <strong>확인 필요</strong>':''}</small></div></div>`;
+ if(!found.length){$('brout').innerHTML=bad||'<p>출발 공항과 도착 공항을 입력하세요. 교체 공항은 선택입니다.</p>';return}
+ $('brout').innerHTML=bad+`<div class="apsec caution"><div class="sechead"><h3>CAUTION</h3></div>${found.map(x=>{const l=x.tips.filter(t=>t.section==='CAUTION');return `<b>${x.label} ${esc(x.icao)}</b>${l.map(tip).join('')||'<p><small>등록된 내용 없음</small></p>'}`}).join('')}</div>`
+  +found.map(x=>`<h2 class="brh">${x.label}  ${esc(apName(x.info))}</h2>`+(x.secs.map(s=>{const l=x.tips.filter(t=>t.section===s);return l.length?`<div class="apsec"><div class="sechead"><h3>${s}</h3></div>${l.map(tip).join('')}</div>`:''}).join('')||'<p><small>등록된 팁이 없습니다.</small></p>')).join('');
+}
+function saveBrief(){try{localStorage.setItem('casenote-brief',JSON.stringify(ROLE.map(([k])=>$('br-'+k).value)))}catch(e){}}
+$('brbtn').onclick=()=>{
+ $('brcodes').innerHTML=[...known()].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('');
+ renderBrief();$('brdlg').showModal();$('brdlg').scrollTop=0;
+};
+try{const l=JSON.parse(localStorage.getItem('casenote-brief')||'[]');ROLE.forEach(([k],i)=>$('br-'+k).value=l[i]||'')}catch(e){}
+for(const [k] of ROLE)$('br-'+k).oninput=()=>{saveBrief();renderBrief()};
+$('brswap').onclick=()=>{const a=$('br-dep'),b=$('br-arr');[a.value,b.value]=[b.value,a.value];saveBrief();renderBrief()};
+$('brclear').onclick=()=>{ROLE.forEach(([k])=>$('br-'+k).value='');saveBrief();renderBrief()};
+$('brx').onclick=()=>$('brdlg').close();
 render();sync();
 </script></body></html>
