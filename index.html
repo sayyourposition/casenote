@@ -21,7 +21,7 @@ label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);bo
 section{margin-top:24px;border-top:3px solid var(--sky)}section h2{margin:10px 0 4px}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 4px}.item b{overflow-wrap:anywhere}#vbody h2{overflow-wrap:anywhere}
 .foot{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
 .find input{flex:1;width:auto;min-width:0}.find button{white-space:nowrap;padding:10px 18px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.tabs button{font-weight:700}.tabs [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on)}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}.tabs button{font-weight:700}.tabs [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on)}
 .two{display:grid;grid-template-columns:1fr 1fr}.apsec{border-top:1px solid var(--line);padding:10px 0}.caution{border:2px solid var(--amber);border-radius:10px;padding:10px}.sechead,.tipfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.sechead h3{margin:0;font-size:16px}.sechead button{font-size:14px;padding:4px 10px}.tipfoot small{font-size:12px}.tipfoot span{white-space:nowrap}.tipfoot button{font-size:12px;line-height:1.4;padding:2px 8px;border-radius:6px;color:var(--sub)}.tip{padding:8px 0}.tipfoot strong{color:var(--amber)}#apbody h2{overflow-wrap:anywhere}
 .log{padding:4px 0;border:0;background:none}.log summary{font-size:12px;font-weight:400;color:var(--sub)}.log small,.log p{font-size:13px}.entry{padding:6px 0;border-bottom:1px solid var(--line)}.log button{font-size:12px;padding:2px 8px;margin-top:6px}
 section{margin-top:10px}section h2{margin:5px 0 0;font-size:17px}section>p,section div>p{margin:4px 0;font-size:15px}section h3{margin:4px 0 0}section .row{margin:5px 0 0}section .row button{padding:5px 12px;font-size:15px}.item{padding:6px 4px;line-height:1.4}.item small{font-size:13px}
@@ -37,12 +37,14 @@ section{margin-top:10px}section h2{margin:5px 0 0;font-size:17px}section>p,secti
 input,select,textarea{font-size:max(16px,1em)}
 #brdlg[open]{margin:12px auto auto;height:calc(100% - 24px);max-height:calc(100% - 24px)}
 dialog{overscroll-behavior:contain}
+#toolq{display:block;resize:vertical;margin:10px 0 2px}.three{display:grid;grid-template-columns:repeat(3,1fr)}.three button{padding:10px 2px;white-space:nowrap}
+.term{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}.term p{font-size:16px}.term small{font-size:12px}.term a{color:var(--blue)}.thead{display:flex;justify-content:space-between;align-items:center;gap:8px}.thead b{font-size:18px;overflow-wrap:anywhere}.thead button{padding:0 10px;min-width:44px;min-height:36px}.term>button,.chips button{font-size:13px;padding:2px 10px;margin:4px 0}.chips{display:flex;gap:6px;flex-wrap:wrap}.unk{border-style:dashed}.raw{font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--sub);white-space:pre-wrap}.kv{display:flex;gap:10px;font-size:15px;padding:2px 0}.kv b{flex:0 0 auto;min-width:4.5em}.kv span{min-width:0;overflow-wrap:anywhere}.qpart{display:flex;gap:10px;border-top:1px solid var(--line);padding:6px 0;align-items:center}.qpart>b{flex:0 0 2.6em;text-align:center;font-size:18px;color:var(--amber)}.qpart>div{min-width:0}.qpart span{display:block}.qpart small{margin:0}.note{color:var(--sub)}.en{font-weight:700;color:var(--blue)}.sub h3 small{display:inline}
 body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 </style></head><body><main>
 <div class="top"><h1>casenote</h1><button id="theme"></button></div>
 <div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
 <p id="err" class="warn" hidden></p>
-<nav class="tabs"><button id="tfor">FOR</button><button id="tap">AIRPORT</button></nav>
+<nav class="tabs"><button id="tfor">FOR</button><button id="tap">AIRPORT</button><button id="ttool">TOOL</button></nav>
 <div id="forview">
 <div class="warn">학습 참고용입니다. 실제 적용은 최신 POM, FOM, MEL 등을 따르세요.</div>
 <form id="sform" class="row find"><input id="q" type="search" enterkeyhint="search" placeholder="검색어 입력 (빈칸 검색 시 전체)"><button class="main">검색</button><button type="button" id="reset">초기화</button></form>
@@ -64,7 +66,18 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 <section><h2 id="apedhead">수정된 팁</h2><div id="apedlist"></div><div class="row"><button id="apedmore"></button></div></section>
 <section><h2 id="apgonehead">삭제된 팁</h2><div id="apgone"></div><div class="row"><button id="apmore"></button></div></section>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.12</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<div id="toolview" hidden>
+<div class="warn">참고용입니다. 최신 AIP, NOTAM, 회사 자료를 최우선으로 적용하세요.</div>
+<textarea id="toolq" rows="2" placeholder="약어·코드·FPL 입력" aria-label="약어·코드·FPL 입력" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></textarea><small>예) U/S · QMRLC · B1C1D1 · FPL 전문 붙여넣기</small>
+<div class="row three"><button id="toolreset">초기화</button><button class="main" id="tmadd">새 용어 추가</button><button id="tmfav">★ 즐겨찾기</button></div>
+<div id="toolout" aria-live="polite"></div>
+<section><h2 id="tmhead">직접 추가한 용어</h2><div id="tmlist"></div><div class="row"><button id="tmmore"></button></div></section>
+<section id="tmgonesec"><h2 id="tmgonehead">삭제된 용어</h2><div id="tmgone"></div><div class="row"><button id="tmgmore"></button></div></section>
+<details class="log"><summary>출처와 주의사항</summary><p>기본 용어는 읽기 전용이며 2026-12-26에 아래 공개 자료와 대조했습니다. ICAO 원문(Doc 8400, 4444)은 직접 대조하지 않았습니다. 영어 풀이는 표준 용어로 정리한 것이며 자료의 문장과 글자 그대로 같지 않을 수 있습니다. 한국어 뜻은 앱에서 옮긴 것입니다.</p><p>· NOTAM 약어: 말레이시아 AIP GEN 2.2 (2026-08-11판)
+· Q코드: FAA NOTAM Order 부록 B
+· FPL: FAA AIM 부록 4</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
+</div>
+<small style="text-align:right;margin-top:16px">버전 2.16</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -95,6 +108,7 @@ const item=r=>`<button class="item" data-v="${esc(r.id)}"><b>${favs.has(r.id)?'�
 let viewId='',page=0,applied={on:false,q:'',p:'',s:'',m:''};
 function renderView(){
  const r=data.find(x=>x.id===viewId);if(!r||r.purged){$('view').close();return}
+ if(r.type==='term'){$('vbody').innerHTML=`<h2>${esc(r.code)}</h2><small>분류: ${esc(r.cat)}${r.src?'<br>근거: '+esc(r.src):''}</small><h3>뜻</h3><p>${esc(r.mean)}</p>${r.note?`<h3>메모</h3><p>${esc(r.note)}</p>`:''}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button><button data-p="${esc(r.id)}">완전삭제</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div><small class="foot">작성자: ${esc(r.author||'미상')}<br>작성일: ${day(r.created||r.updated)}<br>${r.deleted?'삭제일':'수정일'}: ${day(r.updated)}</small>${logView(r)}`;return}
  const tip=r.type==='tip';
  const meta=tip?[]:[['번호',r.forNo?'FOR-'+r.forNo+(isDupNo(r)?' (중복)':''):''],['발생 월',ym(r.month)],['비행단계',r.phase],['계통',sys(r)]].filter(x=>x[1]);
  const foot=[['작성자',r.author||'미상'],['작성일',day(r.created||r.updated)],[r.deleted?'삭제일':'수정일',day(r.updated)]];
@@ -102,17 +116,18 @@ function renderView(){
 }
 function show(id){viewId=id;renderView();$('view').showModal();$('view').scrollTop=0}
 function renderFav(){
- $('favlist').innerHTML=$('apview').hidden?data.filter(r=>r.type!=='tip'&&!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>item(r)).join('')||'<p>보고서를 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>'
+ if(!$('toolview').hidden){$('favlist').innerHTML=favTerms()||'<p>용어의 ☆를 누르면 여기에 모입니다.</p>';return}
+ $('favlist').innerHTML=$('apview').hidden?data.filter(r=>!r.type&&!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>item(r)).join('')||'<p>보고서를 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>'
   :airports().filter(a=>favs.has('ap:'+a.icao)).map(apItem).join('')||'<p>공항을 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>';
 }
 function render(){
- renderAirports();renderEdited();
+ renderAirports();renderEdited();renderTool();
  if($('brdlg').open)renderBrief();
  if($('apdlg').open)renderAp();
  if($('favdlg').open)renderFav();
  if($('view').open)renderView();
  const words=applied.q.toLowerCase().split(/\s+/).filter(Boolean),p=applied.p,s=applied.s;
- const all=data.filter(r=>!r.deleted&&r.type!=='tip').sort((a,b)=>b.updated-a.updated),cur=$('fm').value,cnt={};
+ const all=data.filter(r=>!r.deleted&&!r.type).sort((a,b)=>b.updated-a.updated),cur=$('fm').value,cnt={};
  all.forEach(r=>{const k=r.month?r.month.slice(5,7):'none';cnt[k]=(cnt[k]||0)+1});
  if(cur&&!cnt[cur])cnt[cur]=0;
  $('fm').innerHTML='<option value="">모든 월</option>'+Object.keys(cnt).sort().map(k=>`<option value="${esc(k)}"${k===cur?' selected':''}>${k==='none'?'월 미지정':+k+'월'} (${cnt[k]}건)</option>`).join('');
@@ -124,7 +139,7 @@ function render(){
  $('list').innerHTML=hit.slice(page*10,page*10+10).map(r=>item(r)).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'검색 결과가 여기에 표시됩니다.'}</p>`;
  $('recent').innerHTML=(showAll?all:all.slice(0,5)).map(r=>item(r)).join('')||'<p>‘새 보고서’를 눌러 첫 사례를 입력하세요.</p>';
  $('more').hidden=all.length<=5;$('more').textContent=showAll?'최근 5건만 보기':`전체 보고서 보기 (${all.length}건)`;
- const gone=data.filter(r=>r.type!=='tip'&&r.deleted&&!r.purged&&r.title).sort((a,b)=>b.updated-a.updated);
+ const gone=data.filter(r=>!r.type&&r.deleted&&!r.purged&&r.title).sort((a,b)=>b.updated-a.updated);
  $('trashhead').textContent=`삭제된 보고서 (${gone.length}건)`;
  $('trashlist').innerHTML=(allGone?gone:gone.slice(0,5)).map(r=>`<button class="item" data-v="${esc(r.id)}"><b>${esc(r.title)}</b><small>${by(r,r.updated)}</small></button>`).join('')||'<p>삭제된 보고서가 없습니다.</p>';
  $('trashmore').hidden=gone.length<=5;$('trashmore').textContent=allGone?'최근 5건만 보기':'삭제된 보고서 모두 보기';
@@ -164,7 +179,7 @@ function act(e){
  if(p&&confirm('완전히 삭제하면 복구할 수 없습니다. 삭제할까요?')){$('view').close();purge(p)}
  if(v)show(v);
  if(f){favs.has(f)?favs.delete(f):favs.add(f);saveFav();render()}
- if(ed){$('view').close();const x=data.find(x=>x.id===ed);x&&x.type==='tip'?editTip(x):edit(x)}
+ if(ed){$('view').close();const x=data.find(x=>x.id===ed);x&&x.type==='tip'?editTip(x):x&&x.type==='term'?editTerm(x):edit(x)}
  if(d&&confirm('삭제할까요? 동기 모두에게서 삭제되며, 삭제 목록에서 복구할 수 있습니다.')){$('view').close();mark(d,true)}
  if(r){$('view').close();mark(r,false)}
 }
@@ -339,11 +354,10 @@ function apAct(e){
  else act(e);
 }
 function tab(n){
- const ap=n==='airport';$('forview').hidden=ap;$('apview').hidden=!ap;
- $('tfor').setAttribute('aria-pressed',!ap);$('tap').setAttribute('aria-pressed',ap);
+ for(const [name,view,btn] of [['for','forview','tfor'],['airport','apview','tap'],['tool','toolview','ttool']]){$(view).hidden=n!==name;$(btn).setAttribute('aria-pressed',n===name)}
  try{localStorage.setItem('casenote-tab',n)}catch(e){}
 }
-$('tfor').onclick=()=>tab('for');$('tap').onclick=()=>tab('airport');
+$('tfor').onclick=()=>tab('for');$('tap').onclick=()=>tab('airport');$('ttool').onclick=()=>tab('tool');
 $('apreg').innerHTML=opts(REG,'','모든 지역');
 $('apform').onsubmit=e=>{e.preventDefault();apApplied={q:$('apq').value,r:$('apreg').value};$('apq').blur();renderAirports()};
 $('apreset').onclick=()=>{$('apq').value='';$('apreg').value='';apApplied={q:'',r:''};renderAirports()};
@@ -354,10 +368,11 @@ $('apx').onclick=()=>$('apdlg').close();
 $('apall').onclick=()=>{apEvery=!apEvery;renderAirports()};
 ['aphit','aplist','apgone','apbody','favlist'].forEach(i=>$(i).onclick=apAct);
 let lastTab;try{lastTab=localStorage.getItem('casenote-tab')}catch(e){}
-tab(lastTab==='airport'?'airport':'for');
+tab(['airport','tool'].includes(lastTab)?lastTab:'for');
 /* 수정 기록: 누가, 언제, 무엇을 고쳤는지와 수정 전 내용을 보고서에 함께 저장합니다. */
 const TIPF=[['icao','ICAO'],['iata','IATA'],['name','공항명'],['region','지역'],['section','항목'],['body','팁'],['month','확인한 월']];
-const fieldsOf=r=>r.type==='tip'?TIPF:[['forNo','번호'],...F];
+const TERMF=[['code','약어·코드'],['cat','분류'],['mean','뜻'],['note','메모'],['src','근거']];
+const fieldsOf=r=>r.type==='term'?TERMF:r.type==='tip'?TIPF:[['forNo','번호'],...F];
 const val=(r,k)=>String((k==='system'?sys(r):r[k])||'');
 const shown=(k,v)=>k==='forNo'&&v?'FOR-'+v:v;
 function logged(old,next){
@@ -367,7 +382,7 @@ function logged(old,next){
 const when=t=>new Date(t).toLocaleString('ko-KR',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const names=(r,e)=>e.ch.map(c=>(fieldsOf(r).find(f=>f[0]===c.k)||[c.k,c.k])[1]).join(', ');
 const logView=r=>r.log&&r.log.length?`<details class="log"><summary>수정 기록 ${Math.min(r.log.length,10)}건</summary>${r.log.slice(-10).reverse().map(e=>`<div class="entry"><small>${esc(e.by)}, ${when(e.at)}, ${esc(names(r,e))} 수정</small>${e.ch.map(c=>`<small>수정 전 ${esc((fieldsOf(r).find(f=>f[0]===c.k)||[c.k,c.k])[1])}</small><p>${esc(shown(c.k,c.from))||'(없음)'}</p>`).join('')}</div>`).join('')}${me.admin?`<button data-clear="${esc(r.id)}">기록 지우기</button>`:''}</details>`:'';
-const edited=tip=>data.filter(r=>(r.type==='tip')===tip&&!r.deleted&&r.log&&r.log.length).sort((a,b)=>b.log[b.log.length-1].at-a.log[a.log.length-1].at);
+const edited=tip=>data.filter(r=>(tip?r.type==='tip':!r.type)&&!r.deleted&&r.log&&r.log.length).sort((a,b)=>b.log[b.log.length-1].at-a.log[a.log.length-1].at);
 const editedItem=r=>{const e=r.log[r.log.length-1],tip=r.type==='tip';return `<button class="item" ${tip?`data-a="${esc(r.icao)}"`:`data-v="${esc(r.id)}"`}><b>${esc(r.title)}</b><small>${esc(e.by)}, ${ymd(e.at)}</small></button>`};
 let edAll=false,apEdAll=false;
 function renderEdited(){
@@ -381,8 +396,8 @@ function clearLog(id){const r=data.find(x=>x.id===id);if(r&&me.admin&&confirm('�
 $('edmore').onclick=()=>{edAll=!edAll;renderEdited()};$('apedmore').onclick=()=>{apEdAll=!apEdAll;renderEdited()};
 $('edlist').onclick=act;$('apedlist').onclick=apAct;
 /* FOR 고유번호: 기기 자료를 먼저 보고, 없을 때만 서버에 그 번호 하나를 조회합니다. */
-const dupIn=(list,no,self)=>list.find(x=>x.id!==self&&x.type!=='tip'&&!x.purged&&x.forNo===no);
-const isDupNo=r=>r.type!=='tip'&&!r.deleted&&!!r.forNo&&data.some(x=>x.id!==r.id&&x.type!=='tip'&&!x.deleted&&x.forNo===r.forNo);
+const dupIn=(list,no,self)=>list.find(x=>x.id!==self&&!x.type&&!x.purged&&x.forNo===no);
+const isDupNo=r=>!r.type&&!r.deleted&&!!r.forNo&&data.some(x=>x.id!==r.id&&!x.type&&!x.deleted&&x.forNo===r.forNo);
 const asked=new Map();
 async function findDup(no,self){
  const local=dupIn(data,no,self);if(local)return {r:local};
@@ -456,12 +471,12 @@ $('brx').onclick=()=>$('brdlg').close();
    저장된 보고서와 팁, 즐겨찾기, 로그인, 작성 중인 입력창은 그대로 둡니다. */
 const IDLE=36e5;let touched=0;
 const lastUse=()=>{try{return +localStorage.getItem('casenote-active')||0}catch(e){return touched}};
-function mark(){touched=Date.now();try{localStorage.setItem('casenote-active',String(touched))}catch(e){}}
+function stamp(){touched=Date.now();try{localStorage.setItem('casenote-active',String(touched))}catch(e){}}
 function resetScreen(){
  for(const i of ['view','apdlg','favdlg','brdlg'])if($(i).open)$(i).close();
- for(const i of ['q','fp','fs','fm','apq','apreg'])$(i).value='';
+ for(const i of ['q','fp','fs','fm','apq','apreg','toolq'])$(i).value='';
  applied={on:false,q:'',p:'',s:'',m:''};apApplied={q:'',r:''};page=0;
- showAll=allGone=apGone=apEvery=edAll=apEdAll=false;
+ showAll=allGone=apGone=apEvery=edAll=apEdAll=toolAll=toolGone=false;
  ROLE.forEach(([k])=>$('br-'+k).value='');try{localStorage.removeItem('casenote-brief')}catch(e){}
  render();lockY=0;scrollTo(0,0);
 }
@@ -469,12 +484,12 @@ function resetScreen(){
 function checkIdle(){
  const at=touched&&lastUse()?Math.max(touched,lastUse()):lastUse();
  if(Date.now()-at<IDLE)return false;
- resetScreen();mark();return true;
+ resetScreen();stamp();return true;
 }
-for(const t of ['pointerdown','keydown','input','scroll','wheel','touchstart'])addEventListener(t,()=>{if(Date.now()-touched>5000&&!checkIdle())mark()},{capture:true,passive:true});
+for(const t of ['pointerdown','keydown','input','scroll','wheel','touchstart'])addEventListener(t,()=>{if(Date.now()-touched>5000&&!checkIdle())stamp()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
 addEventListener('pageshow',checkIdle);
-setInterval(()=>{if(!document.hidden&&Date.now()-lastUse()>=IDLE){resetScreen();mark();sync()}},60000);
+setInterval(()=>{if(!document.hidden&&Date.now()-lastUse()>=IDLE){resetScreen();stamp();sync()}},60000);
 /* 팝업이 열려 있는 동안 뒤 화면을 고정하고, 모두 닫히면 보던 위치로 돌아갑니다. */
 let lockY=0;
 function lockPage(){
@@ -485,5 +500,1421 @@ function lockPage(){
 }
 const watch=new MutationObserver(lockPage);
 document.querySelectorAll('dialog').forEach(d=>watch.observe(d,{attributes:true,attributeFilter:['open']}));
+/* TOOL: NOTAM 약어, Q코드, ATS Flight Plan 해석. 입력 내용은 저장하거나 보내지 않습니다.
+   기본 코드는 공개 자료와 대조한 것만 넣었고, 없는 것은 추측하지 않고 미확인으로 보여줍니다. */
+const CHECKED='2026-12-26';
+const SRC={
+ ab:['말레이시아 AIP GEN 2.2 (ICAO Doc 8400 기반), 2026-08-11판','https://aip.caam.gov.my/aip/eAIP/2026-08-11/html/eAIP/WM-GEN-2.2-en-MS.html'],
+ q:['FAA NOTAM Order 부록 B, International NOTAM (Q) Codes','https://www.faa.gov/air_traffic/publications/atpubs/notam_html/appendix_b.html'],
+ fp:['FAA AIM 부록 4, International Flight Plan (ICAO Doc 4444 양식)','https://www.faa.gov/air_traffic/publications/atpubs/aim_html/appendix_4.html']};
+const table=s=>new Map(s.trim().split('\n').map(l=>{const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]}));
+const ABBR=table(`ABN|비행장 등대
+ABV|이상, 위
+ACC|지역관제소, 지역관제
+ACFT|항공기
+ACT|작동 중, 활성화, 활동
+AD|비행장
+AFIS|비행장 비행정보업무
+AFT|이후, 뒤
+AGL|지표면 위 높이
+AIP|항공정보간행물
+AIRAC|항공정보 규정·관리 (정기 개정 주기)
+AIS|항공정보업무
+ALS|진입등 시설
+ALT|고도
+AMDT|개정
+AMSL|평균해수면 위 높이
+AP|공항
+APCH|접근
+APN|계류장
+APP|접근관제소, 접근관제업무
+APRX|대략
+ARP|비행장 기준점
+ARR|도착
+ASDA|가속정지 가용거리
+ASPH|아스팔트
+ATC|항공교통관제
+ATD|실제 출발시각
+ATIS|공항정보 자동방송
+ATS|항공교통업무
+ATZ|비행장 교통구역
+AUTH|허가됨 (Authorised)
+AVBL|사용 가능
+AWY|항공로
+BA|제동 상태
+BCN|항공 등대
+BFR|이전
+BKN|구름 많음
+BLDG|건물
+BLW|이하, 아래
+BRKG|제동
+BTN|사이
+CAT|운영 등급(Category) 또는 청천난류
+CAVOK|시정·구름·기상이 기준보다 좋음
+CH|채널
+CIV|민간
+CL|중심선
+CLBR|비행검사, 교정
+CLR|허가됨, 허가
+CLSD|폐쇄
+CNL|취소
+COM|통신
+CONC|콘크리트
+COND|상태
+CONST|공사
+COORD|좌표
+CTA|관제구
+CTL|관제, 통제
+CTR|관제권
+CUST|세관
+CWY|개방구역
+D-ATIS|데이터링크 ATIS
+DA|결심고도
+DCT|직선 비행
+DEG|도
+DEP|출발
+DEST|목적 공항
+DEV|이탈, 이탈 중
+DH|결심높이
+DME|거리측정시설
+DNG|위험
+DOF|비행 일자
+DTHR|이설 시단 (Displaced threshold)
+DVOR|도플러 VOR
+EDTO|회항시간 연장운항
+EET|예상 소요시간
+EFC|추가 허가 예상시각
+ELEV|표고
+ELT|비상위치발신기
+EMERG|비상
+EOBT|예상 출발(블록아웃) 시각
+EQPT|장비
+EST|예상, 추정
+ETA|도착 예정시각
+ETD|출발 예정시각
+ETO|지점 통과 예정시각
+EXC|제외
+EXP|예상
+FAC|시설
+FAF|최종접근 픽스
+FAP|최종접근 지점
+FCST|예보
+FIC|비행정보센터
+FIR|비행정보구역
+FIS|비행정보업무
+FL|비행고도
+FLG|섬광
+FLT|비행
+FLTCK|항행시설 비행검사
+FLW|다음과 같이, 뒤따름 (Follows)
+FM|~부터
+FPL|비행계획서
+FREQ|주파수
+FRI|금요일
+FT|피트
+GBAS|지상기반 위성항법 보강
+GND|지상
+GNSS|위성항법시스템
+GP|활공로
+GPWS|지상접근경고장치
+GS|대지속도
+H24|24시간 운영
+HEL|헬리콥터
+HGT|높이
+HJ|일출부터 일몰까지
+HLDG|체공
+HN|일몰부터 일출까지
+HO|운항 요구 시 운영
+HR|시간
+HS|정기편 운항시간 중 운영
+HX|운영시간 정해지지 않음
+HZ|연무(Haze) 또는 Hz
+IAF|초기접근 픽스
+IAP|계기접근절차
+ID|식별부호
+IDENT|식별
+IFR|계기비행규칙
+ILS|계기착륙시설
+IM|내측 마커
+IMC|계기비행 기상상태
+INFO|정보
+INOP|작동 불능
+INS|관성항법장치
+INSTL|설치
+INSTR|계기
+INT|교차점
+INTL|국제
+IR|활주로 얼음
+ISA|국제표준대기
+LAT|위도
+LDA|착륙 가용거리
+LDG|착륙
+LDI|착륙방향 지시기
+LEN|길이
+LGT|등화
+LGTD|등화가 설치됨
+LIH|고광도
+LIL|저광도
+LIM|중광도
+LM|중간 로케이터
+LO|외측 로케이터
+LOC|로컬라이저
+LONG|경도
+LTD|제한됨
+LTP|착륙 시단점
+LV|약하고 방향이 일정하지 않은 바람
+MAG|자방위 기준
+MAINT|정비
+MAPT|실패접근 지점
+MAX|최대
+MCA|최저 통과고도
+MDA|최저강하고도
+MDH|최저강하높이
+MEA|최저 항로고도
+MET|기상
+MIL|군
+MNM|최저, 최소
+MOA|군 작전공역
+MOC|최저 장애물 회피간격
+MOD|보통 강도
+MSA|최저 구역고도
+NAV|항법
+NC|변화 없음
+NE|북동
+NIL|없음
+NM|해리
+NML|정상
+NOF|국제 NOTAM 취급소
+NOSIG|중요한 변화 없음
+NOTAM|항공고시보
+NOTAMC|취소 NOTAM
+NOTAMN|신규 NOTAM
+NOTAMR|대체 NOTAM
+NR|번호
+NW|북서
+O/R|요청 시
+OBS|관측
+OBST|장애물
+OCA|장애물 회피고도 또는 해양관제구
+OCH|장애물 회피높이
+OFZ|장애물 제한(자유) 구역
+OPMET|운항 기상정보
+OPN|개방, 열림
+OPR|운영자, 운영
+OPS|운항
+OVC|온흐림
+PA|정밀접근
+PALS|정밀접근 등화
+PAPI|정밀진입각지시등
+PAR|정밀접근 레이더
+PAX|승객
+PBN|성능기반항행
+PCN|포장 분류번호
+PDC|출발 전 허가
+PERM|영구
+PJE|낙하산 강하 훈련
+PN|사전 통보 필요
+PPR|사전 허가 필요
+PRKG|주기
+PROC|절차
+PROV|임시
+QFE|비행장(시단) 기압
+QFU|활주로 자방위
+QNH|평균해수면 기압 수정치
+RAG|활주로 착륙제동장치
+RAIM|수신기 자체 무결성 감시
+RCL|활주로 중심선
+RCLL|활주로 중심선등
+RDH|기준면 높이
+REDL|활주로등
+REF|참조
+REG|등록부호
+RENL|활주로 종단등
+REP|보고, 보고지점
+REQ|요청
+RESA|활주로 종단 안전구역
+RFFS|구조·소방 업무
+RMK|비고
+RNAV|지역항법
+RNP|필수항행성능
+RTE|경로
+RTHL|활주로 시단등
+RTS|운용 재개
+RTZL|접지구역등
+RVR|활주로 가시거리
+RVSM|수직분리축소 (FL290~FL410, 1000 ft)
+RWY|활주로
+RSCD|활주로 표면 상태
+SAT|토요일
+SDBY|대기
+SEC|초
+SER|업무, 제공
+SFC|지표면
+SID|표준계기출발
+SIGMET|항로상 위험기상 정보
+SKED|정기, 일정
+SNOWTAM|눈·얼음·물 등 이동지역 상태 고시
+SR|일출
+SS|일몰, 모래폭풍 (문맥 확인)
+STAR|표준계기도착
+STWL|정지로등
+SUBJ|~에 따름, 조건부
+SUN|일요일
+SWY|정지로
+TAF|공항예보
+TAS|진대기속도
+TDZ|접지구역
+TEL|전화
+TEMPO|일시적
+TFC|항공교통, 트래픽
+TGL|접지 후 이륙
+THR|활주로 시단
+THU|목요일
+TIL|~까지
+TKOF|이륙
+TMA|터미널관제구역
+TODA|이륙 가용거리
+TORA|이륙활주 가용거리
+TRA|임시 유보공역
+TRL|전이고도층
+TS|뇌우
+TUE|화요일
+TURB|난류
+TWR|비행장 관제탑
+TWY|유도로
+TXL|항공기 주기장 유도선
+U/S|사용 불가, 고장
+UA|무인항공기
+UFN|추후 통지 시까지
+UNL|무제한 (상한 없음)
+UNREL|신뢰할 수 없음
+UTC|협정세계시
+VCY|부근
+VIA|~경유
+VIS|시정
+VMC|시계비행 기상상태
+VNAV|수직항법
+VOR|초단파 전방향 무선표지
+VORTAC|VOR+TACAN
+VRB|풍향 가변
+WDI|풍향지시기
+WDSPR|광범위하게
+WED|수요일
+WEF|~부터 유효
+WI|~이내
+WID|폭
+WIE|즉시 유효
+WIP|작업 중
+WKN|약화
+WPT|지점
+WRNG|경고
+WS|윈드시어
+WX|기상`);
+const QS=table(`MA|이동지역
+MB|포장 지지강도
+MC|개방구역
+MD|활주로 공시거리
+MG|지상 유도시스템
+MH|활주로 착륙제동장치
+MK|주기장
+MM|활주로 주간 표지
+MN|계류장
+MO|스톱바
+MP|항공기 주기 위치
+MR|활주로
+MS|정지로
+MT|활주로 시단
+MU|활주로 회전구역
+MW|활주로대·갓길
+MX|유도로
+MY|고속탈출유도로
+LA|진입등 시설
+LB|비행장 등대
+LC|활주로 중심선등
+LD|착륙방향 지시등
+LE|활주로등
+LF|연쇄식 섬광등
+LG|조종사 점등 조절 등화
+LH|고광도 활주로등
+LI|활주로 종단 식별등
+LJ|활주로 정렬 지시등
+LK|진입등 CAT II 구성요소
+LL|저광도 활주로등
+LM|중광도 활주로등
+LP|PAPI
+LR|착륙지역 전체 등화
+LS|정지로등
+LT|시단등
+LU|헬기 진입각 지시등
+LV|VASI
+LW|헬기장 등화
+LX|유도로 중심선등
+LY|유도로등
+LZ|접지구역등
+FA|비행장
+FB|마찰 측정장비
+FC|운고 측정장비
+FD|주기유도장치
+FE|산소 공급
+FF|소방·구조
+FG|지상이동 통제
+FH|헬기 착륙구역
+FI|항공기 제·방빙
+FJ|윤활유 공급
+FL|착륙방향 지시기
+FM|기상업무
+FO|안개 소산 장치
+FP|헬기장
+FS|제설 장비
+FT|투과율계
+FU|연료 공급
+FW|풍향지시기
+FZ|세관·출입국
+IC|ILS
+ID|ILS DME
+IG|ILS 활공각
+II|ILS 내측 마커
+IL|ILS 로컬라이저
+IM|ILS 중간 마커
+IN|ILS 아닌 로컬라이저
+IO|ILS 외측 마커
+IS|ILS CAT I
+IT|ILS CAT II
+IU|ILS CAT III
+IW|MLS
+IX|ILS 외측 로케이터
+IY|ILS 중간 로케이터
+NA|모든 무선항행시설
+NB|NDB
+NC|DECCA
+ND|DME
+NF|팬 마커
+NL|로케이터
+NM|VOR/DME
+NN|TACAN
+NO|OMEGA
+NT|VORTAC
+NV|VOR
+GA|GNSS 비행장 운용
+GW|GNSS 광역 운용
+CA|공지통신 시설
+CB|ADS-B
+CC|ADS-C
+CD|CPDLC
+CE|항로감시레이더
+CG|지상유도착륙 (GCA)
+CL|SELCAL
+CM|지상이동 감시레이더
+CP|정밀접근레이더
+CR|정밀접근레이더 감시요소
+CS|2차감시레이더 (SSR)
+CT|터미널 감시레이더
+PA|표준계기도착 (STAR)
+PB|표준 VFR 도착
+PC|비상 대응 절차
+PD|표준계기출발 (SID)
+PE|표준 VFR 출발
+PF|흐름관리 절차
+PH|체공 절차
+PI|계기접근절차
+PK|VFR 접근절차
+PL|비행계획 처리
+PM|비행장 운영최저치
+PN|소음 운항제한
+PO|장애물 회피고도·높이
+PR|무선통신 두절 절차
+PT|전이고도·전이고도층
+PU|실패접근절차
+PX|최저 체공고도
+PZ|ADIZ 절차
+AA|최저고도
+AC|Class B·C·D·E 지표 구역
+AD|방공식별구역 (ADIZ)
+AE|관제구
+AF|비행정보구역
+AH|고고도 관제구
+AL|최저 사용 가능 비행고도
+AN|지역항법 항공로
+AO|해양관제구
+AP|보고지점
+AR|ATS 항공로
+AT|터미널관제구역
+AU|고고도 비행정보구역
+AV|고고도 조언구역
+AX|중요지점
+AZ|비행장 교통구역
+OA|항공정보업무
+OB|장애물
+OE|항공기 진입 요건
+OL|장애물 표시등
+OR|수색구조 조정본부
+RA|공역 예약
+RD|위험구역
+RM|군 작전구역
+RO|상공 통과
+RP|비행금지구역
+RR|비행제한구역
+RT|임시 제한구역
+SA|ATIS
+SB|ATS 보고취급소
+SC|지역관제소
+SE|비행정보업무
+SF|비행장 비행정보업무
+SL|흐름관리센터
+SO|해양 지역관제소
+SP|접근관제업무
+SS|비행정보업무소 (FSS)
+ST|비행장 관제탑
+SU|고고도 지역관제소
+SV|VOLMET 방송
+SY|고고도 조언업무
+WA|에어쇼
+WB|곡예비행
+WC|계류기구·연
+WD|폭발물 폭파
+WE|훈련
+WF|공중급유
+WG|글라이더 비행
+WH|발파
+WJ|표적·배너 예인
+WL|자유기구 상승
+WM|미사일·총·로켓 발사
+WP|낙하산·패러글라이딩·행글라이딩
+WR|방사성·유독 물질
+WS|가스 연소·방출
+WT|항공기 대량 이동
+WU|무인항공기
+WV|편대비행
+WW|중대한 화산활동
+WY|항공측량
+WZ|모형항공기`);
+const QC=table(`AC|정비를 위해 운용 중단
+AD|주간에만 사용 가능
+AF|비행검사 완료, 신뢰 가능
+AG|지상점검만 완료, 비행검사 대기
+AH|운영시간 변경·고시
+AK|정상 운영 재개
+AL|제한 조건부 운용
+AM|군 운항만 가능
+AN|야간에 사용 가능
+AO|운용 중
+AP|사용 가능, 사전허가 필요
+AR|요청 시 사용 가능
+AS|사용 불가
+AU|이용 불가
+AW|완전 철거·폐지
+AX|예고했던 운용 중단 취소
+CA|활성화
+CC|완료
+CD|비활성화
+CE|설치·세워짐
+CF|운용 주파수 변경
+CG|등급 하향
+CH|변경
+CI|식별부호·호출부호 변경
+CL|재정렬
+CM|이설
+CN|취소
+CO|운용 중
+CP|감소 출력으로 운용
+CR|임시 대체
+CS|설치
+CT|시험 중, 사용 금지
+HA|제동 상태 값
+HB|마찰계수 값
+HC|다져진 눈 깊이
+HD|마른 눈 깊이
+HE|물 깊이
+HF|눈·얼음 없음
+HG|제초 작업 중
+HH|위험 요인 있음
+HI|얼음 덮임
+HJ|기구 띄우기 예정
+HK|조류 이동 중
+HL|제설 완료
+HM|표지로 표시
+HN|젖은 눈·슬러시 깊이
+HO|눈에 가려 안 보임
+HP|제설 작업 중
+HQ|기구 운용 취소
+HR|고인 물
+HS|모래 살포 중
+HT|신호구역만 보고 진입
+HU|기구 띄우는 중
+HV|작업 완료
+HW|작업 중
+HX|조류 밀집
+HY|눈더미 있음
+HZ|얼어붙은 바퀴자국·요철
+LA|보조전원으로 운용
+LB|현지 기지 항공기 전용
+LC|폐쇄
+LD|안전하지 않음
+LE|보조전원 없이 운용
+LF|간섭 발생
+LG|식별부호 없이 운용
+LH|일정 중량 초과 항공기 사용 불가
+LI|IFR 운항 불가
+LK|고정등(점등 고정)으로 운용
+LL|사용 가능 길이·폭 제한
+LN|야간 운항 불가
+LP|금지
+LR|항공기는 활주로·유도로로만 이동
+LS|중단될 수 있음
+LT|제한 (대상은 E항 확인)
+LV|VFR 운항 불가
+LW|실시 예정
+LX|운용 중, 주의 필요
+XX|기타 (E항 평문 확인)`);
+const ABBR_EN=table(`ABN|Aerodrome beacon
+ABV|Above
+ACC|Area control centre / Area control
+ACFT|Aircraft
+ACT|Active / Activated / Activity
+AD|Aerodrome
+AFIS|Aerodrome flight information service
+AFT|After
+AGL|Above ground level
+AIP|Aeronautical information publication
+AIRAC|Aeronautical information regulation and control
+AIS|Aeronautical information services
+ALS|Approach lighting system
+ALT|Altitude
+AMDT|Amendment
+AMSL|Above mean sea level
+AP|Airport
+APCH|Approach
+APN|Apron
+APP|Approach control office / Approach control
+APRX|Approximate / Approximately
+ARP|Aerodrome reference point
+ARR|Arrival
+ASDA|Accelerate-stop distance available
+ASPH|Asphalt
+ATC|Air traffic control
+ATD|Actual time of departure
+ATIS|Automatic terminal information service
+ATS|Air traffic services
+ATZ|Aerodrome traffic zone
+AUTH|Authorized
+AVBL|Available
+AWY|Airway
+BA|Braking action
+BCN|Beacon
+BFR|Before
+BKN|Broken
+BLDG|Building
+BLW|Below
+BRKG|Braking
+BTN|Between
+CAT|Category / Clear air turbulence
+CAVOK|Ceiling and visibility OK
+CH|Channel
+CIV|Civil
+CL|Centre line
+CLBR|Calibration
+CLR|Cleared / Clearance
+CLSD|Closed
+CNL|Cancel / Cancelled
+COM|Communications
+CONC|Concrete
+COND|Condition
+CONST|Construction
+COORD|Coordinates
+CTA|Control area
+CTL|Control
+CTR|Control zone
+CUST|Customs
+CWY|Clearway
+D-ATIS|Data link automatic terminal information service
+DA|Decision altitude
+DCT|Direct
+DEG|Degrees
+DEP|Departure
+DEST|Destination
+DEV|Deviation / Deviating
+DH|Decision height
+DME|Distance measuring equipment
+DNG|Danger
+DOF|Date of flight
+DTHR|Displaced runway threshold
+DVOR|Doppler VOR
+EDTO|Extended diversion time operations
+EET|Estimated elapsed time
+EFC|Expect further clearance
+ELEV|Elevation
+ELT|Emergency locator transmitter
+EMERG|Emergency
+EOBT|Estimated off-block time
+EQPT|Equipment
+EST|Estimate / Estimated
+ETA|Estimated time of arrival
+ETD|Estimated time of departure
+ETO|Estimated time over significant point
+EXC|Except
+EXP|Expect / Expected
+FAC|Facilities
+FAF|Final approach fix
+FAP|Final approach point
+FCST|Forecast
+FIC|Flight information centre
+FIR|Flight information region
+FIS|Flight information service
+FL|Flight level
+FLG|Flashing
+FLT|Flight
+FLTCK|Flight check
+FLW|Follow(s) / Following
+FM|From
+FPL|Filed flight plan
+FREQ|Frequency
+FRI|Friday
+FT|Feet
+GBAS|Ground-based augmentation system
+GND|Ground
+GNSS|Global navigation satellite system
+GP|Glide path
+GPWS|Ground proximity warning system
+GS|Ground speed
+H24|Continuous day and night service
+HEL|Helicopter
+HGT|Height
+HJ|Sunrise to sunset
+HLDG|Holding
+HN|Sunset to sunrise
+HO|Service available to meet operational requirements
+HR|Hours
+HS|Service available during hours of scheduled operations
+HX|No specific working hours
+HZ|Haze / Hertz
+IAF|Initial approach fix
+IAP|Instrument approach procedure
+ID|Identifier / Identity
+IDENT|Identification
+IFR|Instrument flight rules
+ILS|Instrument landing system
+IM|Inner marker
+IMC|Instrument meteorological conditions
+INFO|Information
+INOP|Inoperative
+INS|Inertial navigation system
+INSTL|Install / Installed / Installation
+INSTR|Instrument
+INT|Intersection
+INTL|International
+IR|Ice on runway
+ISA|International standard atmosphere
+LAT|Latitude
+LDA|Landing distance available
+LDG|Landing
+LDI|Landing direction indicator
+LEN|Length
+LGT|Light / Lighting
+LGTD|Lighted
+LIH|Light intensity high
+LIL|Light intensity low
+LIM|Light intensity medium
+LM|Locator, middle
+LO|Locator, outer
+LOC|Localizer
+LONG|Longitude
+LTD|Limited
+LTP|Landing threshold point
+LV|Light and variable
+MAG|Magnetic
+MAINT|Maintenance
+MAPT|Missed approach point
+MAX|Maximum
+MCA|Minimum crossing altitude
+MDA|Minimum descent altitude
+MDH|Minimum descent height
+MEA|Minimum en-route altitude
+MET|Meteorological / Meteorology
+MIL|Military
+MNM|Minimum
+MOA|Military operating area
+MOC|Minimum obstacle clearance
+MOD|Moderate
+MSA|Minimum sector altitude
+NAV|Navigation
+NC|No change
+NE|North-east
+NIL|None / I have nothing to send
+NM|Nautical miles
+NML|Normal
+NOF|International NOTAM office
+NOSIG|No significant change
+NOTAM|Notice to air missions
+NOTAMC|Cancelling NOTAM
+NOTAMN|New NOTAM
+NOTAMR|Replacing NOTAM
+NR|Number
+NW|North-west
+O/R|On request
+OBS|Observe / Observed / Observation
+OBST|Obstacle
+OCA|Obstacle clearance altitude / Oceanic control area
+OCH|Obstacle clearance height
+OFZ|Obstacle free zone
+OPMET|Operational meteorological information
+OPN|Open / Opening / Opened
+OPR|Operator / Operate / Operative
+OPS|Operations
+OVC|Overcast
+PA|Precision approach
+PALS|Precision approach lighting system
+PAPI|Precision approach path indicator
+PAR|Precision approach radar
+PAX|Passenger(s)
+PBN|Performance-based navigation
+PCN|Pavement classification number
+PDC|Pre-departure clearance
+PERM|Permanent
+PJE|Parachute jumping exercise
+PN|Prior notice required
+PPR|Prior permission required
+PRKG|Parking
+PROC|Procedure
+PROV|Provisional
+QFE|Atmospheric pressure at aerodrome elevation / runway threshold
+QFU|Magnetic orientation of runway
+QNH|Altimeter sub-scale setting to obtain elevation when on the ground
+RAG|Runway arresting gear
+RAIM|Receiver autonomous integrity monitoring
+RCL|Runway centre line
+RCLL|Runway centre line lights
+RDH|Reference datum height
+REDL|Runway edge lights
+REF|Reference to / Refer to
+REG|Registration
+RENL|Runway end lights
+REP|Report / Reporting point
+REQ|Request / Requested
+RESA|Runway end safety area
+RFFS|Rescue and fire fighting services
+RMK|Remark
+RNAV|Area navigation
+RNP|Required navigation performance
+RSCD|Runway surface condition
+RTE|Route
+RTHL|Runway threshold lights
+RTS|Return to service
+RTZL|Runway touchdown zone lights
+RVR|Runway visual range
+RVSM|Reduced vertical separation minimum
+RWY|Runway
+SAT|Saturday
+SDBY|Stand by
+SEC|Seconds
+SER|Service / Servicing / Served
+SFC|Surface
+SID|Standard instrument departure
+SIGMET|Significant meteorological information
+SKED|Schedule / Scheduled
+SNOWTAM|Special NOTAM on surface conditions (snow, slush, ice, water)
+SR|Sunrise
+SS|Sunset / Sandstorm
+STAR|Standard instrument arrival
+STWL|Stopway lights
+SUBJ|Subject to
+SUN|Sunday
+SWY|Stopway
+TAF|Aerodrome forecast
+TAS|True airspeed
+TDZ|Touchdown zone
+TEL|Telephone
+TEMPO|Temporary / Temporarily
+TFC|Traffic
+TGL|Touch-and-go landing
+THR|Threshold
+THU|Thursday
+TIL|Until
+TKOF|Take-off
+TMA|Terminal control area
+TODA|Take-off distance available
+TORA|Take-off run available
+TRA|Temporary reserved airspace
+TRL|Transition level
+TS|Thunderstorm
+TUE|Tuesday
+TURB|Turbulence
+TWR|Aerodrome control tower
+TWY|Taxiway
+TXL|Taxilane
+U/S|Unserviceable
+UA|Unmanned aircraft
+UFN|Until further notice
+UNL|Unlimited
+UNREL|Unreliable
+UTC|Coordinated universal time
+VCY|Vicinity
+VIA|By way of
+VIS|Visibility
+VMC|Visual meteorological conditions
+VNAV|Vertical navigation
+VOR|VHF omnidirectional radio range
+VORTAC|VOR and TACAN combination
+VRB|Variable
+WDI|Wind direction indicator
+WDSPR|Widespread
+WED|Wednesday
+WEF|With effect from
+WI|Within
+WID|Width
+WIE|With immediate effect
+WIP|Work in progress
+WKN|Weakening
+WPT|Waypoint
+WRNG|Warning
+WS|Wind shear
+WX|Weather`);
+const QS_EN=table(`MA|Movement area
+MB|Bearing strength
+MC|Clearway
+MD|Declared distances
+MG|Taxiing guidance system
+MH|Runway arresting gear
+MK|Parking area
+MM|Daylight markings
+MN|Apron
+MO|Stopbar
+MP|Aircraft stands
+MR|Runway
+MS|Stopway
+MT|Threshold
+MU|Runway turning bay
+MW|Strip / Shoulder
+MX|Taxiway(s)
+MY|Rapid exit taxiway
+LA|Approach lighting system
+LB|Aerodrome beacon
+LC|Runway centre line lights
+LD|Landing direction indicator lights
+LE|Runway edge lights
+LF|Sequenced flashing lights
+LG|Pilot-controlled lighting
+LH|High intensity runway lights
+LI|Runway end identifier lights
+LJ|Runway alignment indicator lights
+LK|Category II components of approach lighting system
+LL|Low intensity runway lights
+LM|Medium intensity runway lights
+LP|Precision approach path indicator (PAPI)
+LR|All landing area lighting facilities
+LS|Stopway lights
+LT|Threshold lights
+LU|Helicopter approach path indicator
+LV|Visual approach slope indicator system
+LW|Heliport lighting
+LX|Taxiway centre line lights
+LY|Taxiway edge lights
+LZ|Runway touchdown zone lights
+FA|Aerodrome
+FB|Friction measuring device
+FC|Ceiling measurement equipment
+FD|Docking system
+FE|Oxygen
+FF|Fire fighting and rescue
+FG|Ground movement control
+FH|Helicopter alighting area
+FI|Aircraft de-icing
+FJ|Oils
+FL|Landing direction indicator
+FM|Meteorological service
+FO|Fog dispersal system
+FP|Heliport
+FS|Snow removal equipment
+FT|Transmissometer
+FU|Fuel availability
+FW|Wind direction indicator
+FZ|Customs / Immigration
+IC|Instrument landing system
+ID|DME associated with ILS
+IG|Glide path (ILS)
+II|Inner marker (ILS)
+IL|Localizer (ILS)
+IM|Middle marker (ILS)
+IN|Localizer (not associated with ILS)
+IO|Outer marker (ILS)
+IS|ILS Category I
+IT|ILS Category II
+IU|ILS Category III
+IW|Microwave landing system
+IX|Locator, outer (ILS)
+IY|Locator, middle (ILS)
+NA|All radio navigation facilities
+NB|Nondirectional radio beacon
+NC|DECCA
+ND|Distance measuring equipment
+NF|Fan marker
+NL|Locator
+NM|VOR/DME
+NN|TACAN
+NO|OMEGA
+NT|VORTAC
+NV|VOR
+GA|GNSS airfield-specific operations
+GW|GNSS area-wide operations
+CA|Air/ground facility
+CB|Automatic dependent surveillance - broadcast
+CC|Automatic dependent surveillance - contract
+CD|Controller-pilot data link communications
+CE|En-route surveillance radar
+CG|Ground controlled approach system
+CL|Selective calling system
+CM|Surface movement radar
+CP|Precision approach radar
+CR|Surveillance radar element of precision approach radar
+CS|Secondary surveillance radar
+CT|Terminal area surveillance radar
+PA|Standard instrument arrival
+PB|Standard VFR arrival
+PC|Contingency procedures
+PD|Standard instrument departure
+PE|Standard VFR departure
+PF|Flow control procedure
+PH|Holding procedure
+PI|Instrument approach procedure
+PK|VFR approach procedure
+PL|Flight plan processing
+PM|Aerodrome operating minima
+PN|Noise operating restriction
+PO|Obstacle clearance altitude and height
+PR|Radio failure procedure
+PT|Transition altitude or transition level
+PU|Missed approach procedure
+PX|Minimum holding altitude
+PZ|ADIZ procedure
+AA|Minimum altitude
+AC|Class B, C, D or E surface area
+AD|Air defence identification zone
+AE|Control area
+AF|Flight information region
+AH|Upper control area
+AL|Minimum usable flight level
+AN|Area navigation route
+AO|Oceanic control area
+AP|Reporting point
+AR|ATS route
+AT|Terminal control area
+AU|Upper flight information region
+AV|Upper advisory area
+AX|Significant point
+AZ|Aerodrome traffic zone
+OA|Aeronautical information service
+OB|Obstacle
+OE|Aircraft entry requirements
+OL|Obstacle lights
+OR|Rescue coordination centre
+RA|Airspace reservation
+RD|Danger area
+RM|Military operating area
+RO|Overflying
+RP|Prohibited area
+RR|Restricted area
+RT|Temporary restricted area
+SA|Automatic terminal information service
+SB|ATS reporting office
+SC|Area control centre
+SE|Flight information service
+SF|Aerodrome flight information service
+SL|Flow control centre
+SO|Oceanic area control centre
+SP|Approach control service
+SS|Flight service station
+ST|Aerodrome control tower
+SU|Upper area control centre
+SV|VOLMET broadcast
+SY|Upper advisory service
+WA|Air display
+WB|Aerobatics
+WC|Captive balloon or kite
+WD|Demolition of explosives
+WE|Exercises
+WF|Air refuelling
+WG|Glider flying
+WH|Blasting
+WJ|Banner / Target towing
+WL|Ascent of free balloon
+WM|Missile, gun or rocket firing
+WP|Parachute jumping, paragliding or hang gliding
+WR|Radioactive materials or toxic chemicals
+WS|Burning or blowing gas
+WT|Mass movement of aircraft
+WU|Unmanned aircraft
+WV|Formation flight
+WW|Significant volcanic activity
+WY|Aerial survey
+WZ|Model flying`);
+const QC_EN=table(`AC|Withdrawn for maintenance
+AD|Available for daylight operation
+AF|Flight checked and found reliable
+AG|Operating but ground checked only, awaiting flight check
+AH|Hours of service are now
+AK|Resumed normal operation
+AL|Operative subject to previously published limitations
+AM|Military operations only
+AN|Available for night operation
+AO|Operational
+AP|Available, prior permission required
+AR|Available on request
+AS|Unserviceable
+AU|Not available
+AW|Completely withdrawn
+AX|Previously promulgated shutdown cancelled
+CA|Activated
+CC|Completed
+CD|Deactivated
+CE|Erected
+CF|Operating frequency changed to
+CG|Downgraded to
+CH|Changed
+CI|Identification or radio call sign changed to
+CL|Realigned
+CM|Displaced
+CN|Cancelled
+CO|Operating
+CP|Operating on reduced power
+CR|Temporarily replaced by
+CS|Installed
+CT|On test, do not use
+HA|Braking action is
+HB|Friction coefficient is
+HC|Covered by compacted snow to depth of
+HD|Covered by dry snow to a depth of
+HE|Covered by water to a depth of
+HF|Totally free of snow and ice
+HG|Grass cutting in progress
+HH|Hazard due to
+HI|Covered by ice
+HJ|Launch planned
+HK|Bird migration in progress
+HL|Snow clearance completed
+HM|Marked by
+HN|Covered by wet snow or slush to a depth of
+HO|Obscured by snow
+HP|Snow clearance in progress
+HQ|Operation cancelled
+HR|Standing water
+HS|Sanding in progress
+HT|Approach according to signal area only
+HU|Launch in progress
+HV|Work completed
+HW|Work in progress
+HX|Concentration of birds
+HY|Snow banks exist
+HZ|Covered by frozen ruts and ridges
+LA|Operating on auxiliary power supply
+LB|Reserved for aircraft based therein
+LC|Closed
+LD|Unsafe
+LE|Operating without auxiliary power supply
+LF|Interference from
+LG|Operating without identification
+LH|Unserviceable for aircraft heavier than
+LI|Closed to IFR operations
+LK|Operating as a fixed light
+LL|Usable for a length and width of
+LN|Closed to all night operations
+LP|Prohibited to
+LR|Aircraft restricted to runways and taxiways
+LS|Subject to interruption
+LT|Limited to
+LV|Closed to VFR operations
+LW|Will take place
+LX|Operating but caution advised due to
+XX|Plain language`);
+const F10A=table(`N|해당 비행 경로에 필요한 통신·항법·접근 장비 없음 또는 고장
+S|표준 장비 (VHF 무선, VOR, ILS)
+A|GBAS 착륙시스템
+B|LPV (SBAS 이용 수직유도 접근)
+C|LORAN C
+D|DME
+E1|ACARS를 통한 FMC 위치보고 (WPR)
+E2|ACARS를 통한 D-FIS
+E3|ACARS를 통한 PDC
+F|ADF
+G|GNSS
+H|HF 무선전화
+I|관성항법
+J1|CPDLC ATN VDL Mode 2
+J2|CPDLC FANS 1/A HF 데이터링크
+J3|CPDLC FANS 1/A VDL Mode A
+J4|CPDLC FANS 1/A VDL Mode 2
+J5|CPDLC FANS 1/A 위성 (Inmarsat)
+J7|CPDLC FANS 1/A 위성 (Iridium)
+K|MLS
+L|ILS
+M1|ATC 위성음성 (Inmarsat)
+M3|ATC 위성음성 (Iridium)
+O|VOR
+P1|CPDLC·위성음성 RCP (예약 코드)
+R|PBN 승인 (Item 18 PBN/ 확인)
+T|TACAN
+U|UHF 무선전화
+V|VHF 무선전화
+W|RVSM 승인
+X|MNPS / NAT HLA 승인
+Y|8.33 kHz 채널 간격 VHF
+Z|기타 장비 (Item 18 COM/, NAV/, DAT/ 확인)`);
+const F10B=table(`N|감시 장비 없음 또는 고장
+A|트랜스폰더 Mode A (고도 정보 없음)
+C|트랜스폰더 Mode A와 Mode C
+E|Mode S: 항공기 식별, 기압고도, 확장 스퀴터(ADS-B)
+H|Mode S: 항공기 식별, 기압고도, 향상 감시
+I|Mode S: 항공기 식별, 기압고도 없음
+L|Mode S: 항공기 식별, 기압고도, 확장 스퀴터(ADS-B), 향상 감시
+P|Mode S: 기압고도, 항공기 식별 없음
+S|Mode S: 기압고도와 항공기 식별
+X|Mode S: 항공기 식별·기압고도 모두 없음
+B1|ADS-B Out, 1090 MHz
+B2|ADS-B Out/In, 1090 MHz
+U1|ADS-B Out, UAT
+U2|ADS-B Out/In, UAT
+V1|ADS-B Out, VDL Mode 4
+V2|ADS-B Out/In, VDL Mode 4
+D1|ADS-C (FANS 1/A)
+G1|ADS-C (ATN)`);
+const PBN=table(`A1|RNAV 10 (RNP 10)
+B1|RNAV 5, 허용된 모든 센서
+B2|RNAV 5, GNSS
+B3|RNAV 5, DME/DME
+B4|RNAV 5, VOR/DME
+B5|RNAV 5, INS 또는 IRS
+B6|RNAV 5, LORAN C
+C1|RNAV 2, 허용된 모든 센서
+C2|RNAV 2, GNSS
+C3|RNAV 2, DME/DME
+C4|RNAV 2, DME/DME/IRU
+D1|RNAV 1, 허용된 모든 센서
+D2|RNAV 1, GNSS
+D3|RNAV 1, DME/DME
+D4|RNAV 1, DME/DME/IRU
+L1|RNP 4
+O1|Basic RNP 1, 허용된 모든 센서
+O2|Basic RNP 1, GNSS
+O3|Basic RNP 1, DME/DME
+O4|Basic RNP 1, DME/DME/IRU
+S1|RNP APCH
+S2|RNP APCH, Baro-VNAV
+T1|RNP AR APCH, RF 포함 (특별 인가)
+T2|RNP AR APCH, RF 없음 (특별 인가)`);
+const STS=table(`ALTRV|고도 유보(Altitude reservation) 비행
+ATFMX|흐름관리 조치 면제
+FFR|소방 비행
+FLTCK|항행시설 비행검사
+HAZMAT|위험물 수송
+HEAD|국가원수 탑승
+HOSP|의료당국이 지정한 의료 비행
+HUM|인도적 임무
+MARSA|군이 분리 책임
+MEDEVAC|긴급 의료후송
+NONRVSM|RVSM 공역에서 운항하려는 비 RVSM 항공기
+SAR|수색·구조
+STATE|군·세관·경찰 비행`);
+const RULES=table(`I|IFR (계기비행)
+V|VFR (시계비행)
+Y|처음 IFR, 이후 비행규칙 변경
+Z|처음 VFR, 이후 비행규칙 변경`);
+const FTYPE=table(`S|정기 항공운송 (Scheduled)
+N|부정기 항공운송 (Non-scheduled)
+G|일반항공 (General aviation)
+M|군용 (Military)
+X|그 밖의 비행 (Other)`);
+const WTC=table(`J|SUPER
+H|HEAVY (최대이륙중량 136,000 kg 이상)
+M|MEDIUM (7,000 kg 초과, 136,000 kg 미만)
+L|LIGHT (7,000 kg 이하)`);
+const IND=table(`STS|특별 취급 사유
+PBN|PBN 능력
+NAV|항법 장비 추가 정보
+COM|통신 장비 추가 정보
+DAT|데이터 통신 추가 정보
+SUR|감시 장비 추가 정보
+DEP|출발 비행장 (코드가 없을 때)
+DEST|목적 비행장 (코드가 없을 때)
+DOF|비행 일자 (YYMMDD)
+REG|항공기 등록부호
+EET|FIR 경계 등까지 예상 소요시간
+SEL|SELCAL 코드
+TYP|항공기 형식 (ZZZZ일 때)
+CODE|항공기 주소 (Mode S)
+DLE|항로상 지연 지점과 시간
+OPR|운항사
+ORGN|비행계획 작성처
+PER|항공기 성능 분류
+ALTN|목적지 교체 비행장 (코드가 없을 때)
+RALT|항로상 교체 비행장
+TALT|이륙 교체 비행장
+RIF|변경 목적지까지의 경로
+RMK|비고`);
+/* [분류, 표, 출처] */
+const FPLSETS=[['FPL Item 18 PBN/',PBN],['FPL Item 10a (통신·항법·접근 장비)',F10A],['FPL Item 10b (감시 장비)',F10B],['FPL Item 18 STS/',STS],['FPL Item 8 비행규칙',RULES],['FPL Item 8 비행종류',FTYPE],['FPL Item 9 후류요란 등급',WTC],['FPL Item 18 표지',IND]];
+const terms=()=>data.filter(r=>r.type==='term'&&!r.deleted);
+const star=key=>`<button data-f="${esc(key)}" aria-label="즐겨찾기" aria-pressed="${favs.has(key)}">${favs.has(key)?'★':'☆'}</button>`;
+function basicCard(key){
+ const [,group,code]=key.split('|');let mean,src,en='';
+ if(group==='NOTAM 약어'){mean=ABBR.get(code);en=ABBR_EN.get(code);src='ab'}
+ else if(group==='Q코드 대상 (2·3번째 글자)'){mean=QS.get(code);en=QS_EN.get(code);src='q'}
+ else if(group==='Q코드 상태 (4·5번째 글자)'){mean=QC.get(code);en=QC_EN.get(code);src='q'}
+ else{const s=FPLSETS.find(x=>x[0]===group);mean=s&&s[1].get(code);src='fp'}
+ if(!mean)return '';
+ return `<div class="term"><div class="thead"><b>${esc(code)}</b>${star(key)}</div>${en?`<p class="en">${esc(en)}</p>`:''}<p>${esc(mean)}</p><small>${esc(group)} · <a href="${SRC[src][1]}" target="_blank" rel="noopener">${src==='ab'?'MY AIP GEN 2.2':src==='q'?'FAA Q-code':'FAA AIM App.4'}</a> · ${CHECKED} 대조</small></div>`;
+}
+const userCard=t=>`<div class="term"><div class="thead"><b>${esc(t.code)}</b>${star(t.id)}</div><p>${esc(t.mean)}</p>${t.note?`<p class="note">${esc(t.note)}</p>`:''}<small><strong>직접 추가</strong> · ${esc(t.cat||'기타')}${t.src?' · 근거: '+esc(t.src):' · 근거 미기재'} · ${esc(t.author||'미상')}, ${ymd(t.created||t.updated)}</small><button data-v="${esc(t.id)}">상세 · 수정</button></div>`;
+const hits=code=>{
+ const out=[];
+ if(ABBR.has(code))out.push(basicCard('tm|NOTAM 약어|'+code));
+ for(const [g,m] of FPLSETS)if(m.has(code))out.push(basicCard(`tm|${g}|${code}`));
+ for(const t of terms())if(t.code===code)out.push(userCard(t));
+ return out;
+};
+const unknown=(code,why)=>`<div class="term unk"><div class="thead"><b>${esc(code)}</b></div><p><strong>미확인</strong> ${why||'기본 자료에 없습니다. 원문과 공식 자료를 확인하세요.'}</p><button data-new="${esc(code)}">새 용어 추가</button></div>`;
+const raw=t=>`<p class="raw">${esc(t)}</p>`;
+const line=(k,v)=>`<div class="kv"><b>${esc(k)}</b><span>${v===undefined?'<strong>미확인</strong>':esc(v)}</span></div>`;
+/* 붙여 쓴 코드 나누기: 10a는 E1·J1·M1·P1, 10b는 B1·U1·V1·D1·G1처럼 숫자가 붙는 것이 있습니다. */
+const split10a=s=>s.match(/[EJMP]\d|./g)||[];
+const split10b=s=>s.match(/[BUVDG]\d|./g)||[];
+const splitPbn=s=>s.match(/[A-Z]\d|./g)||[];
+const qline=(k,v,en)=>line(k,v)+(en?`<div class="kv"><b></b><span class="en">${esc(en)}</span></div>`:'');
+const list=(codes,m)=>codes.map(c=>line(c,m.get(c))).join('');
+function equip(s){
+ const [a,b]=s.split('/');
+ return `<h3>Item 10a 통신·항법·접근 장비</h3>${list(split10a(a),F10A)}<h3>Item 10b 감시 장비</h3>${list(split10b(b||''),F10B)}`;
+}
+function qcode(q){
+ const a=q.slice(1,3),c=q.slice(3,5);
+ const get=(code,ko,en,none)=>code==='XX'?{ko:none,en:'Plain language'}:{ko:ko.get(code),en:en.get(code)};
+ const x=get(a,QS,QS_EN,'분류에 없는 대상 (E항 평문 확인)'),y=c?get(c,QC,QC_EN,'분류에 없는 상태 (E항 평문 확인)'):null;
+ const part=(code,label,body)=>`<div class="qpart"><b>${esc(code)}</b><div><small>${label}</small>${body}</div></div>`;
+ const mean=v=>v.ko?`<span class="en">${esc(v.en)}</span><span>${esc(v.ko)}</span>`:'<span><strong>미확인</strong></span>';
+ const sum=y&&x.ko&&y.ko?`<p class="en">${esc(x.en)} · ${esc(y.en)}</p><p>${esc(x.ko)} · ${esc(y.ko)}</p>`:'';
+ return `<div class="term"><div class="thead"><b>${esc(q)}</b></div>${sum}${part('Q','NOTAM Code 표시','')}${part(a,'2·3번째 글자 : 대상',mean(x))}${y?part(c,'4·5번째 글자 : 상태',mean(y)):''}<small><a href="${SRC.q[1]}" target="_blank" rel="noopener">FAA Q-code</a> · ${CHECKED} 대조 · NOTAM 원문(E항)을 함께 확인하세요.</small></div>`;
+}
+/* 두 글자만 넣으면 Q코드의 대상·상태 뜻을 각각 보여줍니다. */
+const qhalf=t=>(QS.has(t)?basicCard('tm|Q코드 대상 (2·3번째 글자)|'+t):'')+(QC.has(t)?basicCard('tm|Q코드 상태 (4·5번째 글자)|'+t):'');
+function eet(v){return v.split(/\s+/).map(x=>{const m=x.match(/^([A-Z0-9]{2,5}?)(\d{2})(\d{2})$/);return m?line(m[1],`이륙 후 ${m[2]}시간 ${m[3]}분`):line(x)}).join('')}
+function item18(text){
+ const re=new RegExp('(?:^|\\s)('+[...IND.keys()].join('|')+')\\/','g'),marks=[];let m;
+ while((m=re.exec(text))){marks.push([m[1],m.index,re.lastIndex]);if(m[1]==='RMK')break}
+ if(!marks.length)return text&&text!=='0'?raw(text):'<small>없음</small>';
+ const head=text.slice(0,marks[0][1]).trim();
+ return (head?raw(head)+'<small><strong>미확인</strong> 표지 앞의 내용</small>':'')+marks.map(([k,,from],i)=>{
+  const v=text.slice(from,i+1<marks.length?marks[i+1][1]:text.length).trim();let body=raw(v);
+  if(k==='PBN')body+=list(splitPbn(v.replace(/\s/g,'')),PBN);
+  if(k==='STS')body+=list(v.split(/\s+/),STS);
+  if(k==='EET')body+=eet(v);
+  if(k==='DOF'){const d=v.match(/^(\d\d)(\d\d)(\d\d)$/);body+=d?line('일자',`20${d[1]}년 ${+d[2]}월 ${+d[3]}일 (UTC)`):''}
+  return `<div class="sub"><h3>${k}/ <small>${esc(IND.get(k))}</small></h3>${body}</div>`;
+ }).join('');
+}
+const hm=t=>`${t.slice(0,2)}:${t.slice(2,4)}`;
+const adName=c=>AP[c]?AP[c].name:c==='ZZZZ'?'코드 없음 (Item 18 확인)':'';
+function speedLevel(s){
+ const m=s.match(/^([NK]\d{4}|M\d{3})(F\d{3}|A\d{3}|S\d{4}|M\d{4}|VFR)$/);if(!m)return '';
+ const v=m[1],l=m[2],n=x=>+x.slice(1);
+ return line('속도 '+v,v[0]==='M'?`Mach ${(n(v)/100).toFixed(2)}`:`진대기속도 ${n(v)} ${v[0]==='N'?'kt':'km/h'}`)
+  +line('고도 '+l,l==='VFR'?'VFR':l[0]==='F'?`FL${l.slice(1)}`:l[0]==='A'?`${(n(l)*100).toLocaleString()} ft`:l[0]==='S'?`${(n(l)*10).toLocaleString()} m (비행고도)`:`${(n(l)*10).toLocaleString()} m (고도)`);
+}
+function fpl(text){
+ const flat=text.toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').trim().replace(/^\(/,'').replace(/\)\s*$/,'').replace(/\s+/g,' ');
+ const p=flat.split('-');
+ if(p.length<9)return raw(text)+'<p><strong class="bad">해석하지 않았습니다.</strong> FPL 항목(-로 구분)이 모자랍니다. ‘(FPL-’부터 끝까지 전문 전체를 붙여넣어 주세요.</p>';
+ const [,i7,i8,i9,i10,i13,i15,i16]=p.map(x=>x.trim()),i18=p.slice(8).join('-').trim();
+ const box=(title,src,body)=>`<div class="term"><h3>${title}</h3>${raw(src)}${body}</div>`;
+ const bad='<small><strong class="bad">형식 확인 필요</strong> 예상한 형식과 달라 해석하지 않았습니다.</small>';
+ const a=i8.match(/^([IVYZ])([SNGMX])?$/),c=i9.match(/^(\d{1,2})?([A-Z][A-Z0-9]{1,3})\/([JHML])$/),d=i13.match(/^([A-Z]{4})(\d{4})$/),e=i16.match(/^([A-Z]{4})(\d{4})((?: [A-Z]{4}){0,2})$/);
+ const sp=i15.split(' ')[0];
+ let kst='';if(d){const h=(+d[2].slice(0,2)+9)%24;kst=`${String(h).padStart(2,'0')}:${d[2].slice(2)}`}
+ return `<details class="log"><summary>전문 원문 보기</summary>${raw(text)}</details>`
+ +box('Item 7 항공기 식별부호',i7,'')
+ +box('Item 8 비행규칙 · 종류',i8,a?line(a[1],RULES.get(a[1]))+(a[2]?line(a[2],FTYPE.get(a[2])):''):bad)
+ +box('Item 9 대수 · 형식 · 후류요란',i9,c?(c[1]?line('대수',c[1]):'')+line('형식',c[2])+line(c[3],WTC.get(c[3])):bad)
+ +box('Item 10 장비',i10,/^[A-Z0-9]+\/[A-Z0-9]+$/.test(i10)?equip(i10):bad)
+ +box('Item 13 출발 비행장 · 시각',i13,d?line(d[1],adName(d[1])||'ICAO 비행장 코드')+line('EOBT',`${hm(d[2])} UTC (한국시간 ${kst})`):bad)
+ +box('Item 15 속도 · 고도 · 경로',i15,(speedLevel(sp)||bad)+'<small>경로는 원문 그대로 확인하세요. DCT는 직선 비행입니다.</small>')
+ +box('Item 16 목적지 · 소요시간 · 교체',i16,e?line(e[1],adName(e[1])||'ICAO 비행장 코드')+line('총 예상시간',`${+e[2].slice(0,2)}시간 ${e[2].slice(2)}분`)+e[3].trim().split(' ').filter(Boolean).map(x=>line('교체 '+x,adName(x)||'ICAO 비행장 코드')).join(''):bad)
+ +box('Item 18 기타 정보',i18,item18(i18));
+}
+function token(t){
+ const q=t.match(/(?:^|\/)(Q[A-Z]{4})(?:\/|$)/);
+ const own=hits(t);
+ if(q&&!own.length)return qcode(q[1]);
+ if(own.length)return own.join('')+(q?qcode(q[1]):'');
+ if(/^[A-Z0-9]+\/[A-Z0-9]*[0-9A-Z]$/.test(t)&&t.length>4){
+  const [a,b]=t.split('/');
+  if(split10a(a).every(c=>F10A.has(c))&&split10b(b).every(c=>F10B.has(c)))return `<div class="term">${raw(t)}${equip(t)}</div>`;
+ }
+ if(/^([A-Z]\d){2,}$/.test(t)){
+  const c=splitPbn(t);
+  if(c.every(x=>PBN.has(x)||F10A.has(x)||F10B.has(x)))return c.map(x=>hits(x).join('')).join('');
+ }
+ return null;
+}
+function decode(v){
+ const s=v.trim();if(!s)return '';
+ const u=s.toUpperCase();
+ if(/^\(?\s*FPL\s*[-\u2010-\u2015]/.test(u))return fpl(s);
+ const ind=u.match(/^-?\s*([A-Z]{3,4})\//);
+ if(ind&&IND.has(ind[1]))return `<div class="term">${item18(u.replace(/^-\s*/,''))}</div>`;
+ const words=u.split(/[\s,;]+/).map(w=>w.replace(/^[().:-]+|[().:-]+$/g,'')).filter(Boolean);
+ const uniq=[...new Set(words)].slice(0,60),missed=[];
+ let out=uniq.map(w=>{let r=token(w);
+  if(uniq.length===1){if(w.length===2)r=(r||'')+qhalf(w);else if(!r&&/^Q[A-Z]{2}$/.test(w)&&QS.has(w.slice(1)))r=qcode(w);
+   /* Q를 빼고 넣은 네 글자. 일반 단어와 헷갈리지 않게 하나만 입력했을 때만 봅니다. */
+   else if(!r&&w.length===4&&(QS.has(w.slice(0,2))||w.startsWith('XX'))&&(QC.has(w.slice(2))||w.endsWith('XX')))r=`<p><small>Q를 붙여 Q${esc(w)}로 해석했습니다.</small></p>`+qcode('Q'+w)}
+  if(r)return r;if(/^\d+$/.test(w)||/^\d\d[LRC]?(\/\d\d[LRC]?)*$/.test(w))return '';missed.push(w);return ''}).join('');
+ if(uniq.length>1)out=raw(s)+out;
+ if(missed.length===1&&uniq.length===1){
+  const w=missed[0],near=w.length>1?[...new Set([...ABBR.keys(),...terms().map(t=>t.code)])].filter(k=>k.startsWith(w)).slice(0,6):[];
+  return unknown(w)+(near.length?`<p><small>${esc(w)}(으)로 시작하는 용어</small></p><div class="chips">${near.map(k=>`<button data-try="${esc(k)}">${esc(k)}</button>`).join('')}</div>`:'');
+ }
+ if(missed.length)out+=`<div class="term unk"><p><strong>미확인</strong> 아래 단어는 기본 자료에 없어 해석하지 않았습니다.</p><div class="chips">${missed.map(w=>`<button data-new="${esc(w)}">${esc(w)} 추가</button>`).join('')}</div></div>`;
+ return out;
+}
+let toolAll=false,toolGone=false;
+const termItem=r=>`<button class="item" data-v="${esc(r.id)}"><b>${favs.has(r.id)?'★ ':''}${esc(r.code)}  ${esc(r.mean)}</b><small>${esc(r.author||'미상')}, ${ymd(r.created||r.updated)}</small></button>`;
+function renderTool(){
+ $('toolout').innerHTML=decode($('toolq').value);
+ const all=terms().sort((a,b)=>b.updated-a.updated);
+ $('tmhead').textContent=`직접 추가한 용어 (${all.length}건)`;
+ $('tmlist').innerHTML=(toolAll?all:all.slice(0,5)).map(termItem).join('')||'<p>‘새 용어 추가’로 등록한 용어가 여기에 모입니다.</p>';
+ $('tmmore').hidden=all.length<=5;$('tmmore').textContent=toolAll?'최근 5건만 보기':'추가한 용어 모두 보기';
+ const gone=data.filter(r=>r.type==='term'&&r.deleted&&!r.purged).sort((a,b)=>b.updated-a.updated);
+ $('tmgonesec').hidden=!gone.length;$('tmgonehead').textContent=`삭제된 용어 (${gone.length}건)`;
+ $('tmgone').innerHTML=(toolGone?gone:gone.slice(0,5)).map(termItem).join('');
+ $('tmgmore').hidden=gone.length<=5;$('tmgmore').textContent=toolGone?'최근 5건만 보기':'삭제된 용어 모두 보기';
+}
+const favTerms=()=>[...favs].filter(k=>k.startsWith('tm|')).map(basicCard).join('')+terms().filter(t=>favs.has(t.id)).map(userCard).join('');
+const CATS=['NOTAM 약어','Q코드','FPL','기타'];
+function editTerm(t={},preset=''){
+ if(needLogin(()=>editTerm(t,preset)))return;
+ const author=t.id?t.author||'':me.id,v={code:preset,cat:/^Q[A-Z]{4}$/.test(preset)?'Q코드':'NOTAM 약어',...t};
+ $('form').innerHTML=`<div class="bar"><b>${t.id?'용어 수정':'새 용어 추가'}</b><button type="button" id="x" aria-label="닫기">✕</button></div><div class="warn">공식 자료에서 확인한 내용만 적어 주세요. 편명 등 개인 신상 정보와 자료 원문 복사는 넣지 마세요.</div>
+ <label>약어·코드<input name="code" required maxlength="20" autocapitalize="characters" autocomplete="off" value="${esc(v.code)}"></label><label>분류<select name="cat">${CATS.map(c=>`<option${c===v.cat?' selected':''}>${c}</option>`).join('')}</select></label>
+ <label>뜻<textarea name="mean" rows="3" required>${esc(v.mean)}</textarea></label><label>메모 (선택)<textarea name="note" rows="2">${esc(v.note)}</textarea></label><label>근거 자료와 기준일 (선택)<input name="src" value="${esc(v.src)}" placeholder="예) AIP ENR 1.10, 2026-11"></label><small>작성자: ${esc(author||'미상')}</small><div class="row"><button class="main">저장</button><button type="button" id="cancel">취소</button></div>`;
+ const f=$('form'),snap=()=>JSON.stringify([...new FormData(f)]),first=snap();
+ const close=()=>{if(snap()===first||confirm('저장하지 않고 닫을까요?'))$('dlg').close()};
+ $('cancel').onclick=$('x').onclick=close;
+ $('dlg').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
+ f.onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(f));x.code=x.code.trim().toUpperCase();x.mean=x.mean.trim();x.note=x.note.trim();x.src=x.src.trim();
+  if(!x.code||!x.mean)return alert('약어·코드와 뜻을 입력해 주세요.');
+  if(!t.id&&terms().some(y=>y.code===x.code&&y.cat===x.cat)&&!confirm('같은 분류에 이미 추가한 용어가 있습니다. 따로 하나 더 저장할까요?'))return;
+  const n={...t,...x,type:'term',title:`[용어] ${x.code}`,author,created:t.id?t.created:Date.now(),id:t.id||Date.now().toString(36)+Math.random().toString(36).slice(2),updated:Date.now()};
+  const out=t.id?logged(t,n):n;if(!out||save([...data.filter(r=>r.id!==n.id),out]))$('dlg').close()};
+ $('dlg').showModal();$('dlg').scrollTop=0;
+}
+function toolAct(e){
+ const t=e.target.closest('button');if(!t)return;
+ if('new' in t.dataset)editTerm({},t.dataset.new);
+ else if(t.dataset.try){$('toolq').value=t.dataset.try;renderTool()}
+ else act(e);
+}
+$('toolq').oninput=()=>renderTool();
+$('toolreset').onclick=()=>{$('toolq').value='';renderTool()};
+$('tmadd').onclick=()=>editTerm({},/^\s*[A-Za-z0-9/]{1,20}\s*$/.test($('toolq').value)?$('toolq').value.trim().toUpperCase():'');
+$('tmfav').onclick=()=>$('favbtn').onclick();
+$('tmmore').onclick=()=>{toolAll=!toolAll;renderTool()};$('tmgmore').onclick=()=>{toolGone=!toolGone;renderTool()};
+['toolout','tmlist','tmgone'].forEach(i=>$(i).onclick=toolAct);
 render();checkIdle();sync();
 </script></body></html>
