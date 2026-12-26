@@ -62,7 +62,7 @@ input,select,textarea{font-size:max(16px,1em)}
 <section><h2 id="apedhead">수정된 팁</h2><div id="apedlist"></div><div class="row"><button id="apedmore"></button></div></section>
 <section><h2 id="apgonehead">삭제된 팁</h2><div id="apgone"></div><div class="row"><button id="apmore"></button></div></section>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.9</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.11</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -184,7 +184,8 @@ $('favbtn').onclick=()=>{renderFav();$('favdlg').showModal()};$('favx').onclick=
 $('sform').onsubmit=e=>{e.preventDefault();applied={on:true,q:$('q').value,p:$('fp').value,s:$('fs').value,m:$('fm').value};page=0;$('q').blur();render()};
 $('exp').onclick=async()=>{
  const name=`casenote_${new Date().toLocaleDateString('sv')}.txt`,file=new File([JSON.stringify([...data,{favs:[...favs]}])],name,{type:'text/plain'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+ /* 터치 기기는 공유 창(파일에 저장 포함), PC는 바로 내려받기 */
+ if(matchMedia('(pointer: coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
 };
 $('imp').onclick=()=>$('file').click();
@@ -449,5 +450,28 @@ for(const [k] of ROLE){$('br-'+k).oninput=()=>{saveBrief();renderBrief()};$('br-
 $('brswap').onclick=()=>{const a=$('br-dep'),b=$('br-arr');[a.value,b.value]=[b.value,a.value];saveBrief();renderBrief()};
 $('brclear').onclick=()=>{ROLE.forEach(([k])=>$('br-'+k).value='');saveBrief();renderBrief()};
 $('brx').onclick=()=>$('brdlg').close();
-render();sync();
+/* 60분 넘게 사용하지 않으면 검색·브리핑 화면을 처음 상태로 되돌립니다.
+   저장된 보고서와 팁, 즐겨찾기, 로그인, 작성 중인 입력창은 그대로 둡니다. */
+const IDLE=36e5;let touched=0;
+const lastUse=()=>{try{return +localStorage.getItem('casenote-active')||0}catch(e){return touched}};
+function mark(){touched=Date.now();try{localStorage.setItem('casenote-active',String(touched))}catch(e){}}
+function resetScreen(){
+ for(const i of ['view','apdlg','favdlg','brdlg'])if($(i).open)$(i).close();
+ for(const i of ['q','fp','fs','fm','apq','apreg'])$(i).value='';
+ applied={on:false,q:'',p:'',s:'',m:''};apApplied={q:'',r:''};page=0;
+ showAll=allGone=apGone=apEvery=edAll=apEdAll=false;
+ ROLE.forEach(([k])=>$('br-'+k).value='');try{localStorage.removeItem('casenote-brief')}catch(e){}
+ render();scrollTo(0,0);
+}
+/* 돌아온 직후의 첫 터치가 기록을 덮기 전에 먼저 확인합니다. */
+function checkIdle(){
+ const at=touched&&lastUse()?Math.max(touched,lastUse()):lastUse();
+ if(Date.now()-at<IDLE)return false;
+ resetScreen();mark();return true;
+}
+for(const t of ['pointerdown','keydown','input','scroll','wheel','touchstart'])addEventListener(t,()=>{if(Date.now()-touched>5000&&!checkIdle())mark()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
+addEventListener('pageshow',checkIdle);
+setInterval(()=>{if(!document.hidden&&Date.now()-lastUse()>=IDLE){resetScreen();mark();sync()}},60000);
+render();checkIdle();sync();
 </script></body></html>
