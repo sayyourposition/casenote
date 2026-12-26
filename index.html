@@ -38,7 +38,7 @@ input,select,textarea{font-size:max(16px,1em)}
 #brdlg[open]{margin:12px auto auto;height:calc(100% - 24px);max-height:calc(100% - 24px)}
 dialog{overscroll-behavior:contain}
 #toolq{display:block;resize:vertical;margin:10px 0 2px}.three{display:grid;grid-template-columns:repeat(3,1fr)}.three button{padding:10px 2px;white-space:nowrap}
-.term{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}.term p{font-size:16px}.term small{font-size:12px}.term a{color:var(--blue)}.thead{display:flex;justify-content:space-between;align-items:center;gap:8px}.thead b{font-size:18px;overflow-wrap:anywhere}.thead button{padding:0 10px;min-width:44px;min-height:36px}.term>button,.chips button{font-size:13px;padding:2px 10px;margin:4px 0}.chips{display:flex;gap:6px;flex-wrap:wrap}.unk{border-style:dashed}.raw{font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--sub);white-space:pre-wrap}.kv{display:flex;gap:10px;font-size:15px;padding:2px 0}.kv b{flex:0 0 auto;min-width:4.5em}.kv span{min-width:0;overflow-wrap:anywhere}.qpart{display:flex;gap:10px;border-top:1px solid var(--line);padding:6px 0;align-items:center}.qpart>b{flex:0 0 2.6em;text-align:center;font-size:18px;color:var(--amber)}.qpart>div{min-width:0}.qpart span{display:block}.qpart small{margin:0}.note{color:var(--sub)}.en{font-weight:700;color:var(--blue)}.sub h3 small{display:inline}
+.term{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}.term p{font-size:16px}.term small{font-size:12px}.term a{color:var(--blue)}.thead{display:flex;justify-content:space-between;align-items:center;gap:8px}.thead b{font-size:18px;overflow-wrap:anywhere}.thead button{padding:0 10px;min-width:44px;min-height:36px}.term>button,.chips button{font-size:13px;padding:2px 10px;margin:4px 0}.chips{display:flex;gap:6px;flex-wrap:wrap}.unk{border-style:dashed}.raw{font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--sub);white-space:pre-wrap}.kv{display:flex;gap:10px;font-size:15px;padding:2px 0}.kv b{flex:0 0 auto;min-width:4.5em}.kv span{min-width:0;overflow-wrap:anywhere}.qpart{display:flex;gap:10px;border-top:1px solid var(--line);padding:6px 0;align-items:center}.qpart>b{flex:0 0 2.6em;text-align:center;font-size:18px;color:var(--amber)}.qpart>div{min-width:0}.qpart span{display:block}.qpart small{margin:0}.note{color:var(--sub)}.thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.third{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;line-height:1.35;min-width:0}.third b,.third span{display:block}.third b{font-size:12px;color:var(--sub)}.third .cc{font-size:28px;font-weight:700;color:var(--amber)}.third span{font-size:13px}.third small{font-size:12px}.sit{border-top:1px solid var(--line);padding:4px 0}.sit span{display:block}.en{font-weight:700;color:var(--blue)}.sub h3 small{display:inline}
 body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 </style></head><body><main>
 <div class="top"><h1>casenote</h1><button id="theme"></button></div>
@@ -68,16 +68,17 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 </div>
 <div id="toolview" hidden>
 <div class="warn">참고용입니다. 최신 AIP, NOTAM, 회사 자료를 최우선으로 적용하세요.</div>
-<textarea id="toolq" rows="2" placeholder="약어·코드·FPL 입력" aria-label="약어·코드·FPL 입력" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></textarea><small>예) U/S · QMRLC · B1C1D1 · FPL 전문 붙여넣기</small>
+<textarea id="toolq" rows="2" placeholder="약어 · 코드 · ATS FPL 입력" aria-label="약어 · 코드 · ATS FPL 입력" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></textarea><small>예) U/S · QMRLC · B1C1D1 · ATS FPL · SNOWTAM 전문 붙여넣기</small>
 <div class="row three"><button id="toolreset">초기화</button><button class="main" id="tmadd">새 용어 추가</button><button id="tmfav">★ 즐겨찾기</button></div>
 <div id="toolout" aria-live="polite"></div>
 <section><h2 id="tmhead">직접 추가한 용어</h2><div id="tmlist"></div><div class="row"><button id="tmmore"></button></div></section>
 <section id="tmgonesec"><h2 id="tmgonehead">삭제된 용어</h2><div id="tmgone"></div><div class="row"><button id="tmgmore"></button></div></section>
 <details class="log"><summary>출처와 주의사항</summary><p>기본 용어는 읽기 전용이며 2026-12-26에 아래 공개 자료와 대조했습니다. ICAO 원문(Doc 8400, 4444)은 직접 대조하지 않았습니다. 영어 풀이는 표준 용어로 정리한 것이며 자료의 문장과 글자 그대로 같지 않을 수 있습니다. 한국어 뜻은 앱에서 옮긴 것입니다.</p><p>· NOTAM 약어: 말레이시아 AIP GEN 2.2 (2026-08-11판)
 · Q코드: FAA NOTAM Order 부록 B
-· FPL: FAA AIM 부록 4</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
+· ATS FPL: FAA AIM 부록 4
+· SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.16</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.20</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -228,6 +229,19 @@ function connect(){
   U.onAuthStateChanged(auth,user=>{const id=user?user.email.split('@')[0]:'';if(id!==me.id){setMe({id,admin:false});render()}$('auth').textContent=user?'로그아웃':'로그인';$('pwbtn').hidden=!user;user?sync():status('로그인하면 자동으로 동기화합니다.')});
  })().catch(e=>{loading=null;throw e}));
 }
+/* 바뀐 자료만 읽기
+   - 올릴 때 서버 시각(syncedAt)을 함께 적고, 받을 때는 지난번 이후의 것만 조회합니다.
+   - seen: 서버에 이미 있는 것으로 확인한 버전. 이와 다른 기기 자료만 올립니다.
+   - 이전 버전 앱이 올린 자료는 syncedAt이 없으므로 하루에 한 번은 전체를 읽어 맞춥니다. */
+const SYNCKEY='casenote-sync',FULL_EVERY=864e5,ver=r=>r.updated+(r.purged?'p':'');
+const newer=(r,o)=>!o||(r.purged&&!o.purged)||(!o.purged&&r.updated>o.updated);
+function syncState(){try{const x=JSON.parse(localStorage.getItem(SYNCKEY));if(x&&x.seen)return x}catch(e){}return {seen:{},cur:0,full:0,uid:''}}
+function take(list){ /* 서버에서 받은 자료를 기기에 합칩니다. */
+ const m=new Map(data.map(r=>[r.id,r]));let changed=false;
+ for(const r of list)if(newer(r,m.get(r.id))){m.set(r.id,r);changed=true}
+ if(!changed)return;
+ merging=true;const ok=save([...m.values()]);merging=false;if(!ok)throw new Error('local');
+}
 async function sync(){
  if(!fb){try{await connect()}catch(e){status('서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.')}return}
  if(!fb.auth.currentUser||locked)return;
@@ -235,22 +249,38 @@ async function sync(){
  if(busy){again=true;return}
  busy=true;status('동기화 중');
  try{
-  const {S,db}=fb,remote=new Map();
-  let admin=false;try{admin=(await S.getDoc(S.doc(db,'admins',fb.auth.currentUser.uid))).exists()}catch(e){}
+  const {S,db}=fb,uid=fb.auth.currentUser.uid;
+  let admin=false;try{admin=(await S.getDoc(S.doc(db,'admins',uid))).exists()}catch(e){}
   if(admin!==me.admin){setMe({...me,admin});render()}
-  (await S.getDocs(S.collection(db,'reports'))).forEach(d=>{const r=d.data();if(r&&r.id===d.id&&typeof r.updated==='number')remote.set(r.id,r)});
-  const m=new Map(data.map(r=>[r.id,r]));let changed=false;
-  for(const [id,r] of remote){const o=m.get(id);if(!o||(r.purged&&!o.purged)||(!o.purged&&r.updated>o.updated)){m.set(id,r);changed=true}}
-  if(changed){merging=true;const ok=save([...m.values()]);merging=false;if(!ok)throw new Error('local')}
-  const denied=new Map();
-  for(const r of [...data]){
-   const o=remote.get(r.id);if(r.id.includes('/')||(o&&(o.purged||(!r.purged&&o.updated>=r.updated))))continue;
+  let st=syncState();
+  const full=st.uid!==uid||!data.length||!(Date.now()-st.full<FULL_EVERY);
+  if(full)st={seen:{},cur:st.uid===uid?st.cur:0,full:Date.now(),uid};
+  const col=S.collection(db,'reports');
+  const snap=await S.getDocs(full?col:S.query(col,S.where('syncedAt','>',S.Timestamp.fromMillis(Math.max(0,st.cur-5000)))));
+  const got=[];
+  snap.forEach(d=>{const {syncedAt,...r}=d.data()||{};if(syncedAt&&syncedAt.toMillis)st.cur=Math.max(st.cur,syncedAt.toMillis());if(r.id===d.id&&typeof r.updated==='number'){got.push(r);st.seen[r.id]=ver(r)}});
+  take(got);
+  let sent=0,refused=0;
+  for(const item of [...data]){
+   const {syncedAt,...r}=item;
+   if(r.id.includes('/')||st.seen[r.id]===ver(r))continue;
    const ref=S.doc(db,'reports',r.id);
-   try{await S.runTransaction(db,async t=>{const d=await t.get(ref);const c=d.exists()&&d.data();if(!c||(!c.purged&&(r.purged||c.updated<r.updated)))t.set(ref,r)})}catch(e){if(!o||e.code!=='permission-denied')throw e;denied.set(r.id,o)}
+   const push=stamp=>S.runTransaction(db,async t=>{const d=await t.get(ref);const c=d.exists()&&d.data();
+    if(!c||(!c.purged&&(r.purged||c.updated<r.updated))){t.set(ref,stamp?{...r,syncedAt:S.serverTimestamp()}:r);return null}return c});
+   try{
+    let theirs;
+    /* 서버 규칙이 syncedAt을 받지 않아도 저장은 되도록, 거절되면 빼고 한 번 더 올립니다. */
+    try{theirs=await push(true)}catch(e){if(e.code!=='permission-denied')throw e;theirs=await push(false)}
+    if(theirs){const {syncedAt:x,...c}=theirs;take([c]);st.seen[r.id]=ver(c)}else{st.seen[r.id]=ver(r);sent++}
+   }catch(e){
+    if(e.code!=='permission-denied')throw e;
+    const d=await S.getDoc(ref);if(!d.exists())throw e;
+    const {syncedAt:x,...c}=d.data();merging=true;save(data.map(y=>y.id===c.id?c:y));merging=false;st.seen[c.id]=ver(c);refused++;
+   }
   }
-  if(denied.size){merging=true;save(data.map(r=>denied.get(r.id)||r));merging=false}
-  status((denied.size?`권한 없는 변경 ${denied.size}건은 서버 내용으로 되돌렸습니다. `:'')+'동기화 완료 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
- }catch(e){status(e&&e.code==='permission-denied'?'권한이 없습니다. Firestore 규칙의 UID를 확인하세요.':'동기화하지 못했습니다. 기기에는 저장되어 있습니다.')}
+  try{localStorage.setItem(SYNCKEY,JSON.stringify(st))}catch(e){}
+  status((refused?`권한 없는 변경 ${refused}건은 서버 내용으로 되돌렸습니다. `:'')+'동기화 완료 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+` (${full?'전체':'변경'} ${got.length}건 받음${sent?`, ${sent}건 올림`:''})`);
+ }catch(e){status(e&&e.code==='permission-denied'?'권한이 없습니다. Firestore 규칙의 UID를 확인하세요.':e&&e.code==='resource-exhausted'?'오늘 서버 사용량을 넘었습니다. 기기에는 저장되어 있습니다.':'동기화하지 못했습니다. 기기에는 저장되어 있습니다.')}
  busy=false;if(again){again=false;sync()}
 }
 $('auth').onclick=async()=>{
@@ -1851,14 +1881,71 @@ function token(t){
  }
  return null;
 }
+/* SNOWTAM (GRF): 성능계산 구간과 상황인식 구간만 항목별로 풉니다. 형식에 맞지 않는 문장은 원문 그대로 둡니다. */
+const SNOW_SRC='https://www.icao.int/sites/default/files/APAC/Documents/Guidance-on-the-issuance-of-SNOWTAM.pdf';
+const RWYCC=['LESS THAN POOR|매우 불량 미만','POOR|불량','MEDIUM TO POOR|중간~불량','MEDIUM|중간','GOOD TO MEDIUM|양호~중간','GOOD|양호','DRY|건조'].map(x=>x.split('|'));
+const COND=new Map(Object.entries({'DRY SNOW ON TOP OF COMPACTED SNOW':'다져진 눈 위의 마른 눈','WET SNOW ON TOP OF COMPACTED SNOW':'다져진 눈 위의 젖은 눈','DRY SNOW ON TOP OF ICE':'얼음 위의 마른 눈','WET SNOW ON TOP OF ICE':'얼음 위의 젖은 눈','WATER ON TOP OF COMPACTED SNOW':'다져진 눈 위의 물','SPECIALLY PREPARED WINTER RUNWAY':'특별 처리한 겨울 활주로','COMPACTED SNOW':'다져진 눈','STANDING WATER':'고인 물','SLIPPERY WET':'미끄러운 젖음','DRY SNOW':'마른 눈','WET SNOW':'젖은 눈','WET ICE':'젖은 얼음','SLUSH':'슬러시','FROST':'서리','ICE':'얼음','WET':'젖음','DRY':'건조'}));
+const CG=[...COND.keys()].join('|'),E3='(?:NR|25|50|75|100)',F3='(?:NR|\\d{2,3})';
+const PERF=`(\\d{8}) (\\d\\d[LRC]?) ([0-6]/[0-6]/[0-6])(?: (${E3}/${E3}/${E3}))?(?: (${F3}/${F3}/${F3}))?(?: ((?:${CG})/(?:${CG})/(?:${CG}))(?![A-Z]))?(?: (\\d{2,3})(?![\\d/]))?`;
+function mdt(t){
+ const [mo,d,h,mi]=t.match(/\d\d/g).map(Number),k=new Date(Date.UTC(2028,mo-1,d,h+9,mi)),z=n=>String(n).padStart(2,'0');
+ return `${mo}월 ${d}일 ${z(h)}:${z(mi)} UTC (한국시간 ${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 ${z(k.getUTCHours())}:${z(k.getUTCMinutes())})`;
+}
+function perf(m){
+ const [,time,rwy,cc,cov,dep,cond,width]=m,c=cc.split('/'),v=cov&&cov.split('/'),f=dep&&dep.split('/'),g=cond&&cond.split('/');
+ const thirds=['첫째','둘째','셋째'].map((n,i)=>`<div class="third"><b>${n} 구간</b><span class="cc">${c[i]}</span><span class="en">${RWYCC[c[i]][0]}</span><span>${RWYCC[c[i]][1]}</span>${g?`<span class="en">${esc(g[i])}</span><span>${COND.get(g[i])}</span>`:''}${v?`<small>범위 ${v[i]==='NR'?'NR':v[i]+'%'}</small>`:''}${f?`<small>깊이 ${f[i]==='NR'?'NR':+f[i]+' mm'}</small>`:''}</div>`).join('');
+ return `<div class="term"><div class="thead"><b>RWY ${rwy}</b></div><p><small>${mdt(time)}</small></p><div class="thirds">${thirds}</div><small>구간 순서는 낮은 번호(RWY ${rwy}) 시단부터입니다. 반대 방향에서는 거꾸로 읽으세요. 큰 숫자는 RWYCC(6 건조 ~ 0 매우 불량 미만)입니다.${v||f?' NR: 범위는 10% 미만 또는 건조, 깊이는 보고 대상 아님.':''}${g?'':' <strong class="bad">오염 상태는 해석하지 못했습니다. 원문을 확인하세요.</strong>'}</small>${width?line('폭',`상태 코드 적용 폭 ${+width} m`):''}</div>`;
+}
+const side={L:'왼쪽',R:'오른쪽',LR:'양쪽'};
+const SITU=[
+ [/^RWY (\d\d[LRC]?) REDUCED TO (\d+)$/,m=>`RWY ${m[1]} 길이 ${m[2]} m로 단축`],
+ [/^(?:RWY (\d\d[LRC]?) )?DRIFTING SNOW$/,m=>`${m[1]?'RWY '+m[1]+' ':''}날리는 눈`],
+ [/^RWY (\d\d[LRC]?) LOOSE SAND$/,m=>`RWY ${m[1]} 흩어진 모래`],
+ [/^RWY (\d\d[LRC]?) CHEMICALLY TREATED$/,m=>`RWY ${m[1]} 화학처리(제빙 약품) 실시`],
+ [/^RWY (\d\d[LRC]?) ADJ SNOW ?BANKS?$/,m=>`RWY ${m[1]} 인접 지역에 눈더미`],
+ [/^RWY (\d\d[LRC]?) SNOW ?BANKS? (LR|L|R) ?(\d+) FM CL$/,m=>`RWY ${m[1]} 눈더미: 중심선에서 ${side[m[2]]} ${m[3]} m`],
+ [/^ALL TWYS? SNOW ?BANKS?$/,()=>'모든 유도로에 눈더미'],
+ [/^TWY (.+?) SNOW ?BANKS?$/,m=>`유도로 ${m[1]}에 눈더미`],
+ [/^ALL TWYS? POOR$/,()=>'모든 유도로 상태 불량 (POOR)'],
+ [/^TWY (.+?) POOR$/,m=>`유도로 ${m[1]} 상태 불량 (POOR)`],
+ [/^ALL APRONS? POOR$/,()=>'모든 계류장 상태 불량 (POOR)'],
+ [/^APRON (.+?) POOR$/,m=>`계류장 ${m[1]} 상태 불량 (POOR)`]];
+function snowtam(text){
+ const flat=text.toUpperCase().replace(/\s+/g,' ').trim(),found=[...flat.matchAll(new RegExp(PERF,'g'))];
+ if(!found.length)return '';
+ const head=flat.slice(0,found[0].index),ad=(head.match(/([A-Z]{4}) ?$/)||[])[1];
+ const last=found[found.length-1],rest=flat.slice(last.index+last[0].length).replace(/^[ .]+/,'').replace(/\)$/,'');
+ const situ=rest.split(/\.(?!\d)/).map(x=>x.trim()).filter(Boolean).map(x=>{const hit=SITU.find(([re])=>re.test(x));return `<div class="sit"><span class="raw">${esc(x)}</span>${hit?`<span>${esc(hit[1](x.match(hit[0])))}</span>`:'<small>원문 그대로 확인하세요.</small>'}</div>`}).join('');
+ return `<details class="log"><summary>SNOWTAM 원문 보기</summary>${raw(text)}</details>${ad?`<h3>${esc(ad)} ${esc(adName(ad))}</h3>`:''}${found.map(perf).join('')}${situ?`<div class="term"><h3>상황 인식 정보</h3>${situ}</div>`:''}<small><a href="${SNOW_SRC}" target="_blank" rel="noopener">ICAO APAC SNOWTAM 안내서</a> · ${CHECKED} 대조</small>`;
+}
+/* NOTAM 전문: 약어, 직접 추가한 용어, Q코드만 짧게 보여줍니다. FPL 코드와 한 글자는 풀지 않습니다. */
+function notam(s){
+ const u=s.toUpperCase(),q=u.match(/(?:^|[\s\/])(Q[A-Z]{4})(?=[\s\/]|$)/);
+ const e=u.match(/(?:^|\s)E\)\s*([\s\S]*?)(?=\s[FG]\)\s|$)/),body=e?e[1]:u;
+ const words=[...new Set(body.split(/[\s,;]+/).map(w=>w.replace(/^[().:\-]+|[().:\-]+$/g,'')).filter(Boolean))];
+ const rows=[],missed=[];
+ for(const w of words){
+  if(w.length<2||/(^|\/)Q[A-Z]{4}(\/|$)/.test(w))continue;
+  const mine=terms().filter(t=>t.code===w&&t.cat!=='FPL');
+  const parts=ABBR.has(w)||mine.length?[w]:w.includes('/')&&w.split('/').every(x=>ABBR.has(x))?w.split('/'):[];
+  if(!parts.length){if(!/^[\d\/.\-+]+[LRC]?$/.test(w)&&!/^\d\d[LRC]?(\/\d\d[LRC]?)*$/.test(w))missed.push(w);continue}
+  for(const k of parts){
+   if(ABBR.has(k))rows.push(`<div class="kv"><b>${esc(k)}</b><span><span class="en">${esc(ABBR_EN.get(k))}</span> ${esc(ABBR.get(k))}</span></div>`);
+   for(const t of mine)rows.push(`<div class="kv"><b>${esc(k)}</b><span>${esc(t.mean)} <small>직접 추가 · ${esc(t.author||'미상')}</small></span></div>`);
+  }
+ }
+ return `${raw(s)}${q?qcode(q[1]):''}${rows.length?`<div class="term"><h3>약어</h3>${rows.join('')}<small><a href="${SRC.ab[1]}" target="_blank" rel="noopener">MY AIP GEN 2.2</a> · ${CHECKED} 대조</small></div>`:''}${missed.length?`<details class="log"><summary>해석하지 않은 단어 ${missed.length}개</summary><div class="chips">${missed.map(w=>`<button data-new="${esc(w)}">${esc(w)} 추가</button>`).join('')}</div></details>`:''}`;
+}
 function decode(v){
  const s=v.trim();if(!s)return '';
  const u=s.toUpperCase();
  if(/^\(?\s*FPL\s*[-\u2010-\u2015]/.test(u))return fpl(s);
  const ind=u.match(/^-?\s*([A-Z]{3,4})\//);
  if(ind&&IND.has(ind[1]))return `<div class="term">${item18(u.replace(/^-\s*/,''))}</div>`;
+ const sn=snowtam(s);if(sn)return sn;
  const words=u.split(/[\s,;]+/).map(w=>w.replace(/^[().:-]+|[().:-]+$/g,'')).filter(Boolean);
  const uniq=[...new Set(words)].slice(0,60),missed=[];
+ if(uniq.length>1&&!uniq.every(w=>/^([A-Z]\d)+$/.test(w)))return notam(s);
  let out=uniq.map(w=>{let r=token(w);
   if(uniq.length===1){if(w.length===2)r=(r||'')+qhalf(w);else if(!r&&/^Q[A-Z]{2}$/.test(w)&&QS.has(w.slice(1)))r=qcode(w);
    /* Q를 빼고 넣은 네 글자. 일반 단어와 헷갈리지 않게 하나만 입력했을 때만 봅니다. */
