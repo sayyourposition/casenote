@@ -77,10 +77,11 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 <section id="tmgonesec"><h2 id="tmgonehead">삭제된 용어</h2><div id="tmgone"></div><div class="row"><button id="tmgmore"></button></div></section>
 <details class="log"><summary>출처와 주의사항</summary><p>기본 용어는 읽기 전용이며 2026-12-26에 아래 공개 자료와 대조했습니다. ICAO 원문(Doc 8400, 4444)은 직접 대조하지 않았습니다. 영어 풀이는 표준 용어로 정리한 것이며 자료의 문장과 글자 그대로 같지 않을 수 있습니다. 한국어 뜻은 앱에서 옮긴 것입니다.</p><p>· NOTAM 약어: 말레이시아 AIP GEN 2.2 (2026-08-11판)
 · Q코드: FAA NOTAM Order 부록 B
+· Q) 줄 분류 코드: FAA ICAO NOTAM 양식 예시
 · ATS FPL: FAA AIM 부록 4
 · SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.21</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.24</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -1818,9 +1819,11 @@ function basicCard(key){
  if(group==='NOTAM 약어'){mean=ABBR.get(code);en=ABBR_EN.get(code);src='ab'}
  else if(group==='Q코드 대상 (2·3번째 글자)'){mean=QS.get(code);en=QS_EN.get(code);src='q'}
  else if(group==='Q코드 상태 (4·5번째 글자)'){mean=QC.get(code);en=QC_EN.get(code);src='q'}
+ else if(group===PG){mean=PURPOSE[code]?.[1];en=PURPOSE[code]?.[0];src='ql'}
+ else if(group===SG){mean=SCOPE[code]?.[1];en=SCOPE[code]?.[0];src='ql'}
  else{const s=FPLSETS.find(x=>x[0]===group);mean=s&&s[1].get(code);src='fp'}
  if(!mean)return '';
- return `<div class="term"><div class="thead"><b>${esc(code)}</b>${star(key)}</div>${en?`<p class="en">${esc(en)}</p>`:''}<p>${esc(mean)}</p><small>${esc(group)} · <a href="${SRC[src][1]}" target="_blank" rel="noopener">${src==='ab'?'MY AIP GEN 2.2':src==='q'?'FAA Q-code':'FAA AIM App.4'}</a> · ${CHECKED} 대조</small></div>`;
+ return `<div class="term"><div class="thead"><b>${esc(code)}</b>${star(key)}</div>${en?`<p class="en">${esc(en)}</p>`:''}<p>${esc(mean)}</p><small>${esc(group)} · <a href="${src==='ql'?QSRC:SRC[src][1]}" target="_blank" rel="noopener">${src==='ql'?'FAA ICAO NOTAM 양식 예시':src==='ab'?'MY AIP GEN 2.2':src==='q'?'FAA Q-code':'FAA AIM App.4'}</a> · ${CHECKED} 대조</small></div>`;
 }
 const userCard=t=>`<div class="term"><div class="thead"><b>${esc(t.code)}</b>${star(t.id)}</div><p>${esc(t.mean)}</p>${t.note?`<p class="note">${esc(t.note)}</p>`:''}<small><strong>직접 추가</strong> · ${esc(t.cat||'기타')}${t.src?' · 근거: '+esc(t.src):' · 근거 미기재'} · ${esc(t.author||'미상')}, ${ymd(t.created||t.updated)}</small><button data-v="${esc(t.id)}">상세 · 수정</button></div>`;
 const hits=code=>{
@@ -1851,6 +1854,29 @@ function qcode(q){
  const mean=v=>v.ko?`<span class="en">${esc(v.en)}</span><span>${esc(v.ko)}</span>`:'<span><strong>미확인</strong></span>';
  const sum=y&&x.ko&&y.ko?`<p class="en">${esc(x.en)} · ${esc(y.en)}</p><p>${esc(x.ko)} · ${esc(y.ko)}</p>`:'';
  return `<div class="term"><div class="thead"><b>${esc(q)}</b></div>${sum}${part('Q','NOTAM Code 표시','')}${part(a,'2·3번째 글자 : 대상',mean(x))}${y?part(c,'4·5번째 글자 : 상태',mean(y)):''}<small><a href="${SRC.q[1]}" target="_blank" rel="noopener">FAA Q-code</a> · ${CHECKED} 대조 · NOTAM 원문(E항)을 함께 확인하세요.</small></div>`;
+}
+/* Q) 줄: FIR/Q코드/비행종류/목적/범위/하한/상한/좌표·반경 */
+const QSRC='https://www.faa.gov/air_traffic/flight_info/aeronav/notams/media/ICAO_NOTAM_Format_Example.pdf';
+const TRAFFIC={I:['Instrument Flight Rules (IFR)','계기비행'],V:['Visual Flight Rules (VFR)','시계비행'],K:['NOTAM is a Checklist','체크리스트 NOTAM']};
+const PURPOSE={N:['NOTAM selected for the immediate attention of aircraft operators','항공기 운항자의 즉각적인 주의가 필요'],B:['NOTAM selected for pre-flight information briefing','비행 전 브리핑 대상'],O:['NOTAM concerning flight operations','운항에 관한 사항'],M:['Miscellaneous NOTAM; not subject for briefing, but is available on request','기타 (브리핑 대상 아님, 요청 시 제공)'],K:['NOTAM is a Checklist','체크리스트 NOTAM']};
+const SCOPE={A:['Aerodrome','비행장'],E:['Enroute','항로'],W:['Navigation warning','항행 경보'],K:['Checklist','체크리스트']};
+const bi=(c,m)=>`<div class="kv"><b>${c}</b><span>${m[c][0]}<br>${m[c][1]}</span></div>`;
+const each=(v,m)=>[...v].map(c=>bi(c,m)).join('');
+/* 목적·범위 코드만 따로 입력한 경우. 다른 용어와 같은 카드로 글자별로 보여줍니다. */
+const PG='NOTAM 공고 목적 (Purpose)',SG='NOTAM 적용 범위 (Scope)';
+function qonly(t){
+ const cards=g=>[...t].map(c=>basicCard(`tm|${g}|${c}`)).join('');
+ return (/^[NBOMK]$/.test(t)||t==='NBO'||t==='BO'?cards(PG):'')+(/^[AEWK]$/.test(t)||t==='AE'||t==='AW'?cards(SG):'');
+}
+const qsrc=`<small><a href="${QSRC}" target="_blank" rel="noopener">FAA ICAO NOTAM 양식 예시</a> · ${CHECKED} 대조</small>`;
+const fl=v=>v==='000'?'지표면 (000)':v==='999'?'상한 없음 (999)':`FL${v}`;
+function quals(u){
+ const m=u.match(/Q[A-Z]{4} ?\/ ?([IVK]{1,2}) ?\/ ?([NBOMK]{1,3}) ?\/ ?([AEWK]{1,2})(?![A-Z])(?: ?\/ ?(\d{3}) ?\/ ?(\d{3}))?(?: ?\/ ?(\d{4}[NS]\d{5}[EW])(\d{3})?)?/);
+ if(!m)return '';
+ const [,t,pu,sc,lo,hi,pos,rad]=m,fir=(u.match(/([A-Z]{4}) ?\/ ?Q[A-Z]{4}/)||[])[1];
+ const box=(title,v,body)=>`<div class="sit"><b>${title} ${v}</b>${body}</div>`;
+ const c=pos&&pos.match(/^(\d\d)(\d\d)([NS])(\d{3})(\d\d)([EW])$/);
+ return `<div class="term"><h3>Q) 줄 분류 코드</h3>${fir?box('FIR',fir,''):''}${box('비행 종류',t,each(t,TRAFFIC))}${box('공고 목적',pu,each(pu,PURPOSE))}${box('적용 범위',sc,each(sc,SCOPE))}${lo?box('고도',lo+'/'+hi,`<span>${fl(lo)} ~ ${fl(hi)}</span>`):''}${c?box('위치',pos+(rad||''),`<span>${c[1]}°${c[2]}′${c[3]} ${c[4]}°${c[5]}′${c[6]}${rad?`, 반경 ${+rad} NM`:''}</span>`):''}${qsrc}</div>`;
 }
 /* 두 글자만 넣으면 Q코드의 대상·상태 뜻을 각각 보여줍니다. */
 const qhalf=t=>(QS.has(t)?basicCard('tm|Q코드 대상 (2·3번째 글자)|'+t):'')+(QC.has(t)?basicCard('tm|Q코드 상태 (4·5번째 글자)|'+t):'');
@@ -1900,7 +1926,7 @@ function fpl(text){
 function token(t){
  const q=t.match(/(?:^|\/)(Q[A-Z]{4})(?:\/|$)/);
  const own=hits(t);
- if(q&&!own.length)return qcode(q[1]);
+ if(q&&!own.length)return qcode(q[1])+quals(t);
  if(own.length)return own.join('')+(q?qcode(q[1]):'');
  if(/^[A-Z0-9]+\/[A-Z0-9]*[0-9A-Z]$/.test(t)&&t.length>4){
   const [a,b]=t.split('/');
@@ -1965,7 +1991,7 @@ function notam(s){
    for(const t of mine)rows.push(`<div class="kv"><b>${esc(k)}</b><span>${esc(t.mean)} <small>직접 추가 · ${esc(t.author||'미상')}</small></span></div>`);
   }
  }
- return `${raw(s)}${q?qcode(q[1]):''}${rows.length?`<div class="term"><h3>약어</h3>${rows.join('')}<small><a href="${SRC.ab[1]}" target="_blank" rel="noopener">MY AIP GEN 2.2</a> · ${CHECKED} 대조</small></div>`:''}${missed.length?`<details class="log"><summary>해석하지 않은 단어 ${missed.length}개</summary><div class="chips">${missed.map(w=>`<button data-new="${esc(w)}">${esc(w)} 추가</button>`).join('')}</div></details>`:''}`;
+ return `${raw(s)}${q?qcode(q[1]):''}${quals(u.replace(/\s+/g,' '))}${rows.length?`<div class="term"><h3>약어</h3>${rows.join('')}<small><a href="${SRC.ab[1]}" target="_blank" rel="noopener">MY AIP GEN 2.2</a> · ${CHECKED} 대조</small></div>`:''}${missed.length?`<details class="log"><summary>해석하지 않은 단어 ${missed.length}개</summary><div class="chips">${missed.map(w=>`<button data-new="${esc(w)}">${esc(w)} 추가</button>`).join('')}</div></details>`:''}`;
 }
 function decode(v){
  const s=v.trim();if(!s)return '';
@@ -1978,6 +2004,7 @@ function decode(v){
  const uniq=[...new Set(words)].slice(0,60),missed=[];
  if(uniq.length>1&&!uniq.every(w=>/^([A-Z]\d)+$/.test(w)))return notam(s);
  let out=uniq.map(w=>{let r=token(w);
+  if(uniq.length===1){const q=qonly(w);if(q)r=q+(r||'')}
   if(uniq.length===1){if(w.length===2)r=(r||'')+qhalf(w);else if(!r&&/^Q[A-Z]{2}$/.test(w)&&QS.has(w.slice(1)))r=qcode(w);
    /* Q를 빼고 넣은 네 글자. 일반 단어와 헷갈리지 않게 하나만 입력했을 때만 봅니다. */
    else if(!r&&w.length===4&&(QS.has(w.slice(0,2))||w.startsWith('XX'))&&(QC.has(w.slice(2))||w.endsWith('XX')))r=`<p><small>Q를 붙여 Q${esc(w)}로 해석했습니다.</small></p>`+qcode('Q'+w)}
