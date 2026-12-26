@@ -15,7 +15,7 @@ details{background:var(--card);border-bottom:1px solid var(--line);padding:12px}
 small{display:block;color:var(--sub);font-weight:400}h3{font-size:14px;color:var(--blue);margin:12px 0 0}p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 label{display:block;margin:10px 0;font-size:14px}dialog{width:min(720px,94vw);border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .bar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-1em;background:var(--bg);padding:8px 0}.bar button{min-width:44px;min-height:44px}
-[aria-pressed=true]{border:2px solid var(--amber);font-weight:700}.top h1{line-height:32px}#theme{height:32px;padding:0 10px;font-size:14px;line-height:30px}
+[aria-pressed=true]{border:2px solid var(--amber);font-weight:700}.top h1{font-size:28px;line-height:36px}.icons{display:flex;gap:6px}.icons button{width:44px;height:36px;padding:0;font-size:18px;line-height:34px}#syncbtn{color:var(--sub)}#syncbtn svg{display:block;margin:auto}#syncbtn.spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#stale{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--amber);border-radius:10px;padding:8px 8px 8px 10px;margin:8px 0;font-size:13px;line-height:1.5}#stale small{color:var(--ink);font-size:13px}#stale button{white-space:nowrap;font-size:15px;padding:6px 14px}#toast{font-size:13px;color:var(--sub);text-align:right;margin:-6px 0 6px}.sync>span{white-space:nowrap}.sync.bottom{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 .acts{display:grid;grid-template-columns:repeat(4,1fr)}.acts button{padding:10px 2px;white-space:nowrap;min-width:0}@media(max-width:420px){.acts{grid-template-columns:1fr 1fr}}
 .sync{display:flex;justify-content:space-between;align-items:center;gap:8px}.sync button{font-size:14px;padding:4px 10px;white-space:nowrap}
 section{margin-top:24px;border-top:3px solid var(--sky)}section h2{margin:10px 0 4px}.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 4px}.item b{overflow-wrap:anywhere}#vbody h2{overflow-wrap:anywhere}
@@ -41,7 +41,9 @@ dialog{overscroll-behavior:contain}
 .term{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}.term p{font-size:16px}.term small{font-size:12px}.term a{color:var(--blue)}.thead{display:flex;justify-content:space-between;align-items:center;gap:8px}.thead b{font-size:18px;overflow-wrap:anywhere}.thead button{padding:0 10px;min-width:44px;min-height:36px}.term>button,.chips button{font-size:13px;padding:2px 10px;margin:4px 0}.chips{display:flex;gap:6px;flex-wrap:wrap}.unk{border-style:dashed}.raw{font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--sub);white-space:pre-wrap}.kv{display:flex;gap:10px;font-size:15px;padding:2px 0}.kv b{flex:0 0 auto;min-width:4.5em}.kv span{min-width:0;overflow-wrap:anywhere}.qpart{display:flex;gap:10px;border-top:1px solid var(--line);padding:6px 0;align-items:center}.qpart>b{flex:0 0 2.6em;text-align:center;font-size:18px;color:var(--amber)}.qpart>div{min-width:0}.qpart span{display:block}.qpart small{margin:0}.note{color:var(--sub)}.thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.third{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;line-height:1.35;min-width:0}.third b,.third span{display:block}.third b{font-size:12px;color:var(--sub)}.third .cc{font-size:28px;font-weight:700;color:var(--amber)}.third span{font-size:13px}.third small{font-size:12px}.sit{border-top:1px solid var(--line);padding:4px 0}.sit span{display:block}.en{font-weight:700;color:var(--blue)}.sub h3 small{display:inline}
 body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 </style></head><body><main>
-<div class="top"><h1>casenote</h1><button id="theme"></button></div>
+<div class="top"><h1>casenote</h1><span class="icons"><button id="syncbtn" aria-label="동기화" title="동기화"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button id="theme"></button></span></div>
+<div id="stale" role="status" hidden><span><strong>12시간 넘게 동기화되지 않았습니다</strong><br><small id="staleat"></small></span><button class="main" id="stalebtn">⟳ 동기화</button></div>
+<p id="toast" role="status" hidden></p>
 <div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
 <p id="err" class="warn" hidden></p>
 <nav class="tabs"><button id="tfor">FOR</button><button id="tap">AIRPORT</button><button id="ttool">TOOL</button></nav>
@@ -78,7 +80,7 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 · ATS FPL: FAA AIM 부록 4
 · SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.20</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.21</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -194,7 +196,7 @@ $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 function mark(id,deleted){const r=data.find(x=>x.id===id);if(r&&can(r))save(data.map(x=>x.id===id?{...x,deleted,updated:Date.now()}:x))}
 let showAll=false,allGone=false;$('more').onclick=()=>{showAll=!showAll;render()};
 $('trashmore').onclick=()=>{allGone=!allGone;render()};
-function theme(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0e1621':'#ffffff';$('theme').textContent=t==='dark'?'☀️ 주간':'🌙 야간'}
+function theme(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0e1621':'#ffffff';$('theme').textContent=t==='dark'?'☀️':'🌙';$('theme').setAttribute('aria-label',t==='dark'?'주간 화면':'야간 화면')}
 let saved;try{saved=localStorage.getItem('casenote-theme')}catch(e){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('casenote-theme',t)}catch(e){}};
@@ -219,14 +221,38 @@ $('file').onchange=async e=>{
 const CONFIG={apiKey:"AIzaSyAPNFB9BA47LvrJzAdRm08y8y8aX0iw5QE",authDomain:"casenote-bddf3.firebaseapp.com",projectId:"casenote-bddf3",storageBucket:"casenote-bddf3.firebasestorage.app",messagingSenderId:"117127232813",appId:"1:117127232813:web:ce5225712eb99d130ca7a4"};
 const SDK='https://www.gstatic.com/firebasejs/12.16.0/firebase-';
 let fb,loading,busy=false,again=false;
-const status=t=>$('sync').textContent=t;
+let note='',manual=false,failed=false,tried=0,toastTimer;
+const STALE=12*36e5,SLOT=6*36e5,slot=t=>Math.floor((t+9*36e5)/SLOT); /* 한국시간 00·06·12·18시 */
+const stamp2=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${z(d.getMonth()+1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+/* 로그인하면 계정 줄을 맨 아래로 보냅니다. */
+function paint(){
+ const row=document.querySelector('.sync'),on=!!me.id,st=syncState(),last=st.at?'마지막 동기화 '+stamp2(st.at):'';
+ if(on!==row.classList.contains('bottom')){row.classList.toggle('bottom',on);on?document.querySelector('main').lastElementChild.before(row):document.querySelector('.top').after(row)}
+ $('auth').textContent=on?'로그아웃':'로그인';$('pwbtn').hidden=!on;
+ $('sync').innerHTML=(on?[me.id+' 로그인 중',last,last&&st.info,note]:[note||'로그인하면 자동으로 동기화합니다.']).filter(Boolean).map(esc).join('<br>');
+ $('stale').hidden=!(on&&(st.at?Date.now()-st.at>=STALE:failed));
+ $('staleat').textContent=last||'아직 동기화한 적이 없습니다.';
+}
+function toast(t,keep){const x=$('toast');x.textContent=t;x.hidden=!t;clearTimeout(toastTimer);if(t&&!keep)toastTimer=setTimeout(()=>x.hidden=true,4000)}
+const status=(t,keep=true)=>{note=t;paint();if(manual)toast(t,keep)};
+/* 자동 동기화: 6시간 구간이 바뀌었거나, 아직 올리지 못한 자료가 있을 때만 */
+function autoSync(){
+ if(!fb){sync();return}
+ if(!fb.auth.currentUser)return;
+ const st=syncState(),due=!st.at||st.uid!==fb.auth.currentUser.uid||!data.length||slot(Date.now())!==slot(st.at)||data.some(r=>!r.id.includes('/')&&st.seen[r.id]!==ver(r));
+ if(due&&!(failed&&Date.now()-tried<6e5))sync();else paint();
+}
+function syncNow(){
+ if(!me.id){$('lnote').textContent='동기화하려면 먼저 로그인해 주세요.';$('login').showModal();connect().catch(()=>$('lnote').textContent='서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.');return}
+ manual=true;toast('동기화 중',true);sync();
+}
 function connect(){
  return loading||(loading=(async()=>{
   const [A,U,S]=await Promise.all(['app','auth','firestore-lite'].map(n=>import(SDK+n+'.js')));
   const app=A.initializeApp(CONFIG),auth=U.getAuth(app);
   await auth.authStateReady();
   fb={U,S,auth,db:S.getFirestore(app)};
-  U.onAuthStateChanged(auth,user=>{const id=user?user.email.split('@')[0]:'';if(id!==me.id){setMe({id,admin:false});render()}$('auth').textContent=user?'로그아웃':'로그인';$('pwbtn').hidden=!user;user?sync():status('로그인하면 자동으로 동기화합니다.')});
+  U.onAuthStateChanged(auth,user=>{const id=user?user.email.split('@')[0]:'';if(id!==me.id){setMe({id,admin:false});render()}if(user)autoSync();else{failed=false;status('')}paint()});
  })().catch(e=>{loading=null;throw e}));
 }
 /* 바뀐 자료만 읽기
@@ -243,11 +269,11 @@ function take(list){ /* 서버에서 받은 자료를 기기에 합칩니다. */
  merging=true;const ok=save([...m.values()]);merging=false;if(!ok)throw new Error('local');
 }
 async function sync(){
- if(!fb){try{await connect()}catch(e){status('서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.')}return}
- if(!fb.auth.currentUser||locked)return;
- if(!navigator.onLine){status('오프라인입니다. 연결되면 동기화합니다.');return}
+ if(!fb){try{await connect()}catch(e){failed=true;tried=Date.now();status('서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.');manual=false}return}
+ if(!fb.auth.currentUser||locked){if(manual){toast('로그인 상태를 확인해 주세요.');manual=false}return}
+ if(!navigator.onLine){status('오프라인입니다. 연결되면 동기화합니다.');manual=false;return}
  if(busy){again=true;return}
- busy=true;status('동기화 중');
+ busy=true;tried=Date.now();$('syncbtn').classList.add('spin');status('동기화 중');
  try{
   const {S,db}=fb,uid=fb.auth.currentUser.uid;
   let admin=false;try{admin=(await S.getDoc(S.doc(db,'admins',uid))).exists()}catch(e){}
@@ -278,10 +304,13 @@ async function sync(){
     const {syncedAt:x,...c}=d.data();merging=true;save(data.map(y=>y.id===c.id?c:y));merging=false;st.seen[c.id]=ver(c);refused++;
    }
   }
+  st.at=Date.now();st.info=`${full?'전체':'변경'} ${got.length}건 받음${sent?`, ${sent}건 올림`:''}`;
   try{localStorage.setItem(SYNCKEY,JSON.stringify(st))}catch(e){}
-  status((refused?`권한 없는 변경 ${refused}건은 서버 내용으로 되돌렸습니다. `:'')+'동기화 완료 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+` (${full?'전체':'변경'} ${got.length}건 받음${sent?`, ${sent}건 올림`:''})`);
- }catch(e){status(e&&e.code==='permission-denied'?'권한이 없습니다. Firestore 규칙의 UID를 확인하세요.':e&&e.code==='resource-exhausted'?'오늘 서버 사용량을 넘었습니다. 기기에는 저장되어 있습니다.':'동기화하지 못했습니다. 기기에는 저장되어 있습니다.')}
- busy=false;if(again){again=false;sync()}
+  failed=false;
+  if(refused)status(`권한 없는 변경 ${refused}건은 서버 내용으로 되돌렸습니다.`);
+  else{status('');if(manual)toast(`동기화 완료 (${st.info})`)}
+ }catch(e){failed=true;status(e&&e.code==='permission-denied'?'권한이 없습니다. Firestore 규칙의 UID를 확인하세요.':e&&e.code==='resource-exhausted'?'오늘 서버 사용량을 넘었습니다. 기기에는 저장되어 있습니다.':'동기화하지 못했습니다. 기기에는 저장되어 있습니다.')}
+ busy=false;if(again){again=false;sync()}else{manual=false;$('syncbtn').classList.remove('spin')}
 }
 $('auth').onclick=async()=>{
  try{await connect()}catch(e){alert('연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.');return}
@@ -289,7 +318,7 @@ $('auth').onclick=async()=>{
 };
 $('lx').onclick=()=>$('login').close();
 $('lform').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
- try{await connect();await fb.U.signInWithEmailAndPassword(fb.auth,f.get('email'),f.get('pw'));e.target.reset();$('login').close()}catch(x){alert('로그인하지 못했습니다. 이메일, 비밀번호, 인터넷 연결을 확인하세요.')}};
+ try{await connect();await fb.U.signInWithEmailAndPassword(fb.auth,f.get('email'),f.get('pw'));e.target.reset();$('login').close();sync()}catch(x){alert('로그인하지 못했습니다. 이메일, 비밀번호, 인터넷 연결을 확인하세요.')}};
 const closePw=()=>{$('pwform').reset();$('pwdlg').close()};
 $('pwbtn').onclick=()=>$('pwdlg').showModal();$('px').onclick=closePw;
 $('pwform').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),old=f.get('old'),n=f.get('n1');
@@ -299,8 +328,10 @@ $('pwform').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target)
   await fb.U.reauthenticateWithCredential(user,fb.U.EmailAuthProvider.credential(user.email,old));
   await fb.U.updatePassword(user,n);closePw();alert('비밀번호를 변경했습니다.')
  }catch(x){alert('변경하지 못했습니다. 현재 비밀번호, 새 비밀번호 조건, 인터넷 연결을 확인하세요.')}};
-addEventListener('online',sync);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+addEventListener('online',()=>{failed=false;autoSync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoSync()});
+setInterval(()=>{if(!document.hidden&&fb)autoSync()},60000);
+$('syncbtn').onclick=$('stalebtn').onclick=syncNow;
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
 /* AIRPORT: 팁은 보고서와 같은 저장소에 type:'tip'으로 담아 동기화, 백업, 삭제 권한을 그대로 씁니다. */
 const SECS=['CAUTION','TAXI','DEPARTURE','ARRIVAL','ATC','PARKING / RAMP','WEATHER','ETC'];
@@ -519,7 +550,7 @@ function checkIdle(){
 for(const t of ['pointerdown','keydown','input','scroll','wheel','touchstart'])addEventListener(t,()=>{if(Date.now()-touched>5000&&!checkIdle())stamp()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
 addEventListener('pageshow',checkIdle);
-setInterval(()=>{if(!document.hidden&&Date.now()-lastUse()>=IDLE){resetScreen();stamp();sync()}},60000);
+setInterval(()=>{if(!document.hidden&&Date.now()-lastUse()>=IDLE){resetScreen();stamp();autoSync()}},60000);
 /* 팝업이 열려 있는 동안 뒤 화면을 고정하고, 모두 닫히면 보던 위치로 돌아갑니다. */
 let lockY=0;
 function lockPage(){
@@ -2003,5 +2034,5 @@ $('tmadd').onclick=()=>editTerm({},/^\s*[A-Za-z0-9/]{1,20}\s*$/.test($('toolq').
 $('tmfav').onclick=()=>$('favbtn').onclick();
 $('tmmore').onclick=()=>{toolAll=!toolAll;renderTool()};$('tmgmore').onclick=()=>{toolGone=!toolGone;renderTool()};
 ['toolout','tmlist','tmgone'].forEach(i=>$(i).onclick=toolAct);
-render();checkIdle();sync();
+render();checkIdle();paint();connect().then(autoSync).catch(()=>{failed=true;status('서버에 연결할 수 없습니다. 인터넷 연결 후 앱을 다시 열어 주세요.')});
 </script></body></html>
