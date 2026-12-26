@@ -81,7 +81,7 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 · ATS FPL: FAA AIM 부록 4
 · SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.24</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.25</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -1691,12 +1691,12 @@ S|표준 장비 (VHF 무선, VOR, ILS)
 A|GBAS 착륙시스템
 B|LPV (SBAS 이용 수직유도 접근)
 C|LORAN C
-D|DME
+D|DME (거리측정장비)
 E1|ACARS를 통한 FMC 위치보고 (WPR)
 E2|ACARS를 통한 D-FIS
 E3|ACARS를 통한 PDC
-F|ADF
-G|GNSS
+F|ADF (자동방향탐지기)
+G|GNSS (위성항법시스템)
 H|HF 무선전화
 I|관성항법
 J1|CPDLC ATN VDL Mode 2
@@ -1705,14 +1705,14 @@ J3|CPDLC FANS 1/A VDL Mode A
 J4|CPDLC FANS 1/A VDL Mode 2
 J5|CPDLC FANS 1/A 위성 (Inmarsat)
 J7|CPDLC FANS 1/A 위성 (Iridium)
-K|MLS
-L|ILS
+K|MLS (마이크로파 착륙장치)
+L|ILS (계기착륙장치)
 M1|ATC 위성음성 (Inmarsat)
 M3|ATC 위성음성 (Iridium)
-O|VOR
+O|VOR (전방향표지시설)
 P1|CPDLC·위성음성 RCP (예약 코드)
 R|PBN 승인 (Item 18 PBN/ 확인)
-T|TACAN
+T|TACAN (전술항행장비)
 U|UHF 무선전화
 V|VHF 무선전화
 W|RVSM 승인
@@ -1783,10 +1783,10 @@ N|부정기 항공운송 (Non-scheduled)
 G|일반항공 (General aviation)
 M|군용 (Military)
 X|그 밖의 비행 (Other)`);
-const WTC=table(`J|SUPER
-H|HEAVY (최대이륙중량 136,000 kg 이상)
-M|MEDIUM (7,000 kg 초과, 136,000 kg 미만)
-L|LIGHT (7,000 kg 이하)`);
+const WTC=table(`J|초대형 (SUPER)
+H|대형 (최대이륙중량 136,000 kg 이상)
+M|중형 (7,000 kg 초과, 136,000 kg 미만)
+L|소형 (7,000 kg 이하)`);
 const IND=table(`STS|특별 취급 사유
 PBN|PBN 능력
 NAV|항법 장비 추가 정보
@@ -1811,6 +1811,134 @@ TALT|이륙 교체 비행장
 RIF|변경 목적지까지의 경로
 RMK|비고`);
 /* [분류, 표, 출처] */
+/* FPL 영어 표현 */
+const FPL_EN=new Map([
+[F10A,table(`N|No COM/NAV/approach aid equipment for the route, or unserviceable
+S|Standard COM/NAV/approach aid equipment (VHF RTF, VOR, ILS)
+A|GBAS landing system
+B|LPV (APV with SBAS)
+C|LORAN C
+D|DME (Distance Measuring Equipment)
+E1|FMC WPR ACARS
+E2|D-FIS ACARS
+E3|PDC ACARS
+F|ADF (Automatic Direction Finder)
+G|GNSS (Global Navigation Satellite System)
+H|HF RTF
+I|Inertial navigation
+J1|CPDLC ATN VDL Mode 2
+J2|CPDLC FANS 1/A HFDL
+J3|CPDLC FANS 1/A VDL Mode A
+J4|CPDLC FANS 1/A VDL Mode 2
+J5|CPDLC FANS 1/A SATCOM (Inmarsat)
+J7|CPDLC FANS 1/A SATCOM (Iridium)
+K|MLS (Microwave Landing System)
+L|ILS (Instrument Landing System)
+M1|ATC SATVOICE (Inmarsat)
+M3|ATC SATVOICE (Iridium)
+O|VOR (VHF Omnidirectional Range)
+P1|Reserved for RCP
+R|PBN approved
+T|TACAN (Tactical Air Navigation)
+U|UHF RTF
+V|VHF RTF
+W|RVSM approved
+X|MNPS / NAT HLA approved
+Y|VHF with 8.33 kHz channel spacing
+Z|Other equipment or capabilities`)],
+[F10B,table(`N|No surveillance equipment, or unserviceable
+A|Transponder Mode A
+C|Transponder Mode A and Mode C
+E|Mode S: aircraft ID, pressure altitude, extended squitter (ADS-B)
+H|Mode S: aircraft ID, pressure altitude, enhanced surveillance
+I|Mode S: aircraft ID, no pressure altitude
+L|Mode S: aircraft ID, pressure altitude, extended squitter (ADS-B), enhanced surveillance
+P|Mode S: pressure altitude, no aircraft ID
+S|Mode S: pressure altitude and aircraft ID
+X|Mode S: no aircraft ID, no pressure altitude
+B1|ADS-B Out, 1090 MHz
+B2|ADS-B Out and In, 1090 MHz
+U1|ADS-B Out, UAT
+U2|ADS-B Out and In, UAT
+V1|ADS-B Out, VDL Mode 4
+V2|ADS-B Out and In, VDL Mode 4
+D1|ADS-C with FANS 1/A
+G1|ADS-C with ATN`)],
+[PBN,table(`A1|RNAV 10 (RNP 10)
+B1|RNAV 5, all permitted sensors
+B2|RNAV 5, GNSS
+B3|RNAV 5, DME/DME
+B4|RNAV 5, VOR/DME
+B5|RNAV 5, INS or IRS
+B6|RNAV 5, LORAN C
+C1|RNAV 2, all permitted sensors
+C2|RNAV 2, GNSS
+C3|RNAV 2, DME/DME
+C4|RNAV 2, DME/DME/IRU
+D1|RNAV 1, all permitted sensors
+D2|RNAV 1, GNSS
+D3|RNAV 1, DME/DME
+D4|RNAV 1, DME/DME/IRU
+L1|RNP 4
+O1|Basic RNP 1, all permitted sensors
+O2|Basic RNP 1, GNSS
+O3|Basic RNP 1, DME/DME
+O4|Basic RNP 1, DME/DME/IRU
+S1|RNP APCH
+S2|RNP APCH with Baro-VNAV
+T1|RNP AR APCH with RF (special authorization required)
+T2|RNP AR APCH without RF (special authorization required)`)],
+[STS,table(`ALTRV|Altitude reservation flight
+ATFMX|Exempt from ATFM measures
+FFR|Fire fighting
+FLTCK|Flight check of navaids
+HAZMAT|Hazardous materials
+HEAD|Head of State
+HOSP|Medical flight declared by medical authorities
+HUM|Humanitarian mission
+MARSA|Military assumes responsibility for separation
+MEDEVAC|Life-critical medical evacuation
+NONRVSM|Non-RVSM flight intending to operate in RVSM airspace
+SAR|Search and rescue
+STATE|Military, customs or police services`)],
+[RULES,table(`I|IFR
+V|VFR
+Y|IFR first, then change of flight rules
+Z|VFR first, then change of flight rules`)],
+[FTYPE,table(`S|Scheduled air service
+N|Non-scheduled air transport
+G|General aviation
+M|Military
+X|Other`)],
+[WTC,table(`J|SUPER
+H|HEAVY (136,000 kg or more)
+M|MEDIUM (more than 7,000 kg, less than 136,000 kg)
+L|LIGHT (7,000 kg or less)`)],
+[IND,table(`STS|Reason for special handling
+PBN|Performance-based navigation capabilities
+NAV|Other navigation equipment information
+COM|Other communication equipment information
+DAT|Data link information
+SUR|Other surveillance equipment information
+DEP|Departure aerodrome (when no code)
+DEST|Destination aerodrome (when no code)
+DOF|Date of flight
+REG|Aircraft registration
+EET|Estimated elapsed time
+SEL|SELCAL code
+TYP|Type of aircraft (with ZZZZ)
+CODE|Aircraft address (Mode S)
+DLE|En route delay
+OPR|Operator
+ORGN|Flight plan originator
+PER|Aircraft performance category
+ALTN|Destination alternate (when no code)
+RALT|En route alternate
+TALT|Take-off alternate
+RIF|Route to revised destination
+RMK|Remarks`)]]);
+const fen=(m,c)=>FPL_EN.get(m)?.get(c);
+const bl=(k,m,c)=>m.has(c)?`<div class="kv"><b>${esc(c===k?c:k)}</b><span><span class="en">${esc(fen(m,c))}</span><br>${esc(m.get(c))}</span></div>`:line(k);
 const FPLSETS=[['FPL Item 18 PBN/',PBN],['FPL Item 10a (통신·항법·접근 장비)',F10A],['FPL Item 10b (감시 장비)',F10B],['FPL Item 18 STS/',STS],['FPL Item 8 비행규칙',RULES],['FPL Item 8 비행종류',FTYPE],['FPL Item 9 후류요란 등급',WTC],['FPL Item 18 표지',IND]];
 const terms=()=>data.filter(r=>r.type==='term'&&!r.deleted);
 const star=key=>`<button data-f="${esc(key)}" aria-label="즐겨찾기" aria-pressed="${favs.has(key)}">${favs.has(key)?'★':'☆'}</button>`;
@@ -1821,7 +1949,7 @@ function basicCard(key){
  else if(group==='Q코드 상태 (4·5번째 글자)'){mean=QC.get(code);en=QC_EN.get(code);src='q'}
  else if(group===PG){mean=PURPOSE[code]?.[1];en=PURPOSE[code]?.[0];src='ql'}
  else if(group===SG){mean=SCOPE[code]?.[1];en=SCOPE[code]?.[0];src='ql'}
- else{const s=FPLSETS.find(x=>x[0]===group);mean=s&&s[1].get(code);src='fp'}
+ else{const s=FPLSETS.find(x=>x[0]===group);mean=s&&s[1].get(code);en=s&&fen(s[1],code);src='fp'}
  if(!mean)return '';
  return `<div class="term"><div class="thead"><b>${esc(code)}</b>${star(key)}</div>${en?`<p class="en">${esc(en)}</p>`:''}<p>${esc(mean)}</p><small>${esc(group)} · <a href="${src==='ql'?QSRC:SRC[src][1]}" target="_blank" rel="noopener">${src==='ql'?'FAA ICAO NOTAM 양식 예시':src==='ab'?'MY AIP GEN 2.2':src==='q'?'FAA Q-code':'FAA AIM App.4'}</a> · ${CHECKED} 대조</small></div>`;
 }
@@ -1841,7 +1969,7 @@ const split10a=s=>s.match(/[EJMP]\d|./g)||[];
 const split10b=s=>s.match(/[BUVDG]\d|./g)||[];
 const splitPbn=s=>s.match(/[A-Z]\d|./g)||[];
 const qline=(k,v,en)=>line(k,v)+(en?`<div class="kv"><b></b><span class="en">${esc(en)}</span></div>`:'');
-const list=(codes,m)=>codes.map(c=>line(c,m.get(c))).join('');
+const list=(codes,m)=>codes.map(c=>bl(c,m,c)).join('');
 function equip(s){
  const [a,b]=s.split('/');
  return `<h3>Item 10a 통신·항법·접근 장비</h3>${list(split10a(a),F10A)}<h3>Item 10b 감시 장비</h3>${list(split10b(b||''),F10B)}`;
@@ -1892,7 +2020,7 @@ function item18(text){
   if(k==='STS')body+=list(v.split(/\s+/),STS);
   if(k==='EET')body+=eet(v);
   if(k==='DOF'){const d=v.match(/^(\d\d)(\d\d)(\d\d)$/);body+=d?line('일자',`20${d[1]}년 ${+d[2]}월 ${+d[3]}일 (UTC)`):''}
-  return `<div class="sub"><h3>${k}/ <small>${esc(IND.get(k))}</small></h3>${body}</div>`;
+  return `<div class="sub"><h3>${k}/ <small><span class="en">${esc(fen(IND,k))}</span> ${esc(IND.get(k))}</small></h3>${body}</div>`;
  }).join('');
 }
 const hm=t=>`${t.slice(0,2)}:${t.slice(2,4)}`;
@@ -1915,8 +2043,8 @@ function fpl(text){
  let kst='';if(d){const h=(+d[2].slice(0,2)+9)%24;kst=`${String(h).padStart(2,'0')}:${d[2].slice(2)}`}
  return `<details class="log"><summary>전문 원문 보기</summary>${raw(text)}</details>`
  +box('Item 7 항공기 식별부호',i7,'')
- +box('Item 8 비행규칙 · 종류',i8,a?line(a[1],RULES.get(a[1]))+(a[2]?line(a[2],FTYPE.get(a[2])):''):bad)
- +box('Item 9 대수 · 형식 · 후류요란',i9,c?(c[1]?line('대수',c[1]):'')+line('형식',c[2])+line(c[3],WTC.get(c[3])):bad)
+ +box('Item 8 비행규칙 · 종류',i8,a?bl(a[1],RULES,a[1])+(a[2]?bl(a[2],FTYPE,a[2]):''):bad)
+ +box('Item 9 대수 · 형식 · 후류요란',i9,c?(c[1]?line('대수',c[1]):'')+line('형식',c[2])+bl(c[3],WTC,c[3]):bad)
  +box('Item 10 장비',i10,/^[A-Z0-9]+\/[A-Z0-9]+$/.test(i10)?equip(i10):bad)
  +box('Item 13 출발 비행장 · 시각',i13,d?line(d[1],adName(d[1])||'ICAO 비행장 코드')+line('EOBT',`${hm(d[2])} UTC (한국시간 ${kst})`):bad)
  +box('Item 15 속도 · 고도 · 경로',i15,(speedLevel(sp)||bad)+'<small>경로는 원문 그대로 확인하세요. DCT는 직선 비행입니다.</small>')
