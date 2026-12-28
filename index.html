@@ -274,6 +274,15 @@ html.home .top{padding-top:36px!important}
 html.home #view.pane[open],html.home #apdlg.pane[open],html.home #brdlg.pane[open]{padding-top:40px}
 html.home #toolout{padding-top:36px}
 }
+/* 3.0 후기: 요약과 원문 */
+.rvsec{margin-top:22px}.rvh{font-size:15px;font-weight:600;padding:0 4px 6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,var(--bg))}
+#apbody .rl{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:4px 10px}
+.rl b{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rl small{flex:none;font-size:12px}.rl i{font-style:normal;color:var(--sub);font-size:20px}
+.rvmore{font-size:14px;margin-top:8px;padding:6px 12px}
+#apbody .rvback{border:0;background:none;color:var(--blue);padding:0;min-height:44px;font-size:15px}
+.rvtext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.65;padding:12px 0}
+.sumorig{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5;max-height:34vh;overflow:auto;border:1px solid var(--line);padding:8px 10px;margin:-4px 0 10px}
+#apbody .tipfoot span button{padding:0 8px}
 </style></head><body><script>try{if(!JSON.parse(localStorage.getItem('casenote-me')||'{}').id)document.documentElement.classList.add('gated')}catch(e){document.documentElement.classList.add('gated')}</script>
 <div id="sbar" aria-hidden="true"></div><div id="gate"><h1>casenote</h1><p>로그인해야 볼 수 있습니다</p><button class="main" id="gatebtn">로그인</button><small>처음 한 번은 인터넷 연결이 필요합니다.<br>로그인한 기기는 오프라인에서도 열립니다.</small></div>
 <main>
@@ -317,7 +326,7 @@ html.home #toolout{padding-top:36px}
 · ATS FPL: FAA AIM 부록 4
 · SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
-<div class="helprow"><button type="button" class="link" id="explog" hidden>내보내기 기록</button><button type="button" class="link" onclick="document.getElementById('helpdlg').showModal()">사용법</button><small>버전 3.0</small></div></main><div id="panehint" aria-hidden="true">왼쪽 목록에서 고르면 여기에 보입니다</div><dialog id="helpdlg"><div class="bar"><b>사용법</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><details><summary>처음 시작하기</summary><ul><li><b>로그인해야</b> 모든 화면이 열립니다. 로그아웃하면 다시 가려집니다</li><li>받은 아이디와 비밀번호로 로그인합니다</li><li>처음 로그인한 뒤 <b>비밀번호 변경</b>을 해 주세요</li><li><b>홈 화면에 추가</b>하면 앱처럼 열립니다<br>아이폰·아이패드: Safari의 공유 버튼<br>안드로이드: Chrome의 메뉴(⋮)</li></ul></details><details><summary>FOR · 사례</summary><ul><li><b>사례 검색</b>에 낱말을 넣고 검색합니다. <b>필터</b>로 좁히고 <b>초기화</b>로 지웁니다</li><li><b>+ 새 보고서</b>로 등록합니다. 같은 FOR 번호는 중복 확인을 합니다</li><li>☆를 누르면 즐겨찾기에 담깁니다. 즐겨찾기는 이 기기에만 저장됩니다</li><li><b>오늘의 사례</b>는 00시와 12시(한국시간)에 바뀝니다</li></ul></details><details><summary>AIRPORT · 공항</summary><ul><li>공항 코드, 이름, 팁 내용으로 검색합니다</li><li><b>+ 새 팁</b>으로 공항별 팁을 남깁니다</li><li><b>출·도착 브리핑</b>에 출발, 도착, 교체 공항을 ICAO 코드로 넣으면 팁을 모아 보여줍니다<br>브리핑 위쪽의 <b>도착 확인</b>에 HL 뒤 숫자 4자리를 넣으면 Flightradar24가 열립니다. <b>온라인에서만</b> 쓸 수 있습니다</li></ul></details><details><summary>TOOL · NOTAM, FPL</summary><ul><li>약어, Q코드, ATS FPL, SNOWTAM 전문을 붙여 넣으면 풀이해 줍니다</li><li>없는 용어는 <b>새 용어 추가</b>로 등록합니다</li></ul></details><details><summary>동기화와 오프라인</summary><ul><li>저장된 내용은 <b>오프라인에서도</b> 볼 수 있습니다</li><li>동기화는 로그인한 상태에서 정해진 시간대(00·06·12·18시)가 바뀌거나 고친 내용이 있을 때 자동으로 합니다</li><li>바로 받으려면 위의 <b>새로고침 버튼</b>을 누릅니다</li><li>60분 동안 쓰지 않으면 검색어와 입력값이 지워집니다. 저장한 자료는 남습니다</li></ul></details><details><summary>꼭 지켜 주세요</summary><ul><li><b>편명, 편조 등 개인 신상</b>이 특정될 수 있는 정보는 적지 않습니다</li><li>학습 참고용입니다. 최신 POM, FOM, MEL, AIP, NOTAM, 회사 자료가 우선입니다</li><li><b>내보내기</b>는 로그인하고 온라인일 때만 되며, 아이디·시각·건수가 <b>기록되어 관리자가 확인</b>합니다</li><li>내보낸 파일에는 민감한 내용이 있을 수 있으니 밖으로 공유하지 말아주세요</li></ul></details></dialog><dialog id="expdlg"><div class="bar"><b>내보내기</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><p id="expmsg" aria-live="polite"></p><button type="button" id="expok" class="main">확인하고 내보내기</button><button type="button" id="expsave" class="main" hidden>파일 저장</button></dialog><dialog id="logdlg"><div class="bar"><b>내보내기 기록</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div id="loglist"></div></dialog><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">참고용 · 최신 AIP, NOTAM, 차트, 회사 자료 우선</div><form id="inb" class="inb" novalidate><b>받을 비행기 도착 확인</b><div class="r"><label class="f">HL<input id="inbno" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="숫자 4자리" aria-label="테일넘버 숫자 4자리"></label><button id="inbgo">도착 확인 ↗</button></div><small id="inbmsg" aria-live="polite"></small></form><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<div class="helprow"><button type="button" class="link" id="explog" hidden>내보내기 기록</button><button type="button" class="link" onclick="document.getElementById('helpdlg').showModal()">사용법</button><small>버전 3.0</small></div></main><div id="panehint" aria-hidden="true">왼쪽 목록에서 고르면 여기에 보입니다</div><dialog id="helpdlg"><div class="bar"><b>사용법</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><details><summary>처음 시작하기</summary><ul><li><b>로그인해야</b> 모든 화면이 열립니다. 로그아웃하면 다시 가려집니다</li><li>받은 아이디와 비밀번호로 로그인합니다</li><li>처음 로그인한 뒤 <b>비밀번호 변경</b>을 해 주세요</li><li><b>홈 화면에 추가</b>하면 앱처럼 열립니다<br>아이폰·아이패드: Safari의 공유 버튼<br>안드로이드: Chrome의 메뉴(⋮)</li></ul></details><details><summary>FOR · 사례</summary><ul><li><b>사례 검색</b>에 낱말을 넣고 검색합니다. <b>필터</b>로 좁히고 <b>초기화</b>로 지웁니다</li><li><b>+ 새 보고서</b>로 등록합니다. 같은 FOR 번호는 중복 확인을 합니다</li><li>☆를 누르면 즐겨찾기에 담깁니다. 즐겨찾기는 이 기기에만 저장됩니다</li><li><b>오늘의 사례</b>는 00시와 12시(한국시간)에 바뀝니다</li></ul></details><details><summary>AIRPORT · 공항</summary><ul><li>공항 코드, 이름, 팁 내용으로 검색합니다</li><li><b>+ 새 팁</b>으로 공항별 팁을 남깁니다</li><li>긴 글은 <b>요약</b>을 눌러 핵심만 남길 수 있습니다. 처음 쓴 글은 공항 화면 아래 <b>후기</b>에 그대로 보관되고, <b>원문으로 되돌리기</b>도 됩니다</li><li><b>출·도착 브리핑</b>에 출발, 도착, 교체 공항을 ICAO 코드로 넣으면 팁을 모아 보여줍니다<br>브리핑 위쪽의 <b>도착 확인</b>에 HL 뒤 숫자 4자리를 넣으면 Flightradar24가 열립니다. <b>온라인에서만</b> 쓸 수 있습니다</li></ul></details><details><summary>TOOL · NOTAM, FPL</summary><ul><li>약어, Q코드, ATS FPL, SNOWTAM 전문을 붙여 넣으면 풀이해 줍니다</li><li>없는 용어는 <b>새 용어 추가</b>로 등록합니다</li></ul></details><details><summary>동기화와 오프라인</summary><ul><li>저장된 내용은 <b>오프라인에서도</b> 볼 수 있습니다</li><li>동기화는 로그인한 상태에서 정해진 시간대(00·06·12·18시)가 바뀌거나 고친 내용이 있을 때 자동으로 합니다</li><li>바로 받으려면 위의 <b>새로고침 버튼</b>을 누릅니다</li><li>60분 동안 쓰지 않으면 검색어와 입력값이 지워집니다. 저장한 자료는 남습니다</li></ul></details><details><summary>꼭 지켜 주세요</summary><ul><li><b>편명, 편조 등 개인 신상</b>이 특정될 수 있는 정보는 적지 않습니다</li><li>학습 참고용입니다. 최신 POM, FOM, MEL, AIP, NOTAM, 회사 자료가 우선입니다</li><li><b>내보내기</b>는 로그인하고 온라인일 때만 되며, 아이디·시각·건수가 <b>기록되어 관리자가 확인</b>합니다</li><li>내보낸 파일에는 민감한 내용이 있을 수 있으니 밖으로 공유하지 말아주세요</li></ul></details></dialog><dialog id="expdlg"><div class="bar"><b>내보내기</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><p id="expmsg" aria-live="polite"></p><button type="button" id="expok" class="main">확인하고 내보내기</button><button type="button" id="expsave" class="main" hidden>파일 저장</button></dialog><dialog id="logdlg"><div class="bar"><b>내보내기 기록</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div id="loglist"></div></dialog><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">참고용 · 최신 AIP, NOTAM, 차트, 회사 자료 우선</div><form id="inb" class="inb" novalidate><b>받을 비행기 도착 확인</b><div class="r"><label class="f">HL<input id="inbno" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="숫자 4자리" aria-label="테일넘버 숫자 4자리"></label><button id="inbgo">도착 확인 ↗</button></div><small id="inbmsg" aria-live="polite"></small></form><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -438,7 +447,7 @@ function act(e){
  if(v)show(v);
  if(f){favs.has(f)?favs.delete(f):favs.add(f);saveFav();render()}
  if(ed){$('view').close();const x=data.find(x=>x.id===ed);x&&x.type==='tip'?editTip(x):x&&x.type==='term'?editTerm(x):edit(x)}
- if(d&&confirm('삭제할까요? 동기 모두에게서 삭제되며, 삭제 목록에서 복구할 수 있습니다.')){$('view').close();mark(d,true)}
+ if(d&&confirm((data.find(x=>x.id===d)?.orig?'원문 후기도 함께 삭제됩니다. ':'')+'삭제할까요? 동기 모두에게서 삭제되며, 삭제 목록에서 복구할 수 있습니다.')){$('view').close();mark(d,true)}
  if(r){$('view').close();mark(r,false)}
 }
 function purge(id){const r=data.find(x=>x.id===id);if(!r||!r.deleted||!can(r))return;
@@ -662,24 +671,37 @@ function airports(){
 }
 const apName=a=>[a.icao+(a.iata?' / '+a.iata:''),a.name].filter(Boolean).join('  ');
 const apItem=a=>`<button class="item apt" data-a="${esc(a.icao)}"><b>${favs.has('ap:'+a.icao)?'★ ':''}${esc(apName(a))}</b><small>팁 ${a.tips.length}건${a.tips.some(t=>t.section==='CAUTION')?', CAUTION 있음':''}</small></button>`;
+const isLong=v=>String(v||'').length>150||String(v||'').trim().split('\n').length>5;
+const rvTitle=t=>t.rtitle||String(t.orig||'').trim().split('\n')[0].slice(0,40);
+const ymTip=m=>m?m.slice(2,4)+'.'+(+m.slice(5,7)):'';
+let rvId='',rvAll=false,rvY=0;
 let apApplied={q:'',r:''},apId='',apGone=false,apEvery=false;
 function stale(t){const [y,m]=(t.month||new Date(t.updated).toLocaleDateString('sv')).split('-').map(Number),n=new Date();return (n.getFullYear()-y)*12+n.getMonth()+1-m>=12}
 function renderAp(){
  const a=airports().find(x=>x.icao===apId),info=a||{icao:apId,...AP[apId]},fav=favs.has('ap:'+apId);
+ const rvs=(a?a.tips.filter(t=>t.orig):[]).sort((x,y)=>(y.created||0)-(x.created||0)),rv=rvs.find(t=>t.id===rvId);
+ if(rv){
+  const title=rvTitle(rv),lines=String(rv.orig).trim().split('\n'),text=(lines.length>1&&lines[0].trim()===title?lines.slice(1):lines).join('\n');
+  $('apbody').innerHTML=`<button class="rvback" data-rvback="1">‹ ${esc(info.name||apId)}</button><div class="dtop"><h2>${esc(title)}</h2></div><p class="dmeta">${esc([apId+' '+(info.name||''),rv.section,rv.origBy||rv.author||'미상',ymTip(rv.origAt)].filter(Boolean).join(' · '))}</p><div class="rvtext">${esc(text)}</div><div class="dfoot"><small>${esc(rv.sumBy||'미상')} 요약</small>${me.id?`<span><button data-sum="${esc(rv.id)}">요약 수정</button><button data-undo="${esc(rv.id)}">원문으로 되돌리기</button></span>`:''}</div>`;
+  return;
+ }
+ rvId='';
+ const rvHtml=rvs.length?`<div class="rvsec"><div class="rvh">후기 ${rvs.length}건</div>${(rvAll?rvs:rvs.slice(0,3)).map(t=>`<button class="rl" data-rv="${esc(t.id)}"><b>${esc(rvTitle(t))}</b><small>${esc([t.origBy||t.author||'미상',ymTip(t.origAt)].filter(Boolean).join(' · '))}</small><i>›</i></button>`).join('')}${rvs.length>3?`<button class="rvmore" data-rvmore="1">${rvAll?'최근 3건만 보기':`전체 후기 보기 (${rvs.length}건)`}</button>`:''}</div>`:'';
  const tips=n=>a?a.tips.filter(t=>t.section===n):[],head=n=>`<div class="band"><h3>${n}</h3><button class="plus" data-add="${n}" aria-label="${n} 팁 추가">+</button></div>`;
- const tip=t=>`<div class="tip"><p>${esc(t.body)}</p><div class="tipfoot"><small>${esc(t.author||'미상')}${t.month?' · '+t.month.slice(2,4)+'.'+(+t.month.slice(5,7))+' 확인':''}${stale(t)?' <strong>확인 필요</strong>':''}</small>${can(t)?`<span><button data-e="${esc(t.id)}">수정</button><button data-d="${esc(t.id)}">삭제</button></span>`:''}</div>${logView(t)}</div>`;
+ const tip=t=>`<div class="tip"><p>${esc(t.body)}</p><div class="tipfoot"><small>${esc(t.author||'미상')}${t.orig?' 작성 · '+esc(t.sumBy||'미상')+' 요약':''}${t.month?' · '+ymTip(t.month)+' 확인':''}${stale(t)?' <strong>확인 필요</strong>':''}</small><span>${t.orig?`<button data-rv="${esc(t.id)}">원문 보기</button>${can(t)?'':`<button data-sum="${esc(t.id)}">요약 수정</button>`}`:isLong(t.body)&&me.id?`<button data-sum="${esc(t.id)}">요약</button>`:''}${can(t)?`<button data-e="${esc(t.id)}">수정</button><button data-d="${esc(t.id)}">삭제</button>`:''}</span></div>${logView(t)}</div>`;
  const block=n=>`<div class="apblock${n==='CAUTION'?' caut':''}" data-sec="${n}">${head(n)}${tips(n).map(tip).join('')}</div>`;
  const have=SECS.filter(n=>tips(n).length),none=SECS.filter(n=>!tips(n).length),code=info.icao+(info.iata?' / '+info.iata:'');
  $('apbody').innerHTML=`<div class="dtop"><h2><span class="code">${esc(code)}</span>${esc(info.name||'')}</h2><button class="star" data-af="${esc(apId)}" aria-pressed="${fav}" aria-label="즐겨찾기">${fav?'★':'☆'}</button></div>`
   +`<div class="jump">${have.filter(n=>n!=='CAUTION').map(n=>`<button data-jump="${n}">${n} ${tips(n).length}</button>`).join('')}<button class="new" data-add="">+ 새 팁</button></div>`
   +have.map(block).join('')+(have.length?'':'<p><small>등록된 팁이 없습니다.</small></p>')
+  +rvHtml
   +(none.length?`<div class="chips"><small>팁이 없는 항목에 추가</small>${none.map(n=>`<button data-add="${n}">+ ${n}</button>`).join('')}</div>`:'');
 }
-function openAp(icao){apId=icao;renderAp();openDlg($('apdlg'));$('apdlg').scrollTop=0;markSel()}
+function openAp(icao){rvId='';rvAll=false;apId=icao;renderAp();openDlg($('apdlg'));$('apdlg').scrollTop=0;markSel()}
 function renderAirports(){
  queueMicrotask(decorate);
  const all=airports(),words=apApplied.q.toLowerCase().split(/\s+/).filter(Boolean),r=apApplied.r,searching=words.length||r;
- const hit=searching?all.filter(a=>(!r||a.region===r)&&(!words.length||words.some(w=>[a.icao,a.iata,a.name,...a.tips.map(t=>t.body)].join(' ').toLowerCase().includes(w)))):[];
+ const hit=searching?all.filter(a=>(!r||a.region===r)&&(!words.length||words.some(w=>[a.icao,a.iata,a.name,...a.tips.map(t=>t.body+' '+(t.orig||''))].join(' ').toLowerCase().includes(w)))):[];
  $('aphitsec').hidden=!searching;
  $('apcount').textContent=searching?`${hit.length}곳 / 전체 ${all.length}곳`:'';
  $('aphit').innerHTML=hit.map(apItem).join('')||`<p>${searching?'검색 결과가 없습니다. 검색어를 줄여 보세요.':'ICAO, IATA, 공항명, 팁 내용으로 검색하세요.'}</p>`;
@@ -724,9 +746,37 @@ function editTip(t={},preset={}){
   const out=t.id?logged(t,n):n;if(!out||save([...data.filter(r=>r.id!==n.id),out]))$('dlg').close()};
  $('dlg').showModal();$('dlg').scrollTop=0;
 }
+function backRv(){rvId='';renderAp();$('apdlg').scrollTop=rvY}
+/* 긴 글은 요약해서 올리고, 처음 쓴 글은 orig에 그대로 둡니다. */
+function sumTip(id){
+ const t=data.find(x=>x.id===id);if(!t||t.deleted||!me.id)return;
+ const orig=t.orig||t.body;
+ $('form').innerHTML=`<div class="bar"><b>${esc(t.icao)} ${esc(t.section)} 요약</b><button type="button" id="x" aria-label="닫기">✕</button></div><label>원문 (${esc(t.origBy||t.author||'미상')}, 그대로 보존)</label><div class="sumorig">${esc(orig)}</div><label>후기 제목<input name="rtitle" maxlength="40" value="${esc(rvTitle({orig,rtitle:t.rtitle}))}"></label><label>요약<textarea name="body" rows="5" required>${t.orig?esc(t.body):''}</textarea></label><small>원문은 후기 칸에 보관됩니다. 개인이 특정될 정보는 빼 주세요.</small><div class="row"><button class="main">요약 저장</button><button type="button" id="cancel">취소</button></div>`;
+ const f=$('form'),snap=()=>JSON.stringify([...new FormData(f)]),first=snap();
+ const close=()=>{if(snap()===first||confirm('저장하지 않고 닫을까요?'))$('dlg').close()};
+ $('cancel').onclick=$('x').onclick=close;
+ $('dlg').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
+ f.onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(f)),body=x.body.trim();
+  if(!body)return alert('요약을 입력해 주세요.');
+  const cur=data.find(y=>y.id===id);if(!cur||cur.deleted){alert('그사이 삭제된 글입니다.');return $('dlg').close()}
+  const keep=cur.orig?{}:{orig:cur.body,origBy:cur.author||'',origAt:cur.month||''};
+  const n={...cur,...keep,body,rtitle:x.rtitle.trim(),sumBy:me.id,sumAt:Date.now(),title:`[${cur.icao} ${cur.section}] ${body.slice(0,30)}`,updated:Date.now()};
+  if(save([...data.filter(y=>y.id!==id),logged(cur,n)||n]))$('dlg').close()};
+ $('dlg').showModal();$('dlg').scrollTop=0;
+}
+function undoSum(id){
+ const t=data.find(x=>x.id===id);if(!t||!t.orig||!me.id||!confirm('요약을 지우고 원문을 다시 항목에 표시할까요?'))return;
+ const {orig,origBy,origAt,sumBy,sumAt,rtitle,...rest}=t,n={...rest,body:orig,title:`[${t.icao} ${t.section}] ${orig.trim().slice(0,30)}`,updated:Date.now()};
+ rvId='';save([...data.filter(x=>x.id!==id),logged(t,n)||n]);
+}
 function apAct(e){
- const t=e.target.closest('button');if(!t)return;const {a,af,add,jump}=t.dataset;
- if(a)openAp(a);
+ const t=e.target.closest('button');if(!t)return;const {a,af,add,jump,sum,rv,rvback,rvmore,undo}=t.dataset;
+ if(sum)sumTip(sum);
+ else if(rv){rvY=$('apdlg').scrollTop;rvId=rv;renderAp();$('apdlg').scrollTop=0}
+ else if(rvback)backRv();
+ else if(rvmore){rvAll=!rvAll;renderAp()}
+ else if(undo)undoSum(undo);
+ else if(a)openAp(a);
  else if(jump)$('apbody').querySelector(`[data-sec="${jump}"]`).scrollIntoView({block:'start'});
  else if(af){const k='ap:'+af;favs.has(k)?favs.delete(k):favs.add(k);saveFav();render()}
  else if(add!==undefined)editTip({},{icao:apId,section:add});
@@ -748,7 +798,7 @@ $('apreg').onchange=()=>{picked('apffbtn',['apreg']);$('apform').requestSubmit()
 $('apq').oninput=()=>{if(!$('apq').value&&apApplied.q){apApplied={q:'',r:$('apreg').value};renderAirports()}};
 $('apfav').onclick=()=>$('favbtn').onclick();
 $('apmore').onclick=()=>{apGone=!apGone;renderAirports()};
-$('apx').onclick=()=>$('apdlg').close();
+$('apx').onclick=()=>rvId?backRv():$('apdlg').close();
 $('apall').onclick=()=>{apEvery=!apEvery;renderAirports()};
 ['aphit','aplist','apgone','apbody','favlist'].forEach(i=>$(i).onclick=apAct);
 let lastTab;try{lastTab=localStorage.getItem('casenote-tab')}catch(e){}
