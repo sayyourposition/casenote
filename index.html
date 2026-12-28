@@ -268,6 +268,12 @@ main.one>:not(.top),main.one>#stale{width:400px;max-width:none;margin-left:0;mar
 #toolout>*{max-width:720px}
 #toolout:empty{display:flex;align-items:center;justify-content:center}#toolout:empty::before{content:'왼쪽에 입력하면 여기에 해석이 보입니다';color:var(--sub);font-size:14px}
 }
+/* 3.0 가로 홈 화면 앱: 상단 흐림(iOS) 구간 아래로 24px 내림 */
+@media (min-width:1000px) and (orientation:landscape){
+html.home .top{padding-top:36px!important}
+html.home #view.pane[open],html.home #apdlg.pane[open],html.home #brdlg.pane[open]{padding-top:40px}
+html.home #toolout{padding-top:36px}
+}
 </style></head><body><script>try{if(!JSON.parse(localStorage.getItem('casenote-me')||'{}').id)document.documentElement.classList.add('gated')}catch(e){document.documentElement.classList.add('gated')}</script>
 <div id="sbar" aria-hidden="true"></div><div id="gate"><h1>casenote</h1><p>로그인해야 볼 수 있습니다</p><button class="main" id="gatebtn">로그인</button><small>처음 한 번은 인터넷 연결이 필요합니다.<br>로그인한 기기는 오프라인에서도 열립니다.</small></div>
 <main>
