@@ -92,17 +92,66 @@ section{border-top:0;margin-top:16px}section h2{font-size:14px;color:var(--sub)}
 #apbody .tipfoot button{min-width:44px;min-height:44px;padding:0 6px;margin:-10px 0 -6px}
 /* 2.34 탭 아래 줄은 무채색 */
 :root:not([data-theme=dark]) .tabs{border-bottom-color:#e3e5e8}
+/* 2.35 카드 헤더, 상세창, 가로 2단 */
+:root:not([data-theme=dark]){--line:#e3e5e8}
+:root[data-theme=dark]{--btn:#6cc4ea}
+.top,:root:not([data-theme=dark]) .top{display:block;background:#ff5000;color:#fff;border:0;border-radius:16px;padding:8px;margin:0 0 8px}
+.top .t{display:flex;align-items:center;gap:12px;padding:2px 0 8px 8px}.top h1{font-size:24px;line-height:36px}
+.top .fl{flex:1;display:flex;align-items:center;gap:6px;opacity:.75;min-width:0}.top .fl i{flex:1;border-top:2px dashed currentColor}.top .fl svg{width:18px;height:18px;transform:rotate(45deg);flex:none}
+.top .icons button{width:44px;height:40px;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;display:flex;align-items:center;justify-content:center}.top #syncbtn{color:#fff}
+.top .tabs,:root:not([data-theme=dark]) .top .tabs{gap:0;margin:0;border:0;background:var(--card);border-radius:8px;overflow:hidden}
+.top .tabs button,.top .tabs [aria-pressed=true]{position:relative;border:0;border-radius:0;background:none;color:var(--sub);font-size:18px;font-weight:700;line-height:1.2;padding:10px 0 13px}
+.top .tabs button+button{border-left:1px solid var(--line)}
+.top .tabs small{font-size:12px;font-weight:500;margin-top:2px;color:inherit}
+.top .tabs [aria-pressed=true]{color:#c23f00}
+.top .tabs [aria-pressed=true]::after{content:"";position:absolute;left:22%;right:22%;bottom:5px;height:4px;border-radius:2px;background:#ff5000}
+:root[data-theme=dark] .top{background:#17303d;color:#ececec;border:1px solid #2f5a70}
+:root[data-theme=dark] .top .fl{color:#6cc4ea}
+:root[data-theme=dark] .top .icons button{border-color:#3d6a80;color:#cfe6f2}
+:root[data-theme=dark] .top .tabs{background:#10222c}
+:root[data-theme=dark] .top .tabs button{color:#a9bcc6}:root[data-theme=dark] .top .tabs button+button{border-left-color:#24414f}
+:root[data-theme=dark] .top .tabs [aria-pressed=true]{color:#7fd0f5}:root[data-theme=dark] .top .tabs [aria-pressed=true]::after{background:#6cc4ea}
+.today{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;text-align:left;background:none;border:0;border-left:4px solid #00a7e1;border-radius:0;padding:6px 0 6px 8px;margin:10px 0 0;font-size:14px}
+.today[hidden]{display:none}.today small{flex:none;font-weight:700;font-size:12px}.today span{flex:none;color:var(--blue);font-weight:700}.today b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+main .item,main .item.rep,main .item.apt{padding-left:10px;padding-right:10px}
+:root:not([data-theme=dark]) .jump .new{color:var(--blue)}
+#view[open],#apdlg[open]{padding-top:16px}
+#view .bar,#apdlg .bar{position:sticky;top:-16px;height:48px;margin:0 0 -48px;padding:0;justify-content:flex-end;align-items:center;background:none;z-index:3;pointer-events:none}
+#view.scrolled .bar,#apdlg.scrolled .bar{background:var(--bg);border-bottom:1px solid var(--line)}
+#view .bar>b,#apdlg .bar>b{display:none}
+#vx,#apx{pointer-events:auto;border:0;background:var(--bg);min-width:44px;min-height:44px;font-size:20px}
+#view .dtop,#apdlg .dtop{padding-right:48px;min-height:44px}#vbody>h2{padding-right:48px}
+@media (max-width:599px){#view[open]:not(.pane),#apdlg[open]:not(.pane){position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border:0;border-radius:0}}
+@media (min-width:600px){#view[open]:not(.pane),#apdlg[open]:not(.pane){position:fixed;top:0;bottom:auto;margin:0 auto;max-height:96vh;max-height:96dvh;border-radius:0 0 16px 16px}
+#view:not(.pane)::backdrop,#apdlg:not(.pane)::backdrop{background:rgba(0,0,0,.68)}}
+#view[open]:not(.pane),#apdlg[open]:not(.pane){border-top:4px solid #ff5000}
+:root[data-theme=dark] #view[open]:not(.pane),:root[data-theme=dark] #apdlg[open]:not(.pane){border-top-color:#6cc4ea}
+#panehint{display:none}
+.item.sel{background:#f0f1f3;box-shadow:inset 4px 0 #ff5000}:root[data-theme=dark] .item.sel{background:#17303d;box-shadow:inset 4px 0 #6cc4ea}
+@media (min-width:1000px) and (orientation:landscape){
+main{max-width:none;margin:0;padding:10px 16px}
+main>:not(.top){width:400px}
+main.one>:not(.top){width:auto;max-width:720px;margin-left:auto;margin-right:auto}
+.top,:root:not([data-theme=dark]) .top{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 16px}
+.top .t{display:contents}.top h1{order:1;font-size:22px}.top .fl{order:2;flex:0 0 96px}.top .tabs{order:3;flex:1}.top .icons{order:4}
+.top .tabs button,.top .tabs [aria-pressed=true]{padding:10px 0 12px}.top .tabs small{display:inline;margin-left:8px}
+.top .tabs [aria-pressed=true]::after{bottom:4px;height:3px}
+#view.pane[open],#apdlg.pane[open],#panehint.on{position:fixed;inset:var(--panetop,80px) 16px calc(12px + env(safe-area-inset-bottom)) 436px;margin:0;width:auto;height:auto;max-width:none;max-height:none;border:1px solid var(--line);border-radius:12px;overflow:auto;z-index:2}
+#view.pane .bar,#apdlg.pane .bar{display:none}
+#view.pane .dtop,#apdlg.pane .dtop{padding-right:0}#view.pane #vbody>h2{padding-right:0}
+#panehint.on{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;z-index:1;pointer-events:none}
+}
 </style></head><body><main>
-<div class="top"><h1>casenote</h1><span class="icons"><button id="syncbtn" aria-label="동기화" title="동기화"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button id="theme"></button></span></div>
+<div class="top"><div class="t"><h1>casenote</h1><span class="fl" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><i></i></span><span class="icons"><button id="syncbtn" aria-label="동기화" title="동기화"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button id="theme"></button></span></div><nav class="tabs"><button id="tfor">FOR<small id="nfor"></small></button><button id="tap">AIRPORT<small id="nap"></small></button><button id="ttool">TOOL<small>NOTAM · FPL</small></button></nav></div>
 <div id="stale" role="status" hidden><span><strong>12시간 넘게 동기화되지 않았습니다</strong><br><small id="staleat"></small></span><button class="main" id="stalebtn">⟳ 동기화</button></div>
 <p id="toast" role="status" hidden></p>
 <div class="sync"><small id="sync">로그인하면 자동으로 동기화합니다.</small><span><button id="pwbtn" hidden>비밀번호 변경</button> <button id="auth">로그인</button></span></div>
 <p id="err" class="warn" hidden></p>
-<nav class="tabs"><button id="tfor">FOR</button><button id="tap">AIRPORT</button><button id="ttool">TOOL</button></nav>
 <div id="forview">
 <div class="warn">학습 참고용 · 최신 POM, FOM, MEL 우선</div>
 <form id="sform" class="row find"><input id="q" type="search" enterkeyhint="search" placeholder="검색" aria-label="보고서 검색"><button hidden>검색</button><button type="button" id="ffbtn" aria-expanded="false">필터</button></form>
 <div id="ffbox" hidden><div class="row filters"><select id="fp"></select><select id="fs"></select><select id="fm"></select></div><div class="row"><button type="button" class="link" id="reset">초기화</button></div></div>
+<button type="button" id="today" class="today" hidden></button>
 <section id="hitsec" hidden><h2>검색 결과</h2><small id="count"></small><div id="list"></div><div class="row pager" id="pager" hidden><button id="prev">이전</button><small id="pageno"></small><button id="next">다음</button></div></section>
 <section><div class="hd"><h2>최근 보고서</h2><span class="links"><button class="link" id="favbtn">★ 즐겨찾기</button><button class="link go" id="add">+ 새 보고서</button></span></div><div id="recent"></div><div class="row"><button id="more"></button></div></section>
 <section><h2 id="edhead">수정된 보고서</h2><div id="edlist"></div><div class="row"><button id="edmore"></button></div></section>
@@ -133,7 +182,7 @@ section{border-top:0;margin-top:16px}section h2{font-size:14px;color:var(--sub)}
 · ATS FPL: FAA AIM 부록 4
 · SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
-<small style="text-align:right;margin-top:16px">버전 2.34</small></main><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">참고용 · 최신 AIP, NOTAM, 차트, 회사 자료 우선</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<small style="text-align:right;margin-top:16px">버전 2.35</small></main><div id="panehint" aria-hidden="true">왼쪽 목록에서 고르면 여기에 보입니다</div><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">참고용 · 최신 AIP, NOTAM, 차트, 회사 자료 우선</div><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -181,14 +230,14 @@ function renderView(){
  const foot=[['작성자',r.author||'미상'],['작성일',day(r.created||r.updated)],[r.deleted?'삭제일':'수정일',day(r.updated)]];
  $('vbody').innerHTML=`<h2>${esc(r.title)}</h2><small>${meta.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${tip?`<p>${esc(r.body)}</p>`:sec(r,['body','fix','ref','lesson'])}<div class="row">${r.deleted?(can(r)?`<button data-r="${esc(r.id)}">복구</button><button data-p="${esc(r.id)}">완전삭제</button>`:''):`<button data-f="${esc(r.id)}">${favs.has(r.id)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}</button><button data-e="${esc(r.id)}">수정</button>${can(r)?`<button data-d="${esc(r.id)}">삭제</button>`:''}`}</div><small class="foot">${foot.map(([k,v])=>`${k}: ${esc(v)}`).join('<br>')}</small>${logView(r)}`;
 }
-function show(id){viewId=id;renderView();$('view').showModal();$('view').scrollTop=0}
+function show(id){viewId=id;renderView();openDlg($('view'));$('view').scrollTop=0;markSel()}
 function renderFav(){
  if(!$('toolview').hidden){$('favlist').innerHTML=favTerms()||'<p>용어의 ☆를 누르면 여기에 모입니다.</p>';return}
  $('favlist').innerHTML=$('apview').hidden?data.filter(r=>!r.type&&!r.deleted&&favs.has(r.id)).sort((a,b)=>b.updated-a.updated).map(r=>item(r)).join('')||'<p>보고서를 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>'
   :airports().filter(a=>favs.has('ap:'+a.icao)).map(apItem).join('')||'<p>공항을 눌러 ☆ 즐겨찾기를 선택하면 여기에 모입니다.</p>';
 }
 function render(){
- queueMicrotask(decorate);
+ queueMicrotask(decorate);queueMicrotask(cardInfo);queueMicrotask(markSel);
  renderAirports();renderEdited();renderTool();
  if($('brdlg').open)renderBrief();
  if($('apdlg').open)renderAp();
@@ -440,7 +489,7 @@ function renderAp(){
   +have.map(block).join('')+(have.length?'':'<p><small>등록된 팁이 없습니다.</small></p>')
   +(none.length?`<div class="chips"><small>팁이 없는 항목에 추가</small>${none.map(n=>`<button data-add="${n}">+ ${n}</button>`).join('')}</div>`:'');
 }
-function openAp(icao){apId=icao;renderAp();$('apdlg').showModal();$('apdlg').scrollTop=0}
+function openAp(icao){apId=icao;renderAp();openDlg($('apdlg'));$('apdlg').scrollTop=0;markSel()}
 function renderAirports(){
  queueMicrotask(decorate);
  const all=airports(),words=apApplied.q.toLowerCase().split(/\s+/).filter(Boolean),r=apApplied.r,searching=words.length||r;
@@ -500,6 +549,9 @@ function apAct(e){
 function tab(n){
  for(const [name,view,btn] of [['for','forview','tfor'],['airport','apview','tap'],['tool','toolview','ttool']]){$(view).hidden=n!==name;$(btn).setAttribute('aria-pressed',n===name)}
  try{localStorage.setItem('casenote-tab',n)}catch(e){}
+ document.querySelector('main').classList.toggle('one',n==='tool');
+ for(const [id,name] of [['view','for'],['apdlg','airport']])if($(id).open&&$(id).classList.contains('pane')&&n!==name)$(id).close();
+ queueMicrotask(layout);
 }
 $('tfor').onclick=()=>tab('for');$('tap').onclick=()=>tab('airport');$('ttool').onclick=()=>tab('tool');
 $('apreg').innerHTML=opts(REG,'','모든 지역');
@@ -676,13 +728,55 @@ setInterval(()=>{if(!document.hidden&&Date.now()-lastUse()>=IDLE){resetScreen();
 /* 팝업이 열려 있는 동안 뒤 화면을 고정하고, 모두 닫히면 보던 위치로 돌아갑니다. */
 let lockY=0;
 function lockPage(){
- const open=!!document.querySelector('dialog[open]'),b=document.body;
+ const open=!!document.querySelector('dialog[open]:not(.pane)'),b=document.body;
  if(open===b.classList.contains('locked'))return;
  if(open){lockY=scrollY;b.style.top=-lockY+'px';b.classList.add('locked')}
  else{b.classList.remove('locked');b.style.top='';scrollTo(0,lockY)}
 }
-const watch=new MutationObserver(lockPage);
+/* 가로로 넓은 화면에서는 상세를 오른쪽 칸(뒤 화면을 막지 않는 창)으로 엽니다. */
+function wide(){return matchMedia('(min-width:1000px) and (orientation:landscape)').matches}
+function paneOk(d){
+ if(!wide()||$(d.id==='view'?'forview':'apview').hidden)return false;
+ if(d.id==='view'&&data.find(x=>x.id===viewId)?.type)return false;
+ return ![...document.querySelectorAll('dialog[open]')].some(x=>x!==d&&!x.classList.contains('pane'));
+}
+function openDlg(d){
+ const pane=paneOk(d);
+ if(d.open){if(d.classList.contains('pane')===pane)return;d.close()}
+ d.classList.toggle('pane',pane);d.classList.remove('scrolled');
+ if(!pane){d.showModal();return}
+ const other=$(d.id==='view'?'apdlg':'view');if(other.open&&other.classList.contains('pane'))other.close();
+ d.show();document.activeElement?.blur();
+}
+function markSel(){
+ const v=$('view').open&&$('view').classList.contains('pane'),a=$('apdlg').open&&$('apdlg').classList.contains('pane');
+ document.querySelectorAll('main .item').forEach(e=>e.classList.toggle('sel',!!(v&&e.dataset.v===viewId||a&&e.dataset.a===apId)));
+}
+function layout(){
+ /* 편집, 즐겨찾기 같은 다른 창이 떠 있으면 그대로 둡니다. */
+ if(![...document.querySelectorAll('dialog[open]')].some(x=>x.id!=='view'&&x.id!=='apdlg'))
+  for(const id of ['view','apdlg'])if($(id).open)openDlg($(id));
+ lockPage();
+ document.documentElement.style.setProperty('--panetop',Math.max(8,document.querySelector('.top').getBoundingClientRect().bottom+10)+'px');
+ $('panehint').classList.toggle('on',wide()&&$('toolview').hidden&&!document.querySelector('dialog.pane[open]'));
+ markSel();
+}
+function cardInfo(){
+ const reps=data.filter(r=>!r.type&&!r.deleted&&!r.purged);
+ $('nfor').textContent=reps.length+'건';$('nap').textContent=airports().length+'곳';
+ const t=$('today');t.hidden=!reps.length;if(!reps.length)return;
+ /* 한국 날짜가 바뀔 때마다 다른 사례 */
+ const r=[...reps].sort((a,b)=>String(a.id).localeCompare(String(b.id)))[Math.floor((Date.now()+324e5)/864e5)%reps.length];
+ const m=String(r.title).match(/^\[([A-Z]{3}(?:\s*\/\s*[A-Z]{3})*)\]\s*([\s\S]*)$/);
+ t.innerHTML=`<small>오늘의 사례</small>${m?`<span>${esc(m[1])}</span>`:''}<b>${esc(m&&m[2]?m[2]:r.title)}</b>`;
+ t.onclick=()=>show(r.id);
+}
+const watch=new MutationObserver(layout);
 document.querySelectorAll('dialog').forEach(d=>watch.observe(d,{attributes:true,attributeFilter:['open']}));
+new MutationObserver(markSel).observe(document.querySelector('main'),{childList:true,subtree:true});
+for(const id of ['view','apdlg'])$(id).addEventListener('scroll',e=>e.target.classList.toggle('scrolled',e.target.scrollTop>4));
+addEventListener('resize',layout);addEventListener('scroll',layout,{passive:true});
+queueMicrotask(layout);
 /* TOOL: NOTAM 약어, Q코드, ATS Flight Plan 해석. 입력 내용은 저장하거나 보내지 않습니다.
    기본 코드는 공개 자료와 대조한 것만 넣었고, 없는 것은 추측하지 않고 미확인으로 보여줍니다. */
 const CHECKED='2026-12-26';
