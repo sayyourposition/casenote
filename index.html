@@ -115,7 +115,6 @@ main .item,main .item.rep,main .item.apt{padding-left:10px;padding-right:10px}
 :root:not([data-theme=dark]) .jump .new{color:var(--blue)}
 #view[open],#apdlg[open]{padding-top:16px}
 #view .bar,#apdlg .bar{position:sticky;top:-16px;height:48px;margin:0 0 -48px;padding:0;justify-content:flex-end;align-items:center;background:none;z-index:3;pointer-events:none}
-#view.scrolled .bar,#apdlg.scrolled .bar{background:var(--bg);border-bottom:1px solid var(--line)}
 #view .bar>b,#apdlg .bar>b{display:none}
 #vx,#apx{pointer-events:auto;border:0;background:var(--bg);min-width:44px;min-height:44px;font-size:20px}
 #view .dtop,#apdlg .dtop{padding-right:48px;min-height:44px}#vbody>h2{padding-right:48px}
@@ -192,6 +191,26 @@ html.home main{padding-top:40px}
 .logrow{display:flex;gap:10px;align-items:baseline;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.logrow span{flex:1;font-size:14px}
 .logrow{align-items:center;min-height:48px}.logrow input{width:22px;height:22px;flex:none;margin:0;padding:0}.logrow b{white-space:nowrap}.logrow small{white-space:nowrap}.logbtns{margin-top:12px;gap:8px}
 @media(max-width:599px){#logdlg,#expdlg{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;border-top:4px solid #ff5000}:root[data-theme=dark] #logdlg,:root[data-theme=dark] #expdlg{border-top-color:#6cc4ea}}
+/* 3.0 상세창: X 버튼만 띄우고, 홈 화면 앱에서는 메인 화면 높이에 맞춤 */
+#brdlg .bar{background:none;pointer-events:none;z-index:3}#brdlg.scrolled .bar>b{visibility:hidden}
+#vx,#apx,#brx{pointer-events:auto;border:0;border-radius:50%;background:var(--bg)}#vx:focus,#apx:focus,#brx:focus{outline:none;box-shadow:none}
+@media (max-width:599px){
+html.home #view[open]:not(.pane),html.home #apdlg[open]:not(.pane),html.home #brdlg[open]:not(.pane),html.home #helpdlg[open],html.home #logdlg[open],html.home #expdlg[open]{position:fixed;inset:calc(env(safe-area-inset-top) + 40px) 0 0 0;margin:0;height:auto;max-height:none;border-radius:16px 16px 0 0}}
+@media (min-width:600px){
+html.home #view[open]:not(.pane),html.home #apdlg[open]:not(.pane){top:calc(env(safe-area-inset-top) + 40px);max-height:calc(100% - env(safe-area-inset-top) - 56px);border-radius:16px}
+html.home #brdlg[open]:not(.pane){top:calc(env(safe-area-inset-top) + 40px);height:calc(100% - env(safe-area-inset-top) - 56px);max-height:none;border-radius:16px}}
+html.home dialog:not(.pane)::backdrop{background:rgba(0,0,0,.6)}
+#view:not(.pane),#apdlg:not(.pane),#brdlg:not(.pane),#helpdlg,#logdlg,#expdlg{border-radius:0!important}
+/* 3.0 X·별표: 같은 크기와 같은 높이, 첫 줄에 맞춤 */
+#vx,#apx,#brx,.dtop .star{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:0;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center;border-radius:0}
+#vx::before,#apx::before,#brx::before,.dtop .star::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+#vx::before,#apx::before,#brx::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%206l12%2012M18%206L6%2018%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%206l12%2012M18%206L6%2018%27/%3E%3C/svg%3E")}
+.dtop .star::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5l2.6%205.3%205.9.9-4.2%204.1%201%205.8-5.3-2.8-5.3%202.8%201-5.8-4.2-4.1%205.9-.9z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5l2.6%205.3%205.9.9-4.2%204.1%201%205.8-5.3-2.8-5.3%202.8%201-5.8-4.2-4.1%205.9-.9z%27/%3E%3C/svg%3E")}
+.dtop .star[aria-pressed=true]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5l2.6%205.3%205.9.9-4.2%204.1%201%205.8-5.3-2.8-5.3%202.8%201-5.8-4.2-4.1%205.9-.9z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.5l2.6%205.3%205.9.9-4.2%204.1%201%205.8-5.3-2.8-5.3%202.8%201-5.8-4.2-4.1%205.9-.9z%27/%3E%3C/svg%3E")}
+#vx,#apx,#brx{color:var(--sub);margin-right:-10px}
+#view .bar,#apdlg .bar{top:-8px;height:44px;margin:-8px 0 -36px}
+.dtop{gap:0}.dtop h2{padding-right:8px}.dtop .star{margin-top:-12px}
+#view .dtop,#apdlg .dtop{padding-right:34px}#view.pane .dtop,#apdlg.pane .dtop{padding-right:0}#view.pane .star,#apdlg.pane .star{margin-right:-10px}
 </style></head><body><main>
 <div class="top"><div class="t"><h1>casenote</h1><span class="fl" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><i></i></span><span class="icons"><button id="syncbtn" aria-label="동기화" title="동기화"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button id="theme"></button></span></div><nav class="tabs"><button id="tfor">FOR<small id="nfor"></small></button><button id="tap">AIRPORT<small id="nap"></small></button><button id="ttool">TOOL<small>NOTAM · FPL</small></button></nav></div>
 <div id="stale" role="status" hidden><span><strong>12시간 넘게 동기화되지 않았습니다</strong><br><small id="staleat"></small></span><button class="main" id="stalebtn">⟳ 동기화</button></div>
@@ -871,7 +890,7 @@ function cardInfo(){
 const watch=new MutationObserver(layout);
 document.querySelectorAll('dialog').forEach(d=>watch.observe(d,{attributes:true,attributeFilter:['open']}));
 new MutationObserver(markSel).observe(document.querySelector('main'),{childList:true,subtree:true});
-for(const id of ['view','apdlg'])$(id).addEventListener('scroll',e=>e.target.classList.toggle('scrolled',e.target.scrollTop>4));
+for(const id of ['view','apdlg','brdlg'])$(id).addEventListener('scroll',e=>e.target.classList.toggle('scrolled',e.target.scrollTop>4));
 addEventListener('resize',layout);addEventListener('scroll',layout,{passive:true});
 queueMicrotask(layout);
 /* TOOL: NOTAM 약어, Q코드, ATS Flight Plan 해석. 입력 내용은 저장하거나 보내지 않습니다.
