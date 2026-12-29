@@ -309,6 +309,16 @@ textarea.gripped{display:block;resize:none;line-height:1.6;border-radius:8px 8px
 .rg b{font-weight:600}.rg small{flex:1}.rg i{font-style:normal;color:var(--sub);font-size:20px;transition:transform .15s}.rg[aria-expanded=true] i{transform:rotate(90deg)}
 .rgbody{padding-left:12px}.pager button:disabled{opacity:.4}.apgrid small{display:inline;margin-left:4px;font-size:11px}
 @media (min-width:1000px) and (orientation:landscape){#view.pane #vbody,#apdlg.pane #apbody,#brdlg.pane #brout{min-height:calc(100% + 1px)}#panehint.on{pointer-events:auto}}
+/* 목록 글자 세 단계: 메뉴명 17/600, 목록 제목 16/500, 부가 정보 13/400. 화살표는 펼치는 곳에만 ▶▼ */
+#forview section>.hd h2,#forview section>h2,#apview section>.hd h2,#apview section>h2,#toolview section h2,#apbody .rvh{font-size:17px;font-weight:600}#toolview section h2{padding-left:10px}
+#forview section>.hd,#forview section>h2,#apview section>.hd,#apview section>h2{padding:0 10px}main section .hd h2{padding:0}#apbody .rvh{padding-left:10px}
+#forview .item b,#forview .item.rep b,#apview .item b,#favlist .item b{font-size:16px;font-weight:500}
+#forview .item small,#apview .item small{font-size:13px}
+main .item b,main .item.rep b,main .item.apt b,#favlist .item b,main .nl b,#apbody .rl b,.rg b,#tmlist .thead b,#tmgone .thead b{font-size:16px;font-weight:500}
+main .item small,#favlist .item small,main .nl small,#apbody .rl small,.rg small{font-size:13px;font-weight:400}
+#apbody .rl{display:block;min-height:52px;padding:8px 10px}#apbody .rl b,#apbody .rl small{display:block}
+.rg{gap:8px}.rg::before{content:'▶';flex:0 0 12px;font-size:11px;color:var(--sub)}.rg[aria-expanded=true]::before{content:'▼'}
+.rgbody{padding-left:20px}
 </style></head><body><script>try{if(!JSON.parse(localStorage.getItem('casenote-me')||'{}').id)document.documentElement.classList.add('gated')}catch(e){document.documentElement.classList.add('gated')}</script>
 <div id="sbar" aria-hidden="true"></div><div id="gate"><h1>casenote</h1><p>로그인해야 볼 수 있습니다</p><button class="main" id="gatebtn">로그인</button><small>처음 한 번은 인터넷 연결이 필요합니다.<br>로그인한 기기는 오프라인에서도 열립니다.</small></div>
 <main>
@@ -749,7 +759,7 @@ function targetText(n){
  const m=known(),g=n.groups||[],l=k=>(n[k]||[]).map(c=>apShort(c,m)).join(', ');
  return [g.length===REG.length?'전체 공항':g.join(', '),l('add'),l('skip')&&'제외: '+l('skip')].filter(Boolean).join(' · ')||'지정 안 함';
 }
-const noteRow=n=>`<button class="nl" data-note="${esc(n.id)}"><span><b>${esc(n.title)}</b><small>${esc([n.cat,n.author||'미상',ymd(n.updated).slice(0,5)].join(' · '))}</small></span><i>›</i></button>`;
+const noteRow=n=>`<button class="nl" data-note="${esc(n.id)}"><span><b>${esc(n.title)}</b><small>${esc([n.cat,n.author||'미상',ymd(n.updated).slice(0,5)].join(' · '))}</small></span></button>`;
 let noteId='',noteCat='',noteEvery=false;
 function renderNotes(){
  const all=notes().filter(n=>!noteCat||n.cat===noteCat).sort((a,b)=>b.updated-a.updated);
@@ -863,13 +873,13 @@ function renderAp(){
   return;
  }
  rvId='';
- const rvRow=t=>`<button class="rl" data-rv="${esc(t.id)}"><b>${esc(rvTitle(t))}</b><small>${esc([t.origBy||t.author||'미상',ymTip(t.origAt)].filter(Boolean).join(' · '))}</small><i>›</i></button>`;
+ const rvRow=t=>`<button class="rl" data-rv="${esc(t.id)}"><b>${esc(rvTitle(t))}</b><small>${esc([t.origBy||t.author||'미상',ymTip(t.origAt)].filter(Boolean).join(' · '))}</small></button>`;
  const more=(on,len,attr,word)=>len>3?`<button class="rvmore" ${attr}="1">${on?'최근 3건만 보기':`전체 ${word} 보기 (${len}건)`}</button>`:'';
  const rvHtml=rvs.length?`<div class="rvsec"><div class="rvh">후기 ${rvs.length}건</div><div id="rvlist"></div>${more(rvAll,rvs.length,'data-rvmore','후기')}</div>`:'';
  const tips=n=>a?a.tips.filter(t=>t.section===n):[],head=n=>`<div class="band"><h3>${n}</h3><button class="plus" data-add="${n}" aria-label="${n} 팁 추가">+</button></div>`;
  const tip=t=>`<div class="tip"><p>${esc(t.body)}</p><div class="tipfoot"><small>${esc(t.author||'미상')}${t.orig?' 작성 · '+esc(t.sumBy||'미상')+' 요약':''}${t.month?' · '+ymTip(t.month)+' 확인':''}${stale(t)?' <strong>확인 필요</strong>':''}</small><span>${t.orig?`<button data-rv="${esc(t.id)}">원문 보기</button>${can(t)?'':`<button data-sum="${esc(t.id)}">요약 수정</button>`}`:isLong(t.body)&&me.id?`<button data-sum="${esc(t.id)}">요약</button>`:''}${can(t)?`<button data-move="${esc(t.id)}">노트로</button><button data-e="${esc(t.id)}">수정</button><button data-d="${esc(t.id)}">삭제</button>`:''}</span></div>${logView(t)}</div>`;
  const block=n=>`<div class="apblock${n==='CAUTION'?' caut':''}" data-sec="${n}">${head(n)}${tips(n).map(tip).join('')}</div>`;
- const ns=notesFor(apId),noteRl=n=>`<button class="rl" data-note="${esc(n.id)}"><b>${esc(n.title)}</b><small>${esc([n.cat,n.author||'미상',ymTip(new Date(n.updated).toLocaleDateString('sv').slice(0,7))].join(' · '))}</small><i>›</i></button>`;
+ const ns=notesFor(apId),noteRl=n=>`<button class="rl" data-note="${esc(n.id)}"><b>${esc(n.title)}</b><small>${esc([n.cat,n.author||'미상',ymTip(new Date(n.updated).toLocaleDateString('sv').slice(0,7))].join(' · '))}</small></button>`;
  const noteHtml=`<div class="rvsec" data-sec="NOTE"><div class="rvh nhd"><span>운항노트 ${ns.length}건</span><button class="link go" data-nadd="1">+ 새 노트</button></div><div id="nlist"></div>${more(nAll,ns.length,'data-nmore','노트')}</div>`;
  const have=SECS.filter(n=>tips(n).length),none=SECS.filter(n=>!tips(n).length),code=info.icao+(info.iata?' / '+info.iata:'');
  $('apbody').innerHTML=`<div class="dtop"><h2><span class="code">${esc(code)}</span>${esc(info.name||'')}</h2><button class="star" data-af="${esc(apId)}" aria-pressed="${fav}" aria-label="즐겨찾기">${fav?'★':'☆'}</button></div>`
@@ -885,7 +895,7 @@ let apOpen='';
 function apTree(all){
  const fav=all.filter(a=>favs.has('ap:'+a.icao));
  return (fav.length?`<h3>즐겨찾기</h3>${fav.map(apItem).join('')}`:'')
-  +REG.map(g=>{const l=all.filter(a=>a.region===g),on=apOpen===g;return l.length?`<button class="rg" data-rg="${g}" aria-expanded="${on}"><b>${g}</b><small>${l.length}곳</small><i>›</i></button>${on?`<div class="rgbody">${l.map(apItem).join('')}</div>`:''}`:''}).join('');
+  +REG.map(g=>{const l=all.filter(a=>a.region===g),on=apOpen===g;return l.length?`<button class="rg" data-rg="${g}" aria-expanded="${on}"><b>${g}</b><small>${l.length}곳</small></button>${on?`<div class="rgbody">${l.map(apItem).join('')}</div>`:''}`:''}).join('');
 }
 function renderAirports(){
  queueMicrotask(decorate);renderNotes();
