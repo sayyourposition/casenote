@@ -324,9 +324,12 @@ html.home #toolout{padding-top:36px}
 · Q코드: FAA NOTAM Order 부록 B
 · Q) 줄 분류 코드: FAA ICAO NOTAM 양식 예시
 · ATS FPL: FAA AIM 부록 4
-· SNOWTAM: ICAO APAC SNOWTAM 안내서</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
+· SNOWTAM·ASHTAM·NOTAM 항목·공고 목적: ICAO Doc 10066 PANS-AIM 발췌본 (RWYCC 뜻은 ICAO APAC SNOWTAM 안내서)
+참고용이며 최신 AIP/NOTAM/회사 자료가 우선합니다.</p><p>붙여넣은 전문은 이 기기에서만 해석하며 저장하거나 서버로 보내지 않습니다.</p></details>
 </div>
 <div class="helprow"><button type="button" class="link" id="explog" hidden>내보내기 기록</button><button type="button" class="link" onclick="document.getElementById('helpdlg').showModal()">사용법</button><small>버전 3.0</small></div></main><div id="panehint" aria-hidden="true">왼쪽 목록에서 고르면 여기에 보입니다</div><dialog id="helpdlg"><div class="bar"><b>사용법</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><details><summary>처음 시작하기</summary><ul><li><b>로그인해야</b> 모든 화면이 열립니다. 로그아웃하면 다시 가려집니다</li><li>받은 아이디와 비밀번호로 로그인합니다</li><li>처음 로그인한 뒤 <b>비밀번호 변경</b>을 해 주세요</li><li><b>홈 화면에 추가</b>하면 앱처럼 열립니다<br>아이폰·아이패드: Safari의 공유 버튼<br>안드로이드: Chrome의 메뉴(⋮)</li></ul></details><details><summary>FOR · 사례</summary><ul><li><b>사례 검색</b>에 낱말을 넣고 검색합니다. <b>필터</b>로 좁히고 <b>초기화</b>로 지웁니다</li><li><b>+ 새 보고서</b>로 등록합니다. 같은 FOR 번호는 중복 확인을 합니다</li><li>☆를 누르면 즐겨찾기에 담깁니다. 즐겨찾기는 이 기기에만 저장됩니다</li><li><b>오늘의 사례</b>는 00시와 12시(한국시간)에 바뀝니다</li></ul></details><details><summary>AIRPORT · 공항</summary><ul><li>공항 코드, 이름, 팁 내용으로 검색합니다</li><li><b>+ 새 팁</b>으로 공항별 팁을 남깁니다</li><li>긴 글은 <b>요약</b>을 눌러 핵심만 남길 수 있습니다. 처음 쓴 글은 공항 화면 아래 <b>후기</b>에 그대로 보관되고, <b>원문으로 되돌리기</b>도 됩니다</li><li><b>출·도착 브리핑</b>에 출발, 도착, 교체 공항을 ICAO 코드로 넣으면 팁을 모아 보여줍니다<br>브리핑 위쪽의 <b>도착 확인</b>에 HL 뒤 숫자 4자리를 넣으면 Flightradar24가 열립니다. <b>온라인에서만</b> 쓸 수 있습니다</li></ul></details><details><summary>TOOL · NOTAM, FPL</summary><ul><li>약어, Q코드, ATS FPL, SNOWTAM 전문을 붙여 넣으면 풀이해 줍니다</li><li>없는 용어는 <b>새 용어 추가</b>로 등록합니다</li></ul></details><details><summary>동기화와 오프라인</summary><ul><li>저장된 내용은 <b>오프라인에서도</b> 볼 수 있습니다</li><li>동기화는 로그인한 상태에서 정해진 시간대(00·06·12·18시)가 바뀌거나 고친 내용이 있을 때 자동으로 합니다</li><li>바로 받으려면 위의 <b>새로고침 버튼</b>을 누릅니다</li><li>60분 동안 쓰지 않으면 검색어와 입력값이 지워집니다. 저장한 자료는 남습니다</li></ul></details><details><summary>꼭 지켜 주세요</summary><ul><li><b>편명, 편조 등 개인 신상</b>이 특정될 수 있는 정보는 적지 않습니다</li><li>학습 참고용입니다. 최신 POM, FOM, MEL, AIP, NOTAM, 회사 자료가 우선입니다</li><li><b>내보내기</b>는 로그인하고 온라인일 때만 되며, 아이디·시각·건수가 <b>기록되어 관리자가 확인</b>합니다</li><li>내보낸 파일에는 민감한 내용이 있을 수 있으니 밖으로 공유하지 말아주세요</li></ul></details></dialog><dialog id="expdlg"><div class="bar"><b>내보내기</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><p id="expmsg" aria-live="polite"></p><button type="button" id="expok" class="main">확인하고 내보내기</button><button type="button" id="expsave" class="main" hidden>파일 저장</button></dialog><dialog id="logdlg"><div class="bar"><b>내보내기 기록</b><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div><div id="loglist"></div></dialog><dialog id="brdlg"><div class="bar"><b>출·도착 브리핑</b><button id="brx" aria-label="닫기">✕</button></div><div class="warn">참고용 · 최신 AIP, NOTAM, 차트, 회사 자료 우선</div><form id="inb" class="inb" novalidate><b>받을 비행기 도착 확인</b><div class="r"><label class="f">HL<input id="inbno" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="숫자 4자리" aria-label="테일넘버 숫자 4자리"></label><button id="inbgo">도착 확인 ↗</button></div><small id="inbmsg" aria-live="polite"></small></form><div class="route"><label>출발<input id="br-dep" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brswap" aria-label="출발과 도착 바꾸기">⇄</button><label>도착<input id="br-arr" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label></div><div class="altn"><label>교체 공항 (선택)<input id="br-altn" list="brcodes" autocomplete="off" autocapitalize="characters" placeholder="ICAO"></label><button id="brclear">초기화</button></div><datalist id="brcodes"></datalist><div id="brout"></div></dialog><dialog id="apdlg"><div class="bar"><b>공항 정보</b><button id="apx" aria-label="닫기">✕</button></div><div id="apbody"></div></dialog><dialog id="favdlg"><div class="bar"><b>즐겨찾기</b><button id="favx" aria-label="닫기">✕</button></div><div id="favlist"></div></dialog><dialog id="view"><div class="bar"><b>세부 내용</b><button id="vx" aria-label="닫기">✕</button></div><div id="vbody"></div></dialog><dialog id="login"><form id="lform"><div class="bar"><b>로그인</b><button type="button" id="lx" aria-label="닫기">✕</button></div><p id="lnote"></p><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="pw" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">로그인</button></div></form></dialog><dialog id="pwdlg"><form id="pwform"><div class="bar"><b>비밀번호 변경</b><button type="button" id="px" aria-label="닫기">✕</button></div><label>현재 비밀번호<input name="old" type="password" autocomplete="current-password" required></label><label>새 비밀번호 (8자 이상)<input name="n1" type="password" autocomplete="new-password" required></label><label>새 비밀번호 확인<input name="n2" type="password" autocomplete="new-password" required></label><div class="row"><button class="main">변경</button></div></form></dialog><dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<script src="tooldata.js"></script>
+<script>if(typeof TD==='undefined')window.TD={missing:true,doc:'',ver:'',warn:'',purpose:{},qx:{},type:{},item:{},snow:{validH:'',easa:[]},ash:{}};</script>
 <script>
 addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 addEventListener('unhandledrejection',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+(e.reason&&e.reason.message||e.reason)}});
@@ -1226,6 +1229,7 @@ PBN|성능기반항행
 PCN|포장 분류번호
 PDC|출발 전 허가
 PERM|영구
+PIB|비행전 정보게시 (비행 전 브리핑 자료)
 PJE|낙하산 강하 훈련
 PN|사전 통보 필요
 PPR|사전 허가 필요
@@ -1784,6 +1788,7 @@ PBN|Performance-based navigation
 PCN|Pavement classification number
 PDC|Pre-departure clearance
 PERM|Permanent
+PIB|Pre-flight information bulletin
 PJE|Parachute jumping exercise
 PN|Prior notice required
 PPR|Prior permission required
@@ -2403,7 +2408,7 @@ function basicCard(key){
  else if(group===SG){mean=SCOPE[code]?.[1];en=SCOPE[code]?.[0];src='ql'}
  else{const s=FPLSETS.find(x=>x[0]===group);mean=s&&s[1].get(code);en=s&&fen(s[1],code);src='fp'}
  if(!mean)return '';
- return `<div class="term"><div class="thead"><b>${esc(code)}</b><span class="cat">${esc(group)}</span>${star(key)}</div>${en?`<p class="en">${esc(en)}</p>`:''}<p>${esc(mean)}</p><small><a href="${src==='ql'?QSRC:SRC[src][1]}" target="_blank" rel="noopener">${src==='ql'?'FAA ICAO NOTAM 양식 예시':src==='ab'?'MY AIP GEN 2.2':src==='q'?'FAA Q-code':'FAA AIM App.4'}</a> · ${CHECKED} 대조</small></div>`;
+ return `<div class="term"><div class="thead"><b>${esc(code)}</b><span class="cat">${esc(group)}</span>${star(key)}</div>${en?`<p class="en">${esc(en)}</p>`:''}<p>${esc(mean)}</p>${code==='PIB'&&group==='NOTAM 약어'?`<small>국내 항공정보 업무기준의 용어(비행전정보게시) · ${esc(TD.doc)} 4쪽의 PIB · 2026-12-29 추가</small>`:group===PG?tdsrc(TD.purpose[code].p):`<small><a href="${src==='ql'?QSRC:SRC[src][1]}" target="_blank" rel="noopener">${src==='ql'?'FAA ICAO NOTAM 양식 예시':src==='ab'?'MY AIP GEN 2.2':src==='q'?'FAA Q-code':'FAA AIM App.4'}</a> · ${CHECKED} 대조</small>`}</div>`;
 }
 const userCard=t=>`<div class="term"><div class="thead"><b>${esc(t.code)}</b>${star(t.id)}</div><p>${esc(t.mean)}</p>${t.note?`<p class="note">${esc(t.note)}</p>`:''}<small><strong>직접 추가</strong> · ${esc(t.cat||'기타')}${t.src?' · 근거: '+esc(t.src):' · 근거 미기재'} · ${esc(t.author||'미상')}, ${ymd(t.created||t.updated)}</small><button data-v="${esc(t.id)}">상세 · 수정</button></div>`;
 const hits=code=>{
@@ -2428,17 +2433,18 @@ function equip(s){
 }
 function qcode(q){
  const a=q.slice(1,3),c=q.slice(3,5);
- const get=(code,ko,en,none)=>code==='XX'?{ko:none,en:'Plain language'}:{ko:ko.get(code),en:en.get(code)};
+ const get=(code,ko,en,none)=>q==='QKKKK'||code==='TT'?TD.qx[q==='QKKKK'?'KKKK':'TT']:code==='XX'?{ko:none,en:'Plain language'}:{ko:ko.get(code),en:en.get(code)};
  const x=get(a,QS,QS_EN,'분류에 없는 대상 (E항 평문 확인)'),y=c?get(c,QC,QC_EN,'분류에 없는 상태 (E항 평문 확인)'):null;
  const part=(code,label,body)=>`<div class="qpart"><b>${esc(code)}</b><div><small>${label}</small>${body}</div></div>`;
  const mean=v=>v.ko?`<span class="en">${esc(v.en)}</span><span>${esc(v.ko)}</span>`:'<span><strong>미확인</strong></span>';
- const sum=y&&x.ko&&y.ko?`<p class="en">${esc(x.en)} · ${esc(y.en)}</p><p>${esc(x.ko)} · ${esc(y.ko)}</p>`:'';
+ const sum=y&&x.ko&&y.ko&&q!=='QKKKK'?`<p class="en">${esc(x.en)} · ${esc(y.en)}</p><p>${esc(x.ko)} · ${esc(y.ko)}</p>`:'';
  return `<div class="term"><div class="thead"><b>${esc(q)}</b><span class="cat">NOTAM Q코드</span></div>${sum}${part('Q','NOTAM Code 표시','')}${part(a,'2·3번째 글자 : 대상',mean(x))}${y?part(c,'4·5번째 글자 : 상태',mean(y)):''}<small><a href="${SRC.q[1]}" target="_blank" rel="noopener">FAA Q-code</a> · ${CHECKED} 대조 · NOTAM 원문(E항)을 함께 확인하세요.</small></div>`;
 }
 /* Q) 줄: FIR/Q코드/비행종류/목적/범위/하한/상한/좌표·반경 */
 const QSRC='https://www.faa.gov/air_traffic/flight_info/aeronav/notams/media/ICAO_NOTAM_Format_Example.pdf';
 const TRAFFIC={I:['Instrument Flight Rules (IFR)','계기비행'],V:['Visual Flight Rules (VFR)','시계비행'],K:['NOTAM is a Checklist','체크리스트 NOTAM']};
-const PURPOSE={N:['NOTAM selected for the immediate attention of aircraft operators','항공기 운항자의 즉각적인 주의가 필요'],B:['NOTAM selected for pre-flight information briefing','비행 전 브리핑 대상'],O:['NOTAM concerning flight operations','운항에 관한 사항'],M:['Miscellaneous NOTAM; not subject for briefing, but is available on request','기타 (브리핑 대상 아님, 요청 시 제공)'],K:['NOTAM is a Checklist','체크리스트 NOTAM']};
+const PURPOSE=Object.fromEntries(Object.entries(TD.purpose).map(([k,v])=>[k,[v.en,v.ko]]));
+const tdsrc=p=>`<small class="tds">${esc(TD.doc)} ${p}쪽 · ${esc(TD.ver)}<br>${esc(TD.warn)}</small>`;
 const SCOPE={A:['Aerodrome','비행장'],E:['Enroute','항로'],W:['Navigation warning','항행 경보'],K:['Checklist','체크리스트']};
 const bi=(c,m)=>`<div class="kv"><b>${c}</b><span>${m[c][0]}<br>${m[c][1]}</span></div>`;
 const each=(v,m)=>[...v].map(c=>bi(c,m)).join('');
@@ -2456,7 +2462,8 @@ function quals(u){
  const [,t,pu,sc,lo,hi,pos,rad]=m,fir=(u.match(/([A-Z]{4}) ?\/ ?Q[A-Z]{4}/)||[])[1];
  const box=(title,v,body)=>`<div class="sit"><b>${title} ${v}</b>${body}</div>`;
  const c=pos&&pos.match(/^(\d\d)(\d\d)([NS])(\d{3})(\d\d)([EW])$/);
- return `<div class="term"><h3>Q) 줄 분류 코드</h3>${fir?box('FIR',fir,''):''}${box('비행 종류',t,each(t,TRAFFIC))}${box('공고 목적',pu,each(pu,PURPOSE))}${box('적용 범위',sc,each(sc,SCOPE))}${lo?box('고도',lo+'/'+hi,`<span>${fl(lo)} ~ ${fl(hi)}</span>`):''}${c?box('위치',pos+(rad||''),`<span>${c[1]}°${c[2]}′${c[3]} ${c[4]}°${c[5]}′${c[6]}${rad?`, 반경 ${+rad} NM`:''}</span>`):''}${qsrc}</div>`;
+ const approx=lo||c?'<small>Q) 줄의 고도·반경은 검색·분류용 대략값입니다. 실제 구역과 고도는 E), F), G) 원문을 확인하세요.</small>':'';
+ return `<div class="term"><h3>Q) 줄 분류 코드</h3>${fir?box('FIR',fir,''):''}${box('비행 종류',t,each(t,TRAFFIC))}${box('공고 목적',pu,each(pu,PURPOSE))}${box('적용 범위',sc,each(sc,SCOPE))}${lo?box('Q) 고도 범위 (FL)',lo+'/'+hi,`<span>${fl(lo)} ~ ${fl(hi)}</span>`):''}${c?box('Q) 영향 범위 (대략)',pos+(rad||''),`<span>${c[1]}°${c[2]}′${c[3]} ${c[4]}°${c[5]}′${c[6]}${rad?`, 반경 ${+rad} NM`:''}</span>`):''}${approx}${qsrc}${tdsrc('1~5')}</div>`;
 }
 /* 두 글자만 넣으면 Q코드의 대상·상태 뜻을 각각 보여줍니다. */
 const qhalf=t=>(QS.has(t)?basicCard('tm|Q코드 대상 (2·3번째 글자)|'+t):'')+(QC.has(t)?basicCard('tm|Q코드 상태 (4·5번째 글자)|'+t):'');
@@ -2523,42 +2530,122 @@ const SNOW_SRC='https://www.icao.int/sites/default/files/APAC/Documents/Guidance
 const RWYCC=['LESS THAN POOR|매우 불량 미만','POOR|불량','MEDIUM TO POOR|중간~불량','MEDIUM|중간','GOOD TO MEDIUM|양호~중간','GOOD|양호','DRY|건조'].map(x=>x.split('|'));
 const COND=new Map(Object.entries({'DRY SNOW ON TOP OF COMPACTED SNOW':'다져진 눈 위의 마른 눈','WET SNOW ON TOP OF COMPACTED SNOW':'다져진 눈 위의 젖은 눈','DRY SNOW ON TOP OF ICE':'얼음 위의 마른 눈','WET SNOW ON TOP OF ICE':'얼음 위의 젖은 눈','WATER ON TOP OF COMPACTED SNOW':'다져진 눈 위의 물','SPECIALLY PREPARED WINTER RUNWAY':'특별 처리한 겨울 활주로','COMPACTED SNOW':'다져진 눈','STANDING WATER':'고인 물','SLIPPERY WET':'미끄러운 젖음','DRY SNOW':'마른 눈','WET SNOW':'젖은 눈','WET ICE':'젖은 얼음','SLUSH':'슬러시','FROST':'서리','ICE':'얼음','WET':'젖음','DRY':'건조'}));
 const CG=[...COND.keys()].join('|'),E3='(?:NR|25|50|75|100)',F3='(?:NR|\\d{2,3})';
-const PERF=`(\\d{8}) (\\d\\d[LRC]?) ([0-6]/[0-6]/[0-6])(?: (${E3}/${E3}/${E3}))?(?: (${F3}/${F3}/${F3}))?(?: ((?:${CG})/(?:${CG})/(?:${CG}))(?![A-Z]))?(?: (\\d{2,3})(?![\\d/]))?`;
+const PERF=`(\\d{8}) (\\d\\d[LRC]?) ([0-6]/[0-6]/[0-6])(?: (${E3}/${E3}/${E3}))?(?: (${F3}/${F3}/${F3}))?(?: ((?:NR|${CG})/(?:NR|${CG})/(?:NR|${CG}))(?![A-Z]))?(?: (\\d{2,3})(?![\\d/]))?`;
 function mdt(t){
  const [mo,d,h,mi]=t.match(/\d\d/g).map(Number),k=new Date(Date.UTC(2028,mo-1,d,h+9,mi)),z=n=>String(n).padStart(2,'0');
  return `${mo}월 ${d}일 ${z(h)}:${z(mi)} UTC (한국시간 ${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 ${z(k.getUTCHours())}:${z(k.getUTCMinutes())})`;
 }
 function perf(m){
  const [,time,rwy,cc,cov,dep,cond,width]=m,c=cc.split('/'),v=cov&&cov.split('/'),f=dep&&dep.split('/'),g=cond&&cond.split('/');
- const thirds=['첫째','둘째','셋째'].map((n,i)=>`<div class="third"><b>${n} 구간</b><span class="cc">${c[i]}</span><span class="en">${RWYCC[c[i]][0]}</span><span>${RWYCC[c[i]][1]}</span>${g?`<span class="en">${esc(g[i])}</span><span>${COND.get(g[i])}</span>`:''}${v?`<small>범위 ${v[i]==='NR'?'NR':v[i]+'%'}</small>`:''}${f?`<small>깊이 ${f[i]==='NR'?'NR':+f[i]+' mm'}</small>`:''}</div>`).join('');
- return `<div class="term"><div class="thead"><b>RWY ${rwy}</b></div><p><small>${mdt(time)}</small></p><div class="thirds">${thirds}</div><small>구간 순서는 낮은 번호(RWY ${rwy}) 시단부터입니다. 반대 방향에서는 거꾸로 읽으세요. 큰 숫자는 RWYCC(6 건조 ~ 0 매우 불량 미만)입니다.${v||f?' NR: 범위는 10% 미만 또는 건조, 깊이는 보고 대상 아님.':''}${g?'':' <strong class="bad">오염 상태는 해석하지 못했습니다. 원문을 확인하세요.</strong>'}</small>${width?line('폭',`상태 코드 적용 폭 ${+width} m`):''}</div>`;
+ const thirds=['첫째','둘째','셋째'].map((n,i)=>`<div class="third"><b>${n} 구간</b><span class="cc">${c[i]}</span><span class="en">${RWYCC[c[i]][0]}</span><span>${RWYCC[c[i]][1]}</span>${g?`<span class="en">${esc(g[i])}</span><span>${g[i]==='NR'?'보고 없음':COND.get(g[i])}</span>`:''}${v?`<small>범위 ${v[i]==='NR'?'NR':v[i]+'%'}</small>`:''}${f?`<small>깊이 ${f[i]==='NR'?'NR':+f[i]+' mm'}</small>`:''}</div>`).join('');
+ return `<div class="term"><div class="thead"><b>RWY ${rwy}</b></div><p><small>${mdt(time)}</small></p><div class="thirds">${thirds}</div><small>구간 순서는 낮은 번호(RWY ${rwy}) 시단부터입니다. 반대 방향에서는 거꾸로 읽으세요. 큰 숫자는 RWYCC(6 건조 ~ 0 매우 불량 미만)입니다.${v||f?' NR: 보고 없음.':''}${g?'':' <strong class="bad">오염 상태는 해석하지 못했습니다. 원문을 확인하세요.</strong>'}${g&&g.some(x=>TD.snow.easa.includes(x))?' SLIPPERY WET·SPECIALLY PREPARED WINTER RUNWAY는 EASA 적용국 표기입니다(발췌본 밖).':''}</small>${width?line('폭',`상태 코드 적용 폭 ${+width} m`):''}</div>`;
 }
 const side={L:'왼쪽',R:'오른쪽',LR:'양쪽'};
 const SITU=[
- [/^RWY (\d\d[LRC]?) REDUCED TO (\d+)$/,m=>`RWY ${m[1]} 길이 ${m[2]} m로 단축`],
+ [/^RWY (\d\d[LRC]?) (?:(LDA|TORA|TODA|ASDA) )?REDUCED TO (\d+)$/,m=>`RWY ${m[1]} ${m[2]||'길이'} ${m[3]} m로 단축`],
  [/^(?:RWY (\d\d[LRC]?) )?DRIFTING SNOW$/,m=>`${m[1]?'RWY '+m[1]+' ':''}날리는 눈`],
  [/^RWY (\d\d[LRC]?) LOOSE SAND$/,m=>`RWY ${m[1]} 흩어진 모래`],
  [/^RWY (\d\d[LRC]?) CHEMICALLY TREATED$/,m=>`RWY ${m[1]} 화학처리(제빙 약품) 실시`],
  [/^RWY (\d\d[LRC]?) ADJ SNOW ?BANKS?$/,m=>`RWY ${m[1]} 인접 지역에 눈더미`],
  [/^RWY (\d\d[LRC]?) SNOW ?BANKS? (LR|L|R) ?(\d+) FM CL$/,m=>`RWY ${m[1]} 눈더미: 중심선에서 ${side[m[2]]} ${m[3]} m`],
  [/^ALL TWYS? SNOW ?BANKS?$/,()=>'모든 유도로에 눈더미'],
- [/^TWY (.+?) SNOW ?BANKS?$/,m=>`유도로 ${m[1]}에 눈더미`],
+ [/^TWY (.+?) SNOW ?BANKS?(?: (LR|L|R) ?(\d+) FM CL)?$/,m=>`유도로 ${m[1]}에 눈더미${m[2]?`: 중심선에서 ${side[m[2]]} ${m[3]} m`:''}`],
  [/^ALL TWYS? POOR$/,()=>'모든 유도로 상태 불량 (POOR)'],
  [/^TWY (.+?) POOR$/,m=>`유도로 ${m[1]} 상태 불량 (POOR)`],
  [/^ALL APRONS? POOR$/,()=>'모든 계류장 상태 불량 (POOR)'],
  [/^APRON (.+?) POOR$/,m=>`계류장 ${m[1]} 상태 불량 (POOR)`]];
 function snowtam(text){
  const flat=text.toUpperCase().replace(/\s+/g,' ').trim(),found=[...flat.matchAll(new RegExp(PERF,'g'))];
- if(!found.length)return '';
+ /* 날짜·시각+활주로로 시작하지만 형식에 맞지 않는 줄은 숨기지 않고 해석 불가로 알립니다. */
+ const starts=[...flat.matchAll(/(?<![\dA-Z])\d{8} \d\d[LRC]?(?![\dA-Z])/g)],ok=new Set(found.map(f=>f.index));
+ const unread=starts.filter(x=>!ok.has(x.index)).map(x=>`<div class="term unk"><p class="raw">${esc(flat.slice(x.index,x.index+90).split(/\.(?!\d)| (?=\d{8} )/)[0])}</p><p><strong class="bad">해석 불가</strong> 성능계산 구간 형식과 다릅니다. 원문을 확인하세요.</p></div>`).join('');
+ if(!found.length){
+  const looks=/\d{8}/.test(flat)&&(/SNOWTAM|(^|[ (])SW[A-Z]{2}\d{4}/.test(flat)||(/(^| )B\) ?\d{8}(?!\d)/.test(flat)&&/(^| )C\) ?\d\d/.test(flat)));
+  return looks?`${raw(text)}<div class="term unk"><p><strong class="bad">해석 불가</strong> GRF SNOWTAM 형식이 아닙니다. 이전 형식이거나 입력이 잘못되었을 수 있습니다.</p>${tdsrc('14~21')}</div>`:'';
+ }
  const head=flat.slice(0,found[0].index),ad=(head.match(/([A-Z]{4}) ?$/)||[])[1];
- const last=found[found.length-1],rest=flat.slice(last.index+last[0].length).replace(/^[ .]+/,'').replace(/\)$/,'');
+ const last=found[found.length-1],end=last.index+last[0].length,bad=starts.find(x=>x.index>=end&&!ok.has(x.index));
+ let tail=flat.slice(end);
+ if(bad){const t=flat.slice(bad.index),stop=t.search(/\.(?!\d)| (?=RWY \d|TWY |APRON |ALL |DRIFTING)/);tail=flat.slice(end,bad.index)+(stop<0?'':t.slice(stop))}
+ const rest=tail.replace(/^[ .]+/,'').replace(/\)$/,'');
  const situ=rest.split(/\.(?!\d)/).map(x=>x.trim()).filter(Boolean).map(x=>{const hit=SITU.find(([re])=>re.test(x));return `<div class="sit"><span class="raw">${esc(x)}</span>${hit?`<span>${esc(hit[1](x.match(hit[0])))}</span>`:'<small>원문 그대로 확인하세요.</small>'}</div>`}).join('');
- return `<details class="log"><summary>SNOWTAM 원문 보기</summary>${raw(text)}</details>${ad?`<h3>${esc(ad)} ${esc(adName(ad))}</h3>`:''}${found.map(perf).join('')}${situ?`<div class="term"><h3>상황 인식 정보</h3>${situ}</div>`:''}<small><a href="${SNOW_SRC}" target="_blank" rel="noopener">ICAO APAC SNOWTAM 안내서</a> · ${CHECKED} 대조</small>`;
+ return `<details class="log"><summary>SNOWTAM 원문 보기</summary>${raw(text)}</details>${ad?`<h3>${esc(ad)} ${esc(adName(ad))}</h3>`:''}${found.map(perf).join('')}${unread}${situ?`<div class="term"><h3>상황 인식 정보</h3>${situ}</div>`:''}<small>GRF SNOWTAM 양식 (2021-11-04 적용). SNOWTAM 유효 시간은 최대 ${TD.snow.validH}시간입니다. 성능 판단은 FOM 4.4 / POM 4.1.4를 확인하세요.<br>RWYCC 뜻: <a href="${SNOW_SRC}" target="_blank" rel="noopener">ICAO APAC SNOWTAM 안내서</a> · ${CHECKED} 대조</small>${tdsrc('14~21')}`;
+}
+const z2=n=>String(n).padStart(2,'0');
+/* YYMMDDhhmm → UTC와 한국시간. 없는 날짜·시각이면 null */
+function dtg(v){
+ const m=v.match(/^(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/);if(!m)return null;
+ const [,y,mo,d,h,mi]=m.map(Number),t=new Date(Date.UTC(2000+y,mo-1,d,h,mi));
+ if(t.getUTCMonth()!==mo-1||t.getUTCDate()!==d||h>23||mi>59)return null;
+ const k=new Date(+t+324e5);
+ return {t:+t,s:`${2000+y}년 ${mo}월 ${d}일 ${z2(h)}:${z2(mi)} UTC (한국시간 ${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 ${z2(k.getUTCHours())}:${z2(k.getUTCMinutes())})`};
+}
+const nope=(v,why)=>`<span class="raw">${esc(v)}</span><span><strong class="bad">해석 불가</strong> ${why}</span>`;
+const height=v=>{
+ if(v==='GND')return '지면 (GND)';if(v==='SFC')return '표면 (SFC)';if(v==='UNL')return '무제한 (UNL)';
+ let m=v.match(/^FL ?(\d{2,3})$/);if(m)return `비행고도 FL${m[1]} (표준기압 기준)`;
+ m=v.match(/^(\d+) ?(FT|M) ?(AGL|AMSL)$/);
+ return m?`${(+m[1]).toLocaleString()} ${m[2]==='FT'?'ft':'m'} ${m[3]==='AGL'?'(지표면 위)':'(평균해수면 위)'}`:null;
+};
+/* 표지는 순서대로만 인정합니다. 본문 속의 'A)' 같은 글자에 끊기지 않게 합니다. */
+function split(flat,order){
+ const re=new RegExp(`(^|[\\s(])([${order}])\\) ?`,'g'),got={};let m,key=null,from=0,last=-1;
+ while((m=re.exec(flat))){const i=order.indexOf(m[2]);if(i<=last)continue;if(key)got[key]=flat.slice(from,m.index).trim();key=m[2];from=re.lastIndex;last=i}
+ if(key){let v=flat.slice(from).trim();while(v.endsWith(')')&&v.split(')').length>v.split('(').length)v=v.slice(0,-1).trim();got[key]=v}
+ return got;
+}
+function items(u){
+ const flat=u.replace(/\s+/g,' ').trim(),type=(flat.match(/NOTAM[NRC](?![A-Z])/)||[])[0];
+ if(!type&&!/Q\) ?[A-Z]{4}|(^| )B\) ?\d{6}/.test(flat))return '';
+ const got=split(flat,'ABCDEFG'),no=(flat.match(/(?:^|\()([A-Z]\d{4}\/\d\d)/)||[])[1];
+ const box=(k,body)=>`<div class="sit"><b>${k}) ${esc(TD.item[k].ko)}</b>${body}</div>`;
+ const val=k=>`<span class="raw">${esc(got[k])}</span>`;
+ const need=['A','B','E'].concat(type==='NOTAMC'?[]:['C']);
+ let out='',start;
+ if(type||no)out+=`<div class="sit"><b>${esc([no,type].filter(Boolean).join(' '))}</b>${type?`<span>${TD.type[type].ko}</span>`:'<span><strong class="bad">NOTAM 종류(N·R·C) 없음</strong></span>'}</div>`;
+ for(const k of 'ABCDEFG'){
+  const v=got[k];
+  if(!v){if(need.includes(k))out+=box(k,'<span><strong class="bad">항목이 없습니다</strong> 원문을 확인하세요.</span>');continue}
+  if(k==='A')out+=box(k,val(k)+(adName(v)?`<span>${esc(adName(v))}</span>`:''));
+  else if(k==='B'){const d=dtg(v);start=d;out+=box(k,d?val(k)+`<span>${d.s}</span>`:nope(v,'10자리 날짜·시각(UTC)이 아닙니다.'))}
+  else if(k==='C'){
+   const c=v.match(/^(\d{10}) ?(EST)?$/),d=c&&dtg(c[1]);
+   if(v==='PERM')out+=box(k,val(k)+'<span>영구</span>');
+   else if(d)out+=box(k,val(k)+`<span>${d.s}${c[2]?'<br>추정(EST): 이 시각 전에 취소 또는 대체됩니다':''}</span>`+(start&&d.t<start.t?'<span><strong class="bad">종료가 시작보다 빠릅니다</strong></span>':''));
+   else out+=box(k,nope(v,'날짜·시각, PERM, EST 형식이 아닙니다.'));
+  }
+  else if(k==='F'||k==='G'){const h=height(v);out+=box(k,h?val(k)+`<span>${esc(h)}</span>`:nope(v,'고도 형식을 확인하세요.'))}
+  else out+=box(k,val(k));
+ }
+ return `<div class="term"><h3>NOTAM 항목</h3>${out}${tdsrc('1~7')}</div>`;
+}
+/* ASHTAM: A)~K) 항목과 경보 색상. 자료에 없는 표현은 원문 그대로 둡니다. */
+function ashtam(text){
+ const u=text.toUpperCase().replace(/\s+/g,' ').trim();
+ if(!/(^|[ (])VA[A-Z]{2}\d{4}(?!\d)/.test(u)&&!/ASHTAM.*[A-K]\)|(^| )E\) ?(RED|ORANGE|YELLOW|GREEN) ALERT/.test(u))return '';
+ const got=split(u,'ABCDEFGHIJK'),src=tdsrc('22~25'),keys=Object.keys(got);
+ if(!keys.length)return `${raw(text)}<div class="term unk"><p><strong class="bad">해석 불가</strong> ASHTAM 항목 A)~K)를 찾지 못했습니다.</p>${src}</div>`;
+ const h=u.match(/VA[A-Z]{2}\d{4} ([A-Z]{4}) (\d{8})/);
+ const rows=[...'ABCDEFGHIJK'].map(k=>{
+  const v=got[k],title=`<b>${k}) ${esc(TD.ash.item[k].ko)}</b>`;
+  if(!v)return `<div class="sit">${title}<span><strong class="bad">항목이 없습니다</strong></span></div>`;
+  let body=`<span class="raw">${esc(v)}</span>`;
+  const w=v.replace(/\.$/,'');
+  if(w==='NIL')body+='<span>정보 없음</span>';
+  else if(w==='UNKNOWN')body+='<span>알 수 없음</span>';
+  else if(w==='NOT APPLICABLE')body+='<span>해당 없음</span>';
+  else if(k==='E'){
+   const c=w.match(/^(RED|ORANGE|YELLOW|GREEN)(?: ALERT)?(?: FOLLOWING (RED|ORANGE|YELLOW|GREEN))?$/);
+   body+=c?`<span>${esc(TD.ash.color[c[1]].ko)}${c[2]?`<br>직전 단계: ${esc(TD.ash.color[c[2]].ko.split(':')[0])}`:''}</span>`:'<span><strong class="bad">해석 불가</strong> 경보 색상 표기를 확인하세요.</span>';
+  }
+  return `<div class="sit">${title}${body}</div>`;
+ }).join('');
+ return `${raw(text)}<div class="term"><h3>ASHTAM${h?' · '+esc(h[1]):''}</h3>${h?`<small>보고 시각 ${mdt(h[2])}</small>`:''}${rows}<small>유효 시간은 최대 ${TD.ash.validH}시간입니다. 경보 단계가 바뀌면 새로 발행됩니다.</small>${src}</div>`;
 }
 /* NOTAM 전문: 약어, 직접 추가한 용어, Q코드만 짧게 보여줍니다. FPL 코드와 한 글자는 풀지 않습니다. */
 function notam(s){
  const u=s.toUpperCase(),q=u.match(/(?:^|[\s\/])(Q[A-Z]{4})(?=[\s\/]|$)/);
- const e=u.match(/(?:^|\s)E\)\s*([\s\S]*?)(?=\s[FG]\)\s|$)/),body=e?e[1]:u;
+ const e=u.match(/(?:^|\s)E\)\s*([\s\S]*?)(?=\sF\)[\s\S]*\sG\)|$)/),body=e?e[1]:u;
  const words=[...new Set(body.split(/[\s,;]+/).map(w=>w.replace(/^[().:\-]+|[().:\-]+$/g,'')).filter(Boolean))];
  const rows=[],missed=[];
  for(const w of words){
@@ -2571,14 +2658,16 @@ function notam(s){
    for(const t of mine)rows.push(`<div class="kv"><b>${esc(k)}</b><span>${esc(t.mean)} <small>직접 추가 · ${esc(t.author||'미상')}</small></span></div>`);
   }
  }
- return `${raw(s)}${q?qcode(q[1]):''}${quals(u.replace(/\s+/g,' '))}${rows.length?`<div class="term"><h3>약어</h3>${rows.join('')}<small><a href="${SRC.ab[1]}" target="_blank" rel="noopener">MY AIP GEN 2.2</a> · ${CHECKED} 대조</small></div>`:''}${missed.length?`<details class="log"><summary>해석하지 않은 단어 ${missed.length}개</summary><div class="chips">${missed.map(w=>`<button data-new="${esc(w)}">${esc(w)} 추가</button>`).join('')}</div></details>`:''}`;
+ return `${raw(s)}${q?qcode(q[1]):''}${items(u)}${quals(u.replace(/\s+/g,' '))}${rows.length?`<div class="term"><h3>약어</h3>${rows.join('')}<small><a href="${SRC.ab[1]}" target="_blank" rel="noopener">MY AIP GEN 2.2</a> · ${CHECKED} 대조</small></div>`:''}${missed.length?`<details class="log"><summary>해석하지 않은 단어 ${missed.length}개</summary><div class="chips">${missed.map(w=>`<button data-new="${esc(w)}">${esc(w)} 추가</button>`).join('')}</div></details>`:''}`;
 }
 function decode(v){
  const s=v.trim();if(!s)return '';
+ if(TD.missing)return `<div class="term unk"><p><strong class="bad">해석 데이터(tooldata.js)를 불러오지 못했습니다.</strong> 인터넷에 연결해 앱을 다시 열어 주세요.</p><p class="raw">${esc(v)}</p></div>`;
  const u=s.toUpperCase();
  if(/^\(?\s*FPL\s*[-\u2010-\u2015]/.test(u))return fpl(s);
  const ind=u.match(/^-?\s*([A-Z]{3,4})\//);
  if(ind&&IND.has(ind[1]))return `<div class="term">${item18(u.replace(/^-\s*/,''))}</div>`;
+ const va=ashtam(s);if(va)return va;
  const sn=snowtam(s);if(sn)return sn;
  const words=u.split(/[\s,;]+/).map(w=>w.replace(/^[().:-]+|[().:-]+$/g,'')).filter(Boolean);
  const uniq=[...new Set(words)].slice(0,60),missed=[];
