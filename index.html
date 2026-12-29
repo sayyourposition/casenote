@@ -285,8 +285,10 @@ html.home #toolout{padding-top:36px}
 #apbody .tipfoot span button{padding:0 8px}
 /* 운항노트 */
 .chipset{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chipset button{min-height:36px;padding:0 12px;font-size:14px;background:none}.chipset button[aria-pressed=true]{border:1px solid var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue);font-weight:600}
-.nl{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;padding:5px 4px;font-size:15px}
-.nl span{min-width:0}.nl b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nl i{font-style:normal;color:var(--sub)}.nl.sel{box-shadow:inset 3px 0 0 var(--blue)}
+.nl{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-size:15px}
+.nl span{min-width:0}.nl b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nl i{font-style:normal;color:var(--sub)}.nl.sel{background:#f0f1f3;box-shadow:inset 4px 0 #ff5000}
+:root[data-theme=dark] .nl.sel{background:#222;box-shadow:inset 4px 0 #6cc4ea}
+.nl{padding:8px 10px}
 .nsec .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:20px;border-bottom:1px solid var(--line);min-height:40px;font-weight:600;font-size:15px}
 .ntext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65;margin:12px 0}
 .brnote{border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0}
@@ -300,6 +302,8 @@ textarea.gripped{display:block;resize:none;line-height:1.6;border-radius:8px 8px
 @media (min-width:800px){.ncols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}.nbody{height:min(450px,52vh)}}
 #notecats{flex-wrap:nowrap;gap:4px}#notecats button{flex:1 1 auto;min-width:0;padding:0 4px;white-space:nowrap;font-size:13px}
 .norig{background:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.aph{margin:10px 0 0;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+.addap{display:flex;gap:8px}.addap input{flex:1;min-width:0}.addap button{white-space:nowrap}
 </style></head><body><script>try{if(!JSON.parse(localStorage.getItem('casenote-me')||'{}').id)document.documentElement.classList.add('gated')}catch(e){document.documentElement.classList.add('gated')}</script>
 <div id="sbar" aria-hidden="true"></div><div id="gate"><h1>casenote</h1><p>로그인해야 볼 수 있습니다</p><button class="main" id="gatebtn">로그인</button><small>처음 한 번은 인터넷 연결이 필요합니다.<br>로그인한 기기는 오프라인에서도 열립니다.</small></div>
 <main>
@@ -682,6 +686,7 @@ const AP={};
  'ZBAA PEK 베이징 서우두,ZBAD PKX 베이징 다싱,ZSPD PVG 상하이 푸둥,ZSQD TAO 칭다오,ZYHB HRB 하얼빈,ZYYJ YNJ 옌지,ZJSY SYX 싼야,RCTP TPE 타이베이 타오위안,RCKH KHH 가오슝,VHHH HKG 홍콩,VMMC MFM 마카오',
  'RPLL MNL 마닐라,RPVM CEB 세부,RPLC CRK 클락,VTBS BKK 방콕 수완나품,VTBD DMK 방콕 돈므앙,VTCC CNX 치앙마이,VVNB HAN 하노이,VVDN DAD 다낭,VVTS SGN 호찌민,VVCR CXR 나트랑,VVPQ PQC 푸꾸옥,WSSS SIN 싱가포르,WBKK BKI 코타키나발루,VLVT VTE 비엔티안',
  'PGUM GUM 괌,PGSN SPN 사이판,ZMCK UBN 울란바토르'].forEach((g,i)=>g.split(',').forEach(x=>{const [c,a,...n]=x.split(' ');AP[c]={iata:a,name:n.join(' '),region:REG[i]}}));
+['RJCH HKD 하코다테,RJBE UKB 고베,RJNS FSZ 시즈오카','ZSWH WEH 웨이하이,ZYJM JMU 자무쓰,ZBSJ SJW 스자좡,ZGDY DYG 장자제,ZGKL KWL 구이린,ZLXY XIY 시안','WIDD BTH 바탐,WADD DPS 발리,RPSP TAG 보홀'].forEach((g,i)=>g.split(',').forEach(x=>{const [c,a,n]=x.split(' ');AP[c]={iata:a,name:n,region:REG[i+1]}}));
 const tips=()=>data.filter(r=>r.type==='tip'&&!r.deleted);
 function airports(){
  const m=new Map();
@@ -725,7 +730,7 @@ const origBox=n=>n.orig?`<details class="norig" data-id="${esc(n.id)}"><summary>
 function renderNote(){
  const n=data.find(x=>x.id===noteId),m=known();
  const was=$('apbody').querySelector('.norig[open]')?.dataset.id===n.id;
- const to=[...m.keys()].filter(c=>applies(n,c,m)&&(airports().some(a=>a.icao===c)||(n.add||[]).includes(c))).sort();
+ const to=[...new Set([...airports().map(a=>a.icao),...(n.add||[])])].filter(c=>applies(n,c,m)).sort();
  $('apbody').innerHTML=(apId?`<button class="rvback" data-rvback="1">‹ ${esc(apShort(apId,m))}</button>`:'')
   +`<div class="dtop"><h2>${esc(n.title)}</h2></div><p class="dmeta">${esc([n.cat,(n.author||'미상')+' 작성',ymd(n.updated)].join(' · '))}</p><div class="ntext">${esc(n.body)}</div>${origBox(n)}`
   +`<div class="nsec"><div class="nh">적용 공항</div><p><small>${esc(targetText(n))}</small></p><div class="to">${to.map(c=>`<button data-a="${c}">${esc(apShort(c,m))}</button>`).join('')}</div></div>`
@@ -756,14 +761,15 @@ function editNote(n={},preset={},from=''){
  $('form').innerHTML=`<div class="bar"><b>${n.id?(own?'운항노트 수정':'적용 공항 변경'):from?'운항노트로 옮기기':'새 운항노트'}</b><button type="button" id="x" aria-label="닫기">✕</button></div><div class="warn">편명, 편조 등 개인 신상이 특정될 수 있는 정보는 제외하고 작성해주세요.</div>${from?`<p><small>저장하면 ${data.find(r=>r.id===from)?.orig?'후기 원문과 원작성자도 노트로 함께 옮기고, ':''}원래 팁은 ‘삭제된 팁’으로 옮겨집니다.</small></p>`:''}<div class="ncols"><div>`
   +(own?`<label>제목<input name="title" maxlength="60" required value="${esc(v.title)}"></label><span class="flabel">분류</span><div class="chipset" id="ncat"></div><label for="nbody" class="flabel">내용</label><textarea id="nbody" class="nbody" name="body" required>${esc(v.body)}</textarea>`
       :`<h2>${esc(v.title)}</h2><p class="dmeta">${esc(v.cat)} · 내용은 작성자와 관리자만 고칠 수 있습니다.</p><div class="ntext">${esc(v.body)}</div>`)
-  +`</div><div><span class="flabel">적용 공항 · 지역 묶음</span><div class="chipset" id="ngroup"></div><span class="flabel" id="ncount"></span><div id="naps"></div><label>다른 공항 추가<input id="nmore" list="ncodes" autocomplete="off" placeholder="ICAO, IATA, 공항명"></label><datalist id="ncodes">${[...m].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('')}</datalist></div></div><div class="row"><button class="main">저장</button><button type="button" id="cancel">취소</button></div>`;
+  +`</div><div><span class="flabel">적용 공항 · 지역 묶음</span><div class="chipset" id="ngroup"></div><span class="flabel" id="ncount"></span><div id="naps"></div><label for="nmore" class="flabel">다른 공항 추가</label><div class="addap"><input id="nmore" list="ncodes" autocomplete="off" placeholder="ICAO, IATA, 공항명"><button type="button" id="nadd">추가</button></div><small id="nmsg" role="status"></small><datalist id="ncodes">${[...m].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('')}</datalist></div></div><div class="row"><button class="main">저장</button><button type="button" id="cancel">취소</button></div>`;
  const f=$('form'),on=c=>add.has(c)||(groups.has(regionOf(c,m))&&!skip.has(c));
  const draw=()=>{
   if(own)$('ncat').innerHTML=NCATS.map(c=>`<button type="button" data-ncat="${c}" aria-pressed="${cat===c}">${c}</button>`).join('');
   $('ngroup').innerHTML=['전체',...REG].map(g=>`<button type="button" data-ng="${g}" aria-pressed="${g==='전체'?groups.size===REG.length:groups.has(g)}">${g}</button>`).join('');
-  const list=[...new Set([...airports().map(a=>a.icao),...add,...skip])].sort((a,b)=>REG.indexOf(regionOf(a,m))-REG.indexOf(regionOf(b,m))||a.localeCompare(b));
-  $('naps').innerHTML=`<div class="apgrid">${list.map(c=>`<label><input type="checkbox" data-nap="${c}"${on(c)?' checked':''}>${esc(apShort(c,m))}</label>`).join('')}</div>`;
-  $('ncount').textContent=`세부 조정 · 목록에서 ${list.filter(on).length}곳 선택`;
+  const list=[...new Set([...[...m.keys()].filter(c=>groups.has(regionOf(c,m))),...airports().map(a=>a.icao),...add,...skip])];
+  const box=c=>`<label><input type="checkbox" data-nap="${esc(c)}"${on(c)?' checked':''}>${esc(apShort(c,m))}</label>`;
+  $('naps').innerHTML=REG.map(g=>{const l=list.filter(c=>regionOf(c,m)===g).sort();return l.length?`<div class="aph">${g} ${l.filter(on).length}/${l.length}</div><div class="apgrid">${l.map(box).join('')}</div>`:''}).join('');
+  $('ncount').textContent=`세부 조정 · ${list.filter(on).length}곳 선택`;
  };
  const set=(c,yes)=>{add.delete(c);skip.delete(c);if(groups.has(regionOf(c,m))){if(!yes)skip.add(c)}else if(yes)add.add(c)};
  f.onclick=e=>{const b=e.target.closest('button');if(!b)return;const {ncat,ng}=b.dataset;
@@ -774,8 +780,15 @@ function editNote(n={},preset={},from=''){
    draw()}
  };
  $('naps').onchange=e=>{const c=e.target.dataset.nap;if(c){set(c,e.target.checked);draw()}};
- const more=$('nmore'),pickMore=()=>{const c=findCode(more.value);if(c){set(c,true);more.value='';draw()}};
- more.onchange=pickMore;more.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pickMore()}};
+ const more=$('nmore'),say=t=>$('nmsg').textContent=t;
+ /* 목록에 없는 ICAO 4자리는 확인 후 '기타' 지역으로 넣습니다. */
+ const pickMore=()=>{const raw=more.value.trim();if(!raw){say('');return true}
+  let c=findCode(raw);
+  if(!c&&/^[A-Za-z]{4}$/.test(raw)){const u=raw.toUpperCase();more.value='';if(!confirm(`목록에 없는 코드 ${u}를 추가할까요?`)){say('');return true}c=u;if(!m.has(c))m.set(c,{})}
+  if(!c){say(`‘${raw}’을(를) 찾지 못했습니다. ICAO 4자리를 입력해 주세요.`);return false}
+  more.value='';set(c,true);say(`${apShort(c,m)}을(를) 추가했습니다.`);draw();return true};
+ $('nadd').onclick=pickMore;
+ more.oninput=()=>{const u=more.value.trim().toUpperCase();if(u.length===4&&m.has(u))pickMore()};more.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pickMore()}};
  draw();if(own)grip($('nbody'));
  const snap=()=>JSON.stringify([[...new FormData(f)],cat,[...groups],[...add],[...skip]]),first=snap();
  const close=()=>{if(snap()===first||confirm('저장하지 않고 닫을까요?'))$('dlg').close()};
@@ -784,6 +797,7 @@ function editNote(n={},preset={},from=''){
  f.onsubmit=e=>{e.preventDefault();
   const x=own?Object.fromEntries(new FormData(f)):{title:v.title,body:v.body};
   const title=x.title.trim(),body=x.body.trim();
+  if(!pickMore())return alert($('nmsg').textContent);
   if(own&&(!title||!body))return alert('제목과 내용을 입력해 주세요.');
   if(!cat)return alert('분류를 골라 주세요.');
   const t={groups:REG.filter(g=>groups.has(g)),add:[...add],skip:[...skip]};
@@ -880,7 +894,7 @@ function editTip(t={},preset={}){
   const out=t.id?logged(t,n):n;if(!out||save([...data.filter(r=>r.id!==n.id),out]))$('dlg').close()};
  $('dlg').showModal();$('dlg').scrollTop=0;
 }
-function backRv(){rvId='';noteId='';renderAp();$('apdlg').scrollTop=rvY}
+function backRv(){rvId='';noteId='';queueMicrotask(markSel);renderAp();$('apdlg').scrollTop=rvY}
 /* 긴 글은 요약해서 올리고, 처음 쓴 글은 orig에 그대로 둡니다. */
 function sumTip(id){
  const t=data.find(x=>x.id===id);if(!t||t.deleted||!me.id)return;
@@ -1052,7 +1066,7 @@ function bindNo(r){
 /* 출·도착 브리핑: 기기에 저장된 팁만 모아 비행 순서대로 보여줍니다. 읽기 전용. */
 const BR={dep:['PARKING / RAMP','TAXI','DEPARTURE','ATC','WEATHER','ETC'],arr:['ARRIVAL','TAXI','PARKING / RAMP','ATC','WEATHER','ETC']};
 const ROLE=[['dep','출발',BR.dep],['arr','도착',BR.arr],['altn','교체',BR.arr]];
-const known=()=>new Map([...Object.entries(AP),...airports().map(a=>[a.icao,a])]);
+const known=()=>new Map([...Object.entries(AP),...data.filter(r=>r.type==='note'&&!r.deleted).flatMap(n=>(n.add||[]).filter(c=>!AP[c]).map(c=>[c,{}])),...airports().map(a=>[a.icao,a])]);
 /* ICAO, IATA, 공항명 어느 것으로 입력해도 ICAO로 바꿉니다. */
 function findCode(v){
  const t=v.trim(),u=t.toUpperCase();if(!t)return '';
@@ -1135,7 +1149,7 @@ function openDlg(d){
 }
 function markSel(){
  const v=$('view').open&&$('view').classList.contains('pane'),a=$('apdlg').open&&$('apdlg').classList.contains('pane');
- document.querySelectorAll('main .item').forEach(e=>e.classList.toggle('sel',!!(v&&e.dataset.v===viewId||a&&e.dataset.a===apId)));
+ document.querySelectorAll('main .item').forEach(e=>e.classList.toggle('sel',!!(v&&e.dataset.v===viewId||a&&(noteId?e.dataset.note===noteId:e.dataset.a===apId))));
  document.querySelectorAll('main .nl').forEach(e=>e.classList.toggle('sel',!!(a&&e.dataset.note===noteId)));
  $('brbtn').classList.toggle('sel',$('brdlg').open&&$('brdlg').classList.contains('pane'));
 }
