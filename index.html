@@ -308,6 +308,16 @@ function go(key,root){
 function openIn(key){const t=key.startsWith('report')?'for':key.startsWith('term')?'tool':'airport';if(tabNow!==t)tab(t);go(key,true)}
 function back(){const s=stacks[tabNow];s.pop();if(!s.length)return shut();draw();$('pane').scrollTop=cur().y||0}
 function shut(){opened=null;openRow='';stacks[tabNow].length=0;okUndo.clear();if($('pane').open)$('pane').close();markSel()}
+/* 상세를 오른쪽으로 밀면 한 단계 뒤로 갑니다. 옆으로 미는 줄, 입력칸, 확대한 화면, 글자를 고른 때는 빼고, 가로 화면의 첫 쪽은 닫지 않습니다. */
+{let from=null;const p=$('pane'),sideways=n=>{for(;n&&n!==p;n=n.parentElement)if(n.matches('input,textarea,select,.pk')||(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX)))return true;return false};
+ p.addEventListener('touchstart',e=>{const t=e.touches[0];from=e.touches.length>1||(window.visualViewport?.scale||1)>1.05||sideways(e.target)?null:{x:t.clientX,y:t.clientY,at:Date.now()}},{passive:true});
+ p.addEventListener('touchmove',e=>{if(from&&(e.touches.length>1||Math.abs(e.touches[0].clientY-from.y)>50))from=null},{passive:true});
+ p.addEventListener('touchcancel',()=>from=null);
+ p.addEventListener('touchend',e=>{const f=from,t=e.changedTouches[0];from=null;if(!f||!cur()||!p.open)return;
+  const x=t.clientX-f.x,y=Math.abs(t.clientY-f.y);
+  if(x<70||x<y*2.5||Date.now()-f.at>700||String(getSelection()))return;
+  if(wide()&&!p.querySelector('.back'))return;
+  back()},{passive:true})}
 /* 쪽을 그립니다. 글이 사라졌으면(null) 앞 쪽으로 돌아갑니다. */
 function draw(){
  const s=stacks[tabNow];let v;if(opened&&cur()?.key!==opened.key)opened=null;
@@ -3436,7 +3446,7 @@ $('toolqx').onclick=()=>{$('toolq').value='';wordPage=0;if(stacks.tool.length)sh
 ACT.wordpage=v=>{wordPage=+v;renderTool();$('toolout').scrollTop=0;if(!wide())scrollTo(0,0)};
 
 PAGES.help=()=>({t:'사용법',h:'<h2>사용법</h2>'+[
- ['기본 표시',['<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
+ ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
  ['FOR 사례',['‘전체 보기’에서 비행단계, 계통, 월로 좁힐 수 있습니다.','보고서와 용어는 누구나 고칠 수 있고, 삭제는 작성자와 관리자만 합니다.','오늘의 사례는 한국시간 0시와 12시에 바뀝니다.']],
  ['AIRPORT 팁과 후기',['공항을 고르면 CAUTION이 맨 위에 보입니다.','›가 있는 팁은 원문이 따로 있습니다. ›가 없는 팁은 보이는 글이 전부이고, 글을 누르면 작성자와 수정이 나옵니다.','1년 넘게 확인하지 않은 팁에는 ‘확인 필요’가 붙습니다. 내용이 맞으면 옆의 ‘지금도 맞아요’를 눌러 주세요. 공항 화면을 나가기 전에는 되돌릴 수 있습니다.','후기는 처음 쓴 글이 원문으로 남고, 요약은 누구나 붙일 수 있습니다.','DOOR는 비밀번호를 넣어야 보입니다. 5번 틀리면 잠시 기다려야 합니다. 넣고 고치는 것은 관리자만 합니다.','팁은 작성자와 관리자만 고칩니다. 삭제, 요약하기, 노트로 옮기기는 수정 화면 아래에 있습니다.']],
  ['운항노트',['여러 공항에 함께 쓰는 팁입니다. 지역이나 공항을 골라 두면 그 공항 화면과 브리핑에 보입니다.','적용 공항은 누구나 바꿀 수 있습니다.']],
