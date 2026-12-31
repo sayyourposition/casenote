@@ -44,6 +44,7 @@ main{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:contain;pad
 .go::after,.tt::after{content:'';width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
 .go>span{flex:1;min-width:0}.go em{font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go .r{color:var(--warn);font-size:var(--f4);font-weight:600;flex:none}.go .s{color:var(--sub);font-size:var(--f4)}
 .go span>small{display:flex;justify-content:space-between;gap:12px;margin-top:1px}.go small i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go small i+i{flex:none}
+.go .apn{display:flex;align-items:baseline;gap:8px}.apn b{font-size:var(--f5);min-width:3.35em;flex:none}.apn i{font-style:normal;color:var(--sub);min-width:0;overflow:hidden;text-overflow:ellipsis}
 .go.low{font-size:var(--f4);color:var(--sub);min-height:48px;border:0}
 .sel{background:var(--sel);box-shadow:inset 4px 0 var(--bar)}
 .pk .go,#pbody .go,#toolout .go{padding-left:0}
@@ -64,7 +65,7 @@ dialog{color:var(--ink);background:var(--bg)}dialog::backdrop{background:rgba(0,
 #pbody{max-width:792px;margin:auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
 .hr{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;min-height:52px;padding-top:env(safe-area-inset-top)}.hr .ib{margin-right:-11px}.c{font-size:var(--f4);color:var(--sub)}
 .back{color:var(--blue);min-height:44px;display:flex;align-items:center;gap:8px}.back::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:3px}
-.tl{display:flex;align-items:flex-start;gap:4px 8px}.tl h2{min-width:0}.tl{--mid:calc((var(--f1)*1.3 - 44px)/2)}.tl .t{margin:var(--mid) 0 var(--mid) auto}.tl .rv{margin-left:0}.st{margin:var(--mid) 0;color:var(--sub)}.st[aria-pressed=true]{color:var(--act)}.st[aria-pressed=true] svg{fill:currentColor}
+.tl{display:flex;align-items:flex-start;gap:4px 8px}.tl h2{min-width:0}.tl{--mid:calc((var(--f1)*1.3 - 44px)/2)}.tl .t{margin:var(--mid) 0 var(--mid) auto}.tl .st{margin-left:-10px}.tl .rv{margin-left:-6px}.st{margin:var(--mid) 0;color:var(--sub)}.st[aria-pressed=true]{color:var(--act)}.st[aria-pressed=true] svg{fill:currentColor}
 .x{white-space:pre-wrap;margin-top:10px}.x.l{font-size:var(--f5)}
 .ct{border-left:4px solid var(--wbar);padding:2px 0 2px 14px;margin:18px 0}.ct h3{color:var(--warn);border:0;margin:0;padding:0}
 .tp{border-bottom:1px solid var(--line)}.ct .tp:last-child{border:0}.tt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:12px 14px 12px 0;min-height:52px}.tt span{white-space:pre-wrap;min-width:0}
@@ -195,7 +196,7 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 <script>
 /* 내용도 줄 번호도 없는 오류는 앱 밖(확장 프로그램 등)에서 난 것이라 띄우지 않습니다. */
 addEventListener('error',e=>{if(!e.lineno&&!e.filename&&/^Script error\.?$/i.test(e.message))return;const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
-const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(k)';
+const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(l)';
 const P=['지상','이륙','상승','순항','강하','접근','착륙','기타'],S=['Engine','Hydraulic','Electrical','Fuel','Flight Control','Landing Gear','Air Conditioning & Pressurization','Flight Instrument','Navigation & Communication','Cabin & Passenger','Weather','Other'];
 const F=[['title','제목'],['month','발생 월'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치',0],['ref','관련근거',0],['lesson','기타',0]];
 const OLD={'엔진':'Engine','유압':'Hydraulic','전기':'Electrical','연료':'Fuel','비행조종':'Flight Control','착륙장치':'Landing Gear','여압·공조':'Air Conditioning & Pressurization','화재':'Other','항법·통신':'Navigation & Communication','객실·승객':'Cabin & Passenger','기상':'Weather','기타':'Other'};
@@ -301,7 +302,7 @@ const row2=(go,t,a,b,x='')=>`<button class="go two" data-go="${esc(go)}"${x}><sp
 const rowR=r=>{const [c,t]=cut(r.title);return row2('report|'+r.id,t,esc([c,r.phase].filter(Boolean).join(' · ')||sys(r)||'분류 없음')+(isDupNo(r)?' <b class="bad">번호 중복</b>':''),ymd(born(r)))};
 const rowN=n=>row2('note|'+n.id,n.title,esc(n.cat),ymd(born(n)));
 const go1=(go,t,x='')=>`<button class="go" data-go="${esc(go)}"><span>${t}</span>${x}</button>`;
-const rowA=a=>go1('ap|'+a.icao,esc([a.name,a.icao].filter(Boolean).join(' ')),!a.tips.length?'<small class="no0">팁 없음</small>':a.tips.some(t=>t.section==='CAUTION')?'<b class="r">주의</b>':'');
+const rowA=a=>go1('ap|'+a.icao,`<em class="apn"><b>${esc(a.icao)}</b>${a.name?`<i>${esc(a.name)}</i>`:''}</em>`,!a.tips.length?'<small class="no0">팁 없음</small>':a.tips.some(t=>t.section==='CAUTION')?'<b class="r">주의</b>':'');
 const pager=(n,len,act)=>{const p=Math.ceil(len/20);return p<2?'':`<div class="pg"><button class="t" data-do="${act}" data-v="${n-1}"${n?'':' disabled'}>이전</button><small>${n+1} / ${p}</small><button class="t" data-do="${act}" data-v="${n+1}"${n<p-1?'':' disabled'}>다음</button></div>`};
 const cutPage=(l,n)=>l.slice(n*20,n*20+20);
 const pick2=(k,add)=>`<div class="pk big"><button data-do="fav" data-v=""${ST[k].fav?'':' class="on"'}>최근</button><button data-do="fav" data-v="1"${ST[k].fav?' class="on"':''}>즐겨찾기</button><button class="t" data-do="new" data-v="${k}">${add}</button></div>`;
