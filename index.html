@@ -11,8 +11,8 @@
 @media (max-width:599px),(max-height:479px){:root{--f1:22px;--f2:18px;--f3:16px;--f4:13px;--f5:17px;--f6:22px;--lh:1.6;--l:26px;--tp:15px}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--f3);line-height:var(--lh);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-wrap:anywhere;word-break:keep-all}
-body.locked{position:fixed;left:0;right:0;overflow:hidden}
 h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4,b,strong{font-weight:600}h2{font-size:var(--f1);line-height:1.3}h3{font-size:var(--f2);line-height:1.3;padding:0 0 8px;margin:34px 0 0;border-bottom:1px solid var(--rule)}h4{font-size:var(--f3);margin:20px 0 0}
 h3 small{font-weight:400;margin-left:8px}
 small,.m{font-size:var(--f4);color:var(--sub);font-weight:400}
@@ -26,7 +26,9 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:
 .main{background:var(--btn);color:var(--on);font-weight:600;min-height:48px;border-radius:8px;padding:0 20px;text-align:center}
 .box{border:1px solid var(--line);min-height:48px;border-radius:8px;padding:0 18px;text-align:center}
 .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--sub);flex:none}.ib svg{width:22px;height:22px}
-main{max-width:760px;margin:auto;padding:0 16px 32px}
+main{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:contain;padding:env(safe-area-inset-top) max(16px,calc(50% - 364px)) calc(32px + env(safe-area-inset-bottom))}
+/* 내용이 짧아도 당겼을 때 고무줄처럼 돌아오게 */
+@media (hover:none){main::before{content:'';float:left;width:0;height:calc(100% + 1px)}}
 .top{background:var(--bg);position:sticky;top:env(safe-area-inset-top);z-index:3;margin:0 0 12px}
 .top>div{display:flex;align-items:center;gap:12px;padding:18px 0 4px}.top h1{font-size:var(--f6);line-height:36px}
 .fl{flex:1;display:flex;align-items:center;gap:6px;color:var(--bar);min-width:0}.fl i{flex:1;border-top:2px dashed currentColor}.fl svg{width:18px;height:18px}
@@ -96,11 +98,11 @@ details ul{margin:0 0 16px;padding-left:20px}details li{margin:6px 0}.lg .en{bor
 .pop{border:0;border-radius:12px;width:min(420px,calc(100vw - 32px));padding:20px}.pop .hd{padding:0;margin:0 0 6px}.pop .hd .ib{margin-right:-11px}.pop h2{font-size:var(--f2)}.pop label{display:block;font-size:var(--f4);color:var(--sub);margin-top:12px}.pop label input{margin-top:4px;font-size:var(--f3);color:var(--ink)}.pop .main{width:100%;margin-top:18px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;font-size:var(--f4);width:max-content;max-width:calc(100vw - 32px)}
 #err{color:var(--warn);font-size:var(--f4)}
-#gate{display:none}html.gated main,html.gated #hint{display:none}html.gated #gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:80vh;min-height:80dvh;padding:24px;text-align:center}#gate .main{width:min(280px,100%)}
+#gate{display:none}html.gated main,html.gated #hint,html.gated #toolout{display:none}#toolout[hidden]{display:none}html.gated #gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:80vh;min-height:80dvh;padding:24px;text-align:center}#gate .main{width:min(280px,100%)}
 #hint{display:none}
 /* 가로 화면: 왼쪽은 메뉴, 오른쪽은 내용 */
 @media (min-width:1000px) and (orientation:landscape){
-main{margin:0;width:432px;padding-top:0}.top>div{padding-top:12px}
+main{right:auto;width:432px;padding-left:16px;padding-right:16px;scrollbar-width:thin}.top>div{padding-top:12px}
 #pane.wide,#toolout,#hint{position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:436px;right:0;width:auto;height:auto;border-left:1px solid var(--line);z-index:2}
 #pane.wide #pbody{padding-top:16px;margin:0}#pane.wide .hr{padding-top:0;margin-top:-10px;min-height:44px}
 #toolout{overflow:hidden auto;padding:16px 16px 40px;z-index:1;scrollbar-gutter:stable}#toolout>*{max-width:760px}
@@ -137,6 +139,21 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 /* 공항 고르기 목록 */
 .br,.ad,.acw{position:relative}.ac{position:absolute;z-index:5;max-height:242px;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
 .ac button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;color:var(--ink);font-size:var(--f3);border-bottom:1px solid var(--line)}.ac button:last-child{border:0}.ac b{font-weight:600}.ac span{color:var(--sub);font-size:var(--f4);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac .on{background:var(--sel,#f6f7f8)}
+/* 메모 (가로 전용): FMC 입력부 배열 */
+.go.wideonly{display:none}
+@media (min-width:1000px) and (orientation:landscape){.go.wideonly{display:flex}#pane.wide #pbody:has(.pad){height:100%;min-height:560px;display:flex;flex-direction:column;padding-bottom:14px}}
+:root{--key:#f6f7f8}:root[data-theme=dark]{--key:#212121}
+.pad{flex:1;min-height:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.pad ol{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--rule)}
+.pad ol button{display:flex;align-items:center;gap:14px;width:100%;height:clamp(44px,6.8vh,58px);border-bottom:1px solid var(--line);font-size:26px;line-height:1.2;font-weight:600}
+.pad ol span{min-width:0;white-space:pre;overflow:hidden;text-overflow:ellipsis}.pad ol i{font-style:normal;font-weight:400;font-size:15px;color:var(--sub);width:12px;flex:none}.pad.del ol i{color:var(--act);font-weight:600}
+.sp{display:block;flex:none;height:68px;margin:12px 0;padding:0 14px;border:1px solid var(--sky);border-radius:8px;font-size:36px;line-height:66px;font-weight:600;white-space:pre;overflow:hidden}
+.sp::after{content:'';display:inline-block;width:3px;height:36px;margin-left:3px;vertical-align:-6px;background:var(--blue)}.pad.del .sp{color:var(--act)}.pad.del .sp::after{display:none}
+.keys{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,60px) 20px repeat(5,1fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:8px}
+.keys button{display:grid;place-items:center;min-width:0;min-height:0;border:1px solid var(--line);border-radius:8px;background:var(--key);color:var(--ink);font-size:24px;font-weight:500;line-height:1;text-align:center}
+.keys button:active{background:var(--line)}.keys .n{border-radius:50%;height:100%;max-height:60px;aspect-ratio:1;justify-self:center;align-self:center}.keys .w{font-size:18px}
+.keys i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid currentColor;border-radius:4px;font-size:22px}
+.keys .on{color:var(--act);border-color:var(--bar);box-shadow:inset 0 0 0 1px var(--bar)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-q" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-s" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-c" viewBox="0 0 16 16"><path d="M15 3L3 15M15 9l-6 6"/></symbol></svg>
 <div id="sbar" aria-hidden="true"></div>
@@ -351,21 +368,21 @@ document.addEventListener('keydown',e=>AC.key(e),true);
 /* 상세를 오른쪽으로 밀면 화면이 손가락을 따라오고, 3분의 1을 넘기거나 튕기면 한 단계 뒤로 갑니다.
    옆으로 미는 줄, 입력칸, 확대한 화면은 빼고, 가로 화면의 첫 쪽은 닫지 않습니다. */
 {let f=null,busy=false;const p=$('pane'),shade=document.createElement('div');veil=document.createElement('div');shade.id='shade';veil.id='veil';veil.innerHTML='<i></i>';let frame=0;
- const sideways=n=>{for(;n&&n!==p;n=n.parentElement)if(n.matches('input,textarea,select,.pk')||(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX)))return true;return false};
+ const sideways=n=>{for(;n&&n!==p;n=n.parentElement)if(n.matches('input,textarea,select,.pk,.pad')||(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX)))return true;return false};
  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
  /* 뒤에 앞 쪽(없으면 첫 화면)을 깔아 둡니다. */
  const lay=()=>{
-  const s=stacks[tabNow],prev=s[s.length-2],main=document.querySelector('main'),top=main.querySelector('.top');f.w=p.clientWidth||1;
+  const s=stacks[tabNow],prev=s[s.length-2],main=page;f.w=p.clientWidth||1;
   if(prev?.snap){f.under=prev.snap;document.body.append(f.under);f.under.scrollTop=prev.y||0}
-  else if(!prev&&!wide()){f.under=main;const gap=parseFloat(getComputedStyle(top).top)-top.getBoundingClientRect().top;if(gap>0)top.style.transform=`translateY(${gap}px)`}
+  else if(!prev&&!wide()){f.under=main;}
   document.body.append(shade);shade.classList.toggle('wide',wide());p.prepend(veil);p.classList.add('slide')};
  /* 밀려나는 화면은 회색으로 옅어지고, 앞 쪽은 회색에서 점점 선명해집니다. */
  const put=(x,ease='')=>{const r=Math.min(1,x/f.w),t=ease&&`transform ${ease},opacity ${ease}`,v=veil.firstChild;
   p.style.transition=shade.style.transition=v.style.transition=t;p.style.transform=`translate3d(${x}px,0,0)`;p.style.opacity=1-Math.max(0,r-.75)/.25;
   v.style.opacity=Math.min(1,r*1.3);shade.style.opacity=(1-r)*.8;
   if(f.under){f.under.style.transition=t;f.under.style.transform=`translate3d(${(r-1)*25}%,0,0)`}};
- const clear=()=>{const m=document.querySelector('main');for(const n of [p,m,f?.under])if(n)n.style.transform=n.style.transition=n.style.opacity='';
-  m.querySelector('.top').style.transform='';if(f?.under&&f.under!==m)f.under.remove();shade.remove();veil.remove();p.classList.remove('slide');f=null;busy=false};
+ const clear=()=>{const m=page;for(const n of [p,m,f?.under])if(n)n.style.transform=n.style.transition=n.style.opacity='';
+  if(f?.under&&f.under!==m)f.under.remove();shade.remove();veil.remove();p.classList.remove('slide');f=null;busy=false};
  const end=go=>{const pg=cur();f.d=f.d||0;cancelAnimationFrame(frame);if(!f.on){f=null;return}const done=()=>{const ok=go&&p.open&&cur()===pg;clear();if(ok)back()};
   /* 동작 줄이기: 손가락은 따라가되, 손을 뗀 뒤 미끄러지는 움직임만 없앱니다. */
   if(f.calm)return done();
@@ -399,15 +416,15 @@ function draw(){
 }
 function refresh(){if(!cur())return;if(cur().k==='brief'&&$('brout')){renderBrief();return}const y=$('pane').scrollTop;draw();$('pane').scrollTop=y}
 function markSel(){const k=wide()&&$('pane').open&&stacks[tabNow][0]?.key;document.querySelectorAll('main .go').forEach(b=>b.classList.toggle('sel',!!k&&b.dataset.go===k))}
-function lockPage(){
- const on=!!document.querySelector('dialog[open]:not(.wide)'),b=document.body;
- if(on===b.classList.contains('locked'))return;
- if(on){lockY=scrollY;b.style.top=-lockY+'px';b.classList.add('locked')}else{b.classList.remove('locked');b.style.top='';scrollTo(0,lockY)}
-}
-let lockY=0;
+/* 페이지는 고정하고 목록(main)만 안에서 움직입니다. 그래야 브라우저 주소창이 커졌다 작아졌다 하지 않습니다. */
+const page=document.querySelector('main');
+/* 가로 화면의 해석 칸은 스크롤되는 목록 밖에 둡니다. */
+function placeOut(){const o=$('toolout'),w=wide();if(w!==(o.parentNode===document.body))w?document.body.append(o):$('toolbox').before(o);o.hidden=w&&tabNow!=='tool'}
+/* 보고 있는 메뉴를 한 번 더 누르면 목록이 맨 위로 올라갑니다. */
+const press=n=>n===tabNow?page.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}):tab(n);
 function tab(n){
  opened=null;tabNow=n;for(const [name,view,btn] of [['for','forview','tfor'],['airport','apview','tap'],['tool','toolview','ttool']]){$(view).hidden=n!==name;$(btn).classList.toggle('on',n===name);$(btn).setAttribute('aria-current',n===name?'page':'false')}
- try{store.setItem('casenote-tab',n)}catch(e){}scrollTo(0,0);
+ try{store.setItem('casenote-tab',n)}catch(e){}page.scrollTop=0;placeOut();
  if(cur())draw();else if($('pane').open)$('pane').close();
  $('hint').hidden=n==='tool';markSel();
 }
@@ -891,9 +908,9 @@ function bindNo(r){
 /* ---- 버튼 동작 ---- */
 const ACT={
  back,shut,home:()=>goHome(),
- fav:v=>{ST[tabNow==='for'?'for':'ap'].fav=!!v;render()},all:()=>{const s=ST[tabNow==='for'?'for':'ap'];s.all=true;s.n=0;render();scrollTo(0,0)},
+ fav:v=>{ST[tabNow==='for'?'for':'ap'].fav=!!v;render()},all:()=>{const s=ST[tabNow==='for'?'for':'ap'];s.all=true;s.n=0;render();page.scrollTop=0},
  new:v=>v==='for'?edit():editTip(),nofil:()=>{const s=ST.for;s.p=s.s=s.m='';s.n=0;if(!s.q)s.all=true;renderFor();markSel()},reg:v=>{ST.ap.r=v;if(!v&&!ST.ap.q)ST.ap.all=true;renderAir();markSel()},
- forpage:v=>{ST.for.n=+v;renderFor();markSel();scrollTo(0,0)},page:v=>{cur().n=+v;draw();$('pane').scrollTop=0},sec:v=>{cur().sec=v;cur().n=0;const y=$('pane').scrollTop;draw();$('pane').scrollTop=y},
+ forpage:v=>{ST.for.n=+v;renderFor();markSel();page.scrollTop=0},page:v=>{cur().n=+v;draw();$('pane').scrollTop=0},sec:v=>{cur().sec=v;cur().n=0;const y=$('pane').scrollTop;draw();$('pane').scrollTop=y},
  star:k=>{favs.has(k)?favs.delete(k):favs.add(k);saveFav();
   /* 별만 바꿔 그려 펼쳐 둔 목록이 닫히지 않게 합니다. */
   for(const b of document.querySelectorAll('#toolout [data-do=star]'))if(b.dataset.v===k)b.setAttribute('aria-pressed',favs.has(k));
@@ -917,11 +934,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const k=e.target.dataset?.f;if(k){ST.for[k]=e.target.value;ST.for.n=0;if(!ST.for.q)ST.for.all=true;renderFor();markSel()}});
 /* 닫기·X: 검색어와 필터를 함께 지우고 첫 화면으로 */
-function goHome(){const k=tabNow==='for'?'for':'ap',f=ST[k].fav;Object.assign(ST[k],{q:'',p:'',s:'',m:'',r:'',all:false,n:0,fav:f});$('q').value=ST.for.q;$('apq').value=ST.ap.q;render();scrollTo(0,0)}
+function goHome(){const k=tabNow==='for'?'for':'ap',f=ST[k].fav;Object.assign(ST[k],{q:'',p:'',s:'',m:'',r:'',all:false,n:0,fav:f});$('q').value=ST.for.q;$('apq').value=ST.ap.q;render();page.scrollTop=0}
 $('q').oninput=()=>{ST.for.q=$('q').value;ST.for.n=0;renderFor();markSel()};$('apq').oninput=()=>{ST.ap.q=$('apq').value;renderAir();markSel()};
 for(const i of ['q','apq'])$(i).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('qx').onclick=$('apqx').onclick=goHome;
-$('tfor').onclick=()=>tab('for');$('tap').onclick=()=>tab('airport');$('ttool').onclick=()=>tab('tool');
+$('tfor').onclick=()=>press('for');$('tap').onclick=()=>press('airport');$('ttool').onclick=()=>press('tool');
 $('pane').addEventListener('input',e=>{
  if(e.target.dataset.br){brief[+e.target.dataset.br]=e.target.value;saveBrief();renderBrief()}
  if(e.target.id==='inbno'){hl=e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);inbState()}});
@@ -3503,19 +3520,52 @@ function renderTool(){
  const v=$('toolq').value,x=$('toolq');$('toolqx').hidden=!v;x.classList.toggle('two',v.includes('\n')||v.length>34);
  const h=decode(v),box=$('toolout');if(v!==toolLast){toolLast=v;box.scrollTop=0}
  if(box.last!==h){box.last=h;box.innerHTML=h||'<p class="none empty">왼쪽 칸에 용어를 넣거나 NOTAM, SNOWTAM, FPL 전문을 붙여넣으면 여기에 풀이가 보입니다.</p>'}
- $('toolbox').classList.toggle('flat',!!h);$('toolbox').innerHTML='<div class="gap"></div>'+go1('terms','저장한 용어')+tail(h.includes('참고용 ·')?'':'참고용 · 최신 AIP, NOTAM, 회사 자료 우선');
+ $('toolbox').classList.toggle('flat',!!h);$('toolbox').innerHTML='<div class="gap"></div>'+`<button class="go wideonly" data-go="memo"><span>메모</span></button>`+go1('terms','저장한 용어')+tail(h.includes('참고용 ·')?'':'참고용 · 최신 AIP, NOTAM, 회사 자료 우선');
 }
 $('toolq').oninput=()=>{wordPage=0;if(tabNow==='tool'&&stacks.tool.length)shut();renderTool()};
 $('toolqx').onclick=()=>{$('toolq').value='';wordPage=0;if(stacks.tool.length)shut();renderTool()};
-ACT.wordpage=v=>{wordPage=+v;renderTool();$('toolout').scrollTop=0;if(!wide())scrollTo(0,0)};
+ACT.wordpage=v=>{wordPage=+v;renderTool();$('toolout').scrollTop=0;if(!wide())page.scrollTop=0};
+
+/* ---- 메모: 아이패드 가로 전용. FMC처럼 입력줄(스크래치패드)에 치고 줄을 눌러 올립니다. 이 기기에만 남고 서버로 보내지 않습니다. ---- */
+const MKEY='casenote-memo',MKEYS=[',,,A,B,C,D,E',',,,F,G,H,I,J','1,2,3,K,L,M,N,O','4,5,6,P,Q,R,S,T','7,8,9,U,V,W,X,Y','.,0,+/-,Z,SP,DEL,/,CLR'].map(r=>r.split(','));
+let memoDel=false,memoBack=false,clrT;
+const memoGet=()=>{const m=get(MKEY,{});return {l:[0,1,2].map(i=>String(m.l?.[i]||'')),s:String(m.s||'')}};
+PAGES.memo=()=>wide()?{t:'메모',h:`<div class="tl"><h2>메모</h2>${btn('모두 지우기','memoclear')}</div><div class="pad" id="pad"><ol></ol><output class="sp" id="sp" aria-label="입력줄"></output><div class="keys">${MKEYS.map((r,y)=>r.map((k,x)=>k?`<button type="button" data-k="${k}" class="${[x<3?'n':'',k.length>1?'w':''].join(' ').trim()}" style="grid-area:${y+1}/${x<3?x+1:x+2}">${'NSEW'.includes(k)?`<i>${k}</i>`:k}</button>`:'').join('')).join('')}</div></div>`,after:()=>{
+  const p=$('pad');memoPaint();
+  /* 두 손가락으로 빠르게 쳐도 빠지지 않게 누르는 순간 받습니다. */
+  p.onpointerdown=e=>{const b=e.target.closest('button');if(!b||e.button>0)return;memoKey(b.dataset);if(b.dataset.k==='CLR'){clearTimeout(clrT);clrT=setTimeout(()=>{const m=memoGet();m.s='';put(MKEY,m);memoPaint()},500)}};
+  p.onclick=e=>{const b=e.target.closest('button');if(b&&e.detail===0)memoKey(b.dataset)}}}:null;
+for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>clearTimeout(clrT),true);
+function memoPaint(){
+ const p=$('pad'),m=memoGet();if(!p)return;const s=$('sp');
+ p.querySelector('ol').innerHTML=m.l.map((x,i)=>`<li><button type="button" data-l="${i}" aria-label="${i+1}번 줄 ${esc(x)}"><i>${i+1}</i><span>${esc(x)}</span></button></li>`).join('');
+ p.classList.toggle('del',memoDel);s.textContent=memoDel?'DELETE':m.s;p.querySelector('[data-k=DEL]').classList.toggle('on',memoDel);
+}
+function memoKey({k,l}){
+ const m=memoGet();
+ if(l!==undefined){
+  /* 줄 누르기: DEL이면 지우고, 친 것이 있으면 올리고(있던 내용은 바뀜), 비었으면 그 줄을 내려받습니다. */
+  if(memoDel){m.l[l]='';memoDel=false}else if(m.s.trim()){m.l[l]=m.s.trim();m.s=''}else m.s=m.l[l]}
+ else if(k==='DEL')memoDel=!memoDel;
+ else if(k==='CLR'){if(memoDel)memoDel=false;else m.s=m.s.slice(0,-1)}
+ else{
+  memoDel=false;const was=m.s;
+  m.s=k==='SP'?was+' ':k==='+/-'?/[+-]$/.test(was)?was.slice(0,-1)+(was.endsWith('-')?'+':'-'):was+'-':was+k;
+  const s=$('sp');s.textContent=m.s;if(s.scrollWidth>s.clientWidth)m.s=was}
+ put(MKEY,m);memoPaint();
+}
+ACT.memoclear=()=>{const m=memoGet();if((m.s||m.l.some(Boolean))&&!confirm('메모를 모두 지울까요?'))return;memoDel=false;put(MKEY,{l:['','',''],s:''});memoPaint()};
+/* 세로로 돌리면 닫았다가, 다시 가로로 돌리면 이어서 엽니다. */
+function memoTurn(){if(wide()){if(memoBack&&tabNow==='tool'&&!cur())go('memo',1);memoBack=false}else if(cur()?.k==='memo'){memoBack=true;shut()}}
 
 PAGES.help=()=>({t:'사용법',h:'<h2>사용법</h2>'+[
- ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
+ ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','보고 있는 메뉴를 한 번 더 누르면 목록 맨 위로 올라갑니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
  ['FOR 사례',['‘전체 보기’에서 비행단계, 계통, 월로 좁힐 수 있습니다.','보고서와 용어는 누구나 고칠 수 있고, 삭제는 작성자와 관리자만 합니다.','오늘의 사례는 한국시간 0시와 12시에 바뀝니다.']],
  ['AIRPORT 팁과 후기',['공항을 고르면 CAUTION이 맨 위에 보입니다.','›가 있는 팁은 원문이 따로 있습니다. ›가 없는 팁은 보이는 글이 전부이고, 글을 누르면 작성자와 수정이 나옵니다.','1년 넘게 확인하지 않은 팁에는 ‘확인 필요’가 붙습니다. 내용이 맞으면 옆의 ‘지금도 맞아요’를 눌러 주세요. 공항 화면을 나가기 전에는 되돌릴 수 있습니다.','후기는 처음 쓴 글이 원문으로 남고, 요약은 누구나 붙일 수 있습니다.','DOOR는 비밀번호를 넣어야 보입니다. 5번 틀리면 잠시 기다려야 합니다. 넣고 고치는 것은 관리자만 합니다.','팁은 작성자와 관리자만 고칩니다. 삭제, 요약하기, 노트로 옮기기는 수정 화면 아래에 있습니다.']],
  ['운항노트',['여러 공항에 함께 쓰는 팁입니다. 지역이나 공항을 골라 두면 그 공항 화면과 브리핑에 보입니다.','적용 공항은 누구나 바꿀 수 있습니다.']],
  ['출·도착 브리핑',['출발과 도착을 넣으면 CAUTION부터 비행 순서대로 보여줍니다. ICAO, IATA, 공항명 모두 됩니다.','받을 비행기는 등록번호 숫자 4자리를 넣고 ‘도착 확인’을 누릅니다. 온라인에서만 열리고, 회사 운항정보가 우선입니다.']],
- ['TOOL',['용어는 코드 일부나 한글, 영어 뜻으로 찾습니다. 오른쪽 별을 누르면 ‘저장한 용어’에 모입니다.','NOTAM, SNOWTAM, ASHTAM, FPL 전문은 전체를 붙여넣어 주세요. 활주로 상태는 5/5/3처럼, 비행계획서는 장비 부분만 넣어도 됩니다.','시각은 UTC가 크게, 한국시간이 작게 보입니다.','읽지 못한 코드는 숨기지 않고 ‘해석 불가’로 표시합니다.','넣은 내용은 저장하거나 보내지 않습니다.']],
+ ['TOOL',['용어는 코드 일부나 한글, 영어 뜻으로 찾습니다. 오른쪽 별을 누르면 ‘저장한 용어’에 모입니다.','NOTAM, SNOWTAM, ASHTAM, FPL 전문은 전체를 붙여넣어 주세요. 활주로 상태는 5/5/3처럼, 비행계획서는 장비 부분만 넣어도 됩니다.','시각은 UTC가 크게, 한국시간이 작게 보입니다.','읽지 못한 코드는 숨기지 않고 ‘해석 불가’로 표시합니다.','해석하려고 넣은 내용은 저장하거나 보내지 않습니다.']],
+ ['메모',['아이패드를 가로로 두면 TOOL에 보입니다. 이 기기에만 저장하고 동기에게 보내지 않습니다.','아래 입력줄에 치고 줄을 누르면 그 줄에 들어갑니다. 있던 내용은 바뀝니다.','입력줄이 비었을 때 줄을 누르면 그 내용을 불러옵니다.','CLR은 한 글자, 길게 누르면 입력줄 전체를 지웁니다. DEL을 누르고 줄을 누르면 그 줄을 지웁니다.']],
  ['작성',['쓰던 글은 이 기기에 저절로 저장되고, 첫 화면의 ‘이어 쓰기’로 다시 엽니다.','칸은 쓰는 만큼 늘어나고, 오른쪽 아래 모서리를 끌어 높이를 정할 수 있습니다.','편명, 편조 등 개인이 특정될 수 있는 정보는 빼 주세요.']],
  ['동기화와 오프라인',['저장하면 바로 올리고, 6시간마다 새 글을 받습니다. 급할 때는 위쪽 동기화 버튼을 누르세요.','‘이 기기에 자료 저장’을 체크하고 로그인한 기기는 오프라인에서도 열립니다. 체크하지 않으면 창을 닫을 때 자료가 남지 않고, 15분 동안 쓰지 않으면 로그아웃됩니다.','로그아웃하면 이 기기의 자료, 즐겨찾기, 쓰던 글을 지웁니다. 서버의 자료는 그대로입니다.','30일 동안 한 번도 서버와 연결되지 않으면 이 기기의 자료를 지우고 다시 로그인하게 합니다.','같은 글을 함께 고치면 늦게 저장한 내용이 남고, 앞선 내용은 수정 기록에 남습니다.','60분 동안 쓰지 않으면 AIRPORT 첫 화면으로 돌아갑니다. 저장한 자료와 쓰던 글은 남습니다.']]
 ].map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')});
@@ -3529,7 +3579,7 @@ function resetScreen(){
  for(const k in stacks)stacks[k].length=0;okUndo.clear();opened=null;lockPw='';pick=logPick=null;blank();brief=['','',''];hl='';brAlt=false;brSec='';wordPage=0;try{store.removeItem('casenote-brief')}catch(e){}
  for(const i of ['pane','dlg','expdlg','lkdlg','dpdlg'])if($(i).open)$(i).close();
  for(const i of ['q','apq','toolq'])$(i).value='';
- render();tab('airport');lockY=0;scrollTo(0,0);
+ render();tab('airport');page.scrollTop=0;
 }
 /* 돌아온 직후의 첫 터치가 기록을 덮기 전에 먼저 확인합니다. */
 function checkIdle(){
@@ -3545,9 +3595,9 @@ setInterval(()=>{if(expire())return;if(!keepOn&&me.id){if(Date.now()-lastUse()>=
 let caseSlot=caseNow();const caseTick=()=>{if(caseNow()!==caseSlot){caseSlot=caseNow();renderFor();markSel()}notice()};
 setInterval(caseTick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)caseTick()});
 /* 창이 열리고 닫힐 때 뒤 화면을 고정하고, 작성창이 닫히면 보던 상세를 다시 띄웁니다. */
-const watch=new MutationObserver(()=>{if(cur()&&!$('pane').open&&!document.querySelector('dialog[open]'))draw();lockPage()});
+const watch=new MutationObserver(()=>{if(cur()&&!$('pane').open&&!document.querySelector('dialog[open]'))draw()});
 for(const d of document.querySelectorAll('dialog'))watch.observe(d,{attributes:true,attributeFilter:['open']});
-let wasWide=wide();addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide();if(cur())draw();lockPage()}});
+let wasWide=wide();addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide();placeOut();memoTurn();if(cur())draw()}});
 /* 홈 화면 앱은 iOS가 위쪽을 흐리게 하는 만큼 내려서 시작합니다. */
 if(navigator.maxTouchPoints>0&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('home');
 let first;try{first=store.getItem('casenote-tab')}catch(e){}
