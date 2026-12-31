@@ -57,7 +57,7 @@ main{max-width:760px;margin:auto;padding:0 16px 32px}
 /* 상세 */
 dialog{color:var(--ink);background:var(--bg)}dialog::backdrop{background:rgba(0,0,0,.68)}
 #pane,#dlg{outline:0;border:0;padding:0;margin:0;max-width:none;max-height:none}
-#pane{overflow:auto;overscroll-behavior:contain;outline:0}#pane.wide{scrollbar-gutter:stable}
+#pane{overflow:hidden auto;overscroll-behavior:contain;outline:0}#pane.wide{scrollbar-gutter:stable}
 #pane:not(.wide){position:fixed;inset:0;width:100%;height:100%}
 #pbody{max-width:792px;margin:auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
 .hr{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;min-height:52px;padding-top:env(safe-area-inset-top)}.hr .ib{margin-right:-11px}.c{font-size:var(--f4);color:var(--sub)}
@@ -66,7 +66,7 @@ dialog{color:var(--ink);background:var(--bg)}dialog::backdrop{background:rgba(0,
 .x{white-space:pre-wrap;margin-top:10px}.x.l{font-size:var(--f5)}
 .ct{border-left:4px solid var(--wbar);padding:2px 0 2px 14px;margin:18px 0}.ct h3{color:var(--warn);border:0;margin:0;padding:0}
 .tp{border-bottom:1px solid var(--line)}.ct .tp:last-child{border:0}.tt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:12px 14px 12px 0;min-height:52px}.tt span{white-space:pre-wrap;min-width:0}
-.tt.pl{padding-right:0}.tt.pl::after{display:none}.ok.mt{margin-top:-8px;min-height:44px;justify-content:space-between}.tp .ok+.ok.mt,.wd+.ok.mt{margin-top:0}.tp .lg{margin-top:0;border-bottom:0}.ok{display:flex;align-items:center;gap:12px;font-size:var(--f4);margin:-14px 0 0;padding-bottom:2px}.ok b{color:var(--warn)}.ok span{color:var(--sub)}.x+.ok{margin-top:0}
+.tt.pl{padding-right:0}.tt.pl::after{display:none}.ok.mt{margin-top:-8px;min-height:44px}.tp .ok+.ok.mt{margin-top:-10px}.wd+.ok.mt{margin-top:0}.tp .lg{margin-top:0;border-bottom:0}.ok .t{position:relative}.ok .t::before{content:'';position:absolute;inset:0 -8px}.ok{display:flex;align-items:center;gap:16px;font-size:var(--f4);margin:-14px 0 0;padding-bottom:2px}.ok b{color:var(--warn)}.ok span{color:var(--sub)}.x+.ok{margin-top:0}
 .ed{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:28px;min-height:56px;font-size:var(--f4);color:var(--sub)}.ed .t{font-size:var(--f3)}.tp+.ed,.go+.ed{border:0;margin-top:0}
 .eq{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 12px;border-bottom:1px solid var(--line);padding:10px 0;line-height:1.45}.eq b{overflow-wrap:anywhere}.eq.w{grid-template-columns:minmax(60px,auto) minmax(0,1fr)}.bad{color:var(--warn);font-weight:600}
 .kv{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 12px;margin:18px 0 0}.kv>b{font-weight:400;font-size:var(--f4);color:var(--sub);line-height:var(--l)}.kv small{display:block}
@@ -82,7 +82,7 @@ details ul{margin:0 0 16px;padding-left:20px}details li{margin:6px 0}.lg .en{bor
 /* 작성창 */
 #dlg{position:fixed;top:var(--vt,0);left:0;width:100%;height:var(--vh,100%);overflow:hidden}#form{height:100%;display:flex;flex-direction:column}
 .fb,.fc,.fr{width:100%;max-width:1152px;margin:0 auto;padding:0 16px}.fb{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding-top:env(safe-area-inset-top)}.fb .ib{margin-right:-11px}
-.fc{flex:1;overflow:auto;overscroll-behavior:contain;padding-bottom:20px}.warn{border-left:4px solid var(--wbar);padding:0 0 0 12px;font-size:var(--f4);color:var(--sub);margin:4px 0 8px}
+.fc{flex:1;overflow:hidden auto;overscroll-behavior:contain;padding-bottom:20px}.warn{border-left:4px solid var(--wbar);padding:0 0 0 12px;font-size:var(--f4);color:var(--sub);margin:4px 0 8px}
 .fr{border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.fr>span{margin-right:auto;display:flex;flex-wrap:wrap;gap:0 18px}
 .fc label,.lb{display:block;font-size:var(--f4);color:var(--sub);margin-top:14px}.fc label>input,.fc label>select,.ta{margin-top:4px;font-size:var(--f3);color:var(--ink)}
 .cols{display:flex;flex-direction:column}.cols.rf>div:last-child{order:-1}
@@ -103,7 +103,7 @@ details ul{margin:0 0 16px;padding-left:20px}details li{margin:6px 0}.lg .en{bor
 main{margin:0;width:432px;padding-top:0}.top>div{padding-top:12px}
 #pane.wide,#toolout,#hint{position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:436px;right:0;width:auto;height:auto;border-left:1px solid var(--line);z-index:2}
 #pane.wide #pbody{padding-top:16px;margin:0}#pane.wide .hr{padding-top:0;margin-top:-10px;min-height:44px}
-#toolout{overflow:auto;padding:16px 16px 40px;z-index:1;scrollbar-gutter:stable}#toolout>*{max-width:760px}
+#toolout{overflow:hidden auto;padding:16px 16px 40px;z-index:1;scrollbar-gutter:stable}#toolout>*{max-width:760px}
 #hint{display:grid;place-items:center;color:var(--sub);font-size:var(--f4);z-index:0}
 html.home .top>div{padding-top:36px}html.home #pane.wide #pbody,html.home #toolout{padding-top:40px}html.home #pane.wide .hr{top:24px}
 html.home #pane.wide::before,html.home #toolout::before{content:'';position:fixed;top:env(safe-area-inset-top);left:437px;right:16px;height:24px;background:var(--bg);z-index:3;max-width:none}}
@@ -132,6 +132,11 @@ html.home .fb,html.home #pane:not(.wide) .hr{padding-top:calc(env(safe-area-inse
 div#pane.under{background:var(--bg);overflow:hidden;box-shadow:50vw 0 0 var(--bg)}div#pane.under:not(.wide){z-index:8}div#pane.under.wide{z-index:1}
 #shade{position:fixed;inset:0;background:var(--veil);opacity:0;z-index:8;pointer-events:none}
 #veil{position:sticky;top:0;height:0;z-index:4}#veil i{position:absolute;left:0;right:0;top:0;height:100vh;background:var(--veil);opacity:0;pointer-events:none}#shade.wide{left:436px;z-index:1}
+/* 월 칸: 기기가 정한 너비로 삐져나가지 않게 다른 칸과 맞춥니다 */
+input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:52px;text-align:left}input[type=month]::-webkit-date-and-time-value{margin:0;text-align:left}
+/* 공항 고르기 목록 */
+.br,.ad,.acw{position:relative}.ac{position:absolute;z-index:5;max-height:242px;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.ac button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;color:var(--ink);font-size:var(--f3);border-bottom:1px solid var(--line)}.ac button:last-child{border:0}.ac b{font-weight:600}.ac span{color:var(--sub);font-size:var(--f4);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac .on{background:var(--sel,#f6f7f8)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-q" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-s" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-c" viewBox="0 0 16 16"><path d="M15 3L3 15M15 9l-6 6"/></symbol></svg>
 <div id="sbar" aria-hidden="true"></div>
@@ -320,6 +325,29 @@ function snap(){
  b.querySelectorAll('input,select,textarea').forEach((x,k)=>x.value=v[k].value);
  d.id='pane';d.className='under'+(n.classList.contains('wide')?' wide':'');d.inert=true;d.append(b);return d;
 }
+/* 공항 고르기 목록: 입력칸 바로 아래에 같은 너비로 엽니다. 기기가 띄우는 목록은 칸을 가려 쓰지 않습니다. */
+const AC={el:null,box:null,at:-1,
+ close(){if(this.el)this.el.setAttribute('aria-expanded','false');this.box?.remove();this.el=this.box=null;this.at=-1},
+ open(el){
+  const v=el.value.trim(),u=v.toUpperCase(),m=known();this.close();
+  if(!v||m.has(u)||(el.dataset.br&&findCode(v)))return;
+  const rank=([c,x])=>c.startsWith(u)?0:(x.iata||'').startsWith(u)?1:(x.name||'').includes(v)?2:9;
+  const l=[...m].map(e=>[rank(e),e]).filter(e=>e[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,40);if(!l.length)return;
+  const b=document.createElement('div'),p=el.closest('.br,.ad,.acw');b.className='ac';b.setAttribute('role','listbox');
+  b.innerHTML=l.map(([,[c,x]])=>`<button type="button" tabindex="-1" role="option" data-ac-v="${esc(c)}"><b>${esc(c)}</b><span>${esc([x.name,x.iata].filter(Boolean).join(' '))}</span></button>`).join('');
+  b.onmousedown=e=>e.preventDefault();b.onclick=e=>{e.stopPropagation();const o=e.target.closest('button');if(o)this.pick(o.dataset.acV)};
+  p.append(b);const r=el.getBoundingClientRect(),q=p.getBoundingClientRect();b.style.cssText=`left:${r.left-q.left}px;top:${r.bottom-q.top+6}px;width:${r.width}px`;
+  this.el=el;this.box=b;el.setAttribute('aria-expanded','true');if(!p.matches('.br'))b.scrollIntoView({block:'nearest'})},
+ pick(c){const el=this.el;this.close();el.value=c;el.dispatchEvent(new Event('input',{bubbles:true}))},
+ key(e){
+  if(!this.box||e.isComposing)return;const o=[...this.box.children],k=e.key;
+  if(k==='ArrowDown'||k==='ArrowUp'){this.at=(this.at+(k==='ArrowDown'?1:this.at<0?0:-1)+o.length)%o.length;o.forEach((b,i)=>b.classList.toggle('on',i===this.at));o[this.at].scrollIntoView({block:'nearest'})}
+  else if(k==='Enter'&&this.at>=0)this.pick(o[this.at].dataset.acV);
+  else if(k==='Escape')this.close();else return;
+  e.preventDefault();e.stopPropagation()}};
+for(const t of ['input','focusin'])document.addEventListener(t,e=>{if(e.target.dataset?.ac&&document.activeElement===e.target)AC.open(e.target)});
+document.addEventListener('focusout',e=>{if(e.target===AC.el)AC.close()});
+document.addEventListener('keydown',e=>AC.key(e),true);
 /* 상세를 오른쪽으로 밀면 화면이 손가락을 따라오고, 3분의 1을 넘기거나 튕기면 한 단계 뒤로 갑니다.
    옆으로 미는 줄, 입력칸, 확대한 화면은 빼고, 가로 화면의 첫 쪽은 닫지 않습니다. */
 {let f=null,busy=false;const p=$('pane'),shade=document.createElement('div');veil=document.createElement('div');shade.id='shade';veil.id='veil';veil.innerHTML='<i></i>';let frame=0;
@@ -444,7 +472,7 @@ function findCode(v){
  for(const [c,x] of m)if((x.iata&&x.iata===u)||x.name===t)return c;
  return '';
 }
-PAGES.brief=()=>({t:'브리핑',h:`<h2>출·도착 브리핑</h2><datalist id="brcodes">${[...known()].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('')}</datalist><div class="br">${ROLE.map(([k,l],i)=>i<2||brAlt?`<label><span>${l} <i id="bn-${k}" style="font-style:normal"></i></span><input id="br-${k}" data-br="${i}" list="brcodes" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="ICAO" value="${esc(brief[i])}"></label>`:'').join('')}</div><div class="brb">${brAlt?'<span></span>':btn('+ 교체 공항','bralt')}<span style="display:flex;gap:20px">${btn('서로 바꾸기','brswap')}${btn('지우기','brclear')}</span></div>
+PAGES.brief=()=>({t:'브리핑',h:`<h2>출·도착 브리핑</h2><div class="br">${ROLE.map(([k,l],i)=>i<2||brAlt?`<label><span>${l} <i id="bn-${k}" style="font-style:normal"></i></span><input id="br-${k}" data-br="${i}" data-ac="1" role="combobox" aria-expanded="false" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="ICAO" value="${esc(brief[i])}"></label>`:'').join('')}</div><div class="brb">${brAlt?'<span></span>':btn('+ 교체 공항','bralt')}<span style="display:flex;gap:20px">${btn('서로 바꾸기','brswap')}${btn('지우기','brclear')}</span></div>
  <form class="br1" id="inb"><label>받을 비행기<span class="hl">HL<input id="inbno" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="0000" aria-label="등록번호 숫자 4자리" value="${esc(hl)}"><button class="t" id="inbgo"></button></span></label></form><div id="brout"></div>`,after:()=>{inbState();renderBrief()}});
 function inbState(){const b=$('inbgo');if(!b)return;const on=navigator.onLine;b.textContent=on?'도착 확인':'오프라인';b.disabled=!on||hl.length!==4}
 function renderBrief(){
@@ -707,7 +735,7 @@ function editTip(t={},preset={},d){
  form({key:'tip|'+(t.id||'new'),label:x=>[x.icao?.toUpperCase(),t.id?'팁 수정':'새 팁'].filter(Boolean).join(' '),args:[preset],old:t.id?t:null,title:t.id?'팁 수정':'새 팁',warn:'최신 AIP, NOTAM, 차트, 회사 자료를 최우선으로 적용하세요.',rf:true,
   side:t.id?[...delSide(t),['노트로 옮기기',quit=>{if(quit())moveTip(t.id)}],...(!t.orig&&isLong(t.body)?[['요약하기',quit=>{if(quit())sumTip(t.id)}]]:[])]:[],
   left:area(t.orig?'팁 요약':'팁','body',v.body,'required data-big="1"')+byline(author),
-  right:inp('ICAO 4자리 (예: RKPC)','icao',v.icao,'list="codes" required pattern="[A-Za-z]{4}" maxlength="4" autocapitalize="characters" autocomplete="off"')+`<datalist id="codes">${[...m].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('')}</datalist>`
+  right:'<div class="acw">'+inp('ICAO 4자리 (예: RKPC)','icao',v.icao,'data-ac="1" role="combobox" aria-expanded="false" required pattern="[A-Za-z]{4}" maxlength="4" autocapitalize="characters" autocomplete="off"')+'</div>'
    +sel('항목','section',opts(SECS,v.section,'선택하세요'),'required')+inp('IATA 3자리','iata',v.iata,'maxlength="3" autocapitalize="characters"')+inp('공항명','name',v.name)+sel('지역','region',opts(REG,v.region,'선택 안 함'))+inp('확인한 월','month',v.month,'type="month"'),
   after:f=>{f.elements.namedItem('icao').addEventListener('input',e=>{const x=m.get(e.target.value.toUpperCase());if(x)for(const k of ['iata','name','region'])f.elements.namedItem(k).value=x[k]||''})},
   submit:x=>{x.icao=x.icao.toUpperCase();x.iata=x.iata.trim().toUpperCase();x.name=x.name.trim();
@@ -773,7 +801,7 @@ function editNote(n={},preset={},from='',d){
  form({key:'note|'+(n.id||(from?'from'+from:'new')),label:x=>(n.id?'노트 수정':'새 노트')+(x.title?' · '+x.title.slice(0,20):''),args:[preset,from],old:n.id?n:null,title:n.id?(own?'운항노트 수정':'적용 공항 변경'):from?'운항노트로 옮기기':'새 운항노트',warn:own?PRIV+(from?`<br>저장하면 ${src?.orig&&src?.body?'후기 원문과 원작성자도 함께 옮기고, ':''}원래 팁은 ‘삭제된 글’로 옮겨집니다.`:''):'내용은 작성자와 관리자만 고칠 수 있습니다.',
   side:n.id&&own?delSide(n):[],
   left:own?inp('제목','title',v.title,'maxlength="60" required')+'<div class="lb">분류</div><div class="ch" id="ncat"></div>'+area('내용','body',v.body,'required data-big="1"'):`<h3>${esc(v.title)}</h3><p class="x">${esc(v.body)}</p>`,
-  right:'<div class="lb">적용 공항 (선택) · 묶음은 취항 공항만 고릅니다</div><div class="ch" id="ngroup"></div><div id="naps"></div><div class="lb">다른 공항 추가</div>'+`<div class="ad"><input id="nmore" list="ncodes" autocomplete="off" placeholder="ICAO, IATA, 공항명"><button type="button" class="t" id="nadd">추가</button></div><small id="nmsg" role="status"></small><datalist id="ncodes">${[...m].map(([c,x])=>`<option value="${esc(c)}">${esc([x.iata,x.name].filter(Boolean).join(' '))}</option>`).join('')}</datalist>`,
+  right:'<div class="lb">적용 공항 (선택) · 묶음은 취항 공항만 고릅니다</div><div class="ch" id="ngroup"></div><div id="naps"></div><div class="lb">다른 공항 추가</div>'+`<div class="ad"><input id="nmore" data-ac="1" role="combobox" aria-expanded="false" autocomplete="off" placeholder="ICAO, IATA, 공항명"><button type="button" class="t" id="nadd">추가</button></div><small id="nmsg" role="status"></small>`,
   extra:{get:()=>({cat,groups:[...groups],add:[...add],skip:[...skip]}),set:e=>{cat=e.cat;groups=new Set(e.groups);add=new Set(e.add);skip=new Set(e.skip);paintN()}},
   after:f=>{say=t=>$('nmsg').textContent=t;paintN();
    f.onclick=e=>{const b=e.target.closest('button');if(!b)return;const {ncat,ng}=b.dataset;if(ncat){cat=ncat;paintN()}
