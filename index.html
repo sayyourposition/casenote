@@ -139,21 +139,28 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 /* 공항 고르기 목록 */
 .br,.ad,.acw{position:relative}.ac{position:absolute;z-index:5;max-height:242px;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
 .ac button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;color:var(--ink);font-size:var(--f3);border-bottom:1px solid var(--line)}.ac button:last-child{border:0}.ac b{font-weight:600}.ac span{color:var(--sub);font-size:var(--f4);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac .on{background:var(--sel,#f6f7f8)}
-/* 메모 (가로 전용): FMC 입력부 배열 */
+/* 메모 (가로 전용): FMC 입력부. 키는 정사각형, 간격은 위아래·양옆 같게(중심 사이 72, 실제 FMC와 비슷), 줄·입력칸·키패드의 끝을 맞춥니다. */
 .go.wideonly{display:none}
-@media (min-width:1000px) and (orientation:landscape){.go.wideonly{display:flex}#pane.wide #pbody:has(.pad){height:100%;min-height:560px;display:flex;flex-direction:column;padding-bottom:14px}}
 :root{--key:#f6f7f8}:root[data-theme=dark]{--key:#212121}
-.pad{flex:1;min-height:0;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.pad ol{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--rule)}
-.pad ol button{display:flex;align-items:center;gap:14px;width:100%;height:clamp(44px,6.8vh,58px);border-bottom:1px solid var(--line);font-size:26px;line-height:1.2;font-weight:600}
+@media (min-width:1000px) and (orientation:landscape){.go.wideonly{display:flex}
+#pane.wide:has(.pad){scrollbar-gutter:auto;--k:56px;--g:16px;--fs:34px}
+#pane.wide #pbody:has(.pad){height:100%;max-width:none;width:calc(var(--k)*8 + var(--g)*7.5);margin:0 auto;padding-left:0;padding-right:0;padding-bottom:38px;display:flex;flex-direction:column}}
+@media (min-width:1000px) and (orientation:landscape) and (max-height:679px){#pane.wide:has(.pad){--k:48px;--g:12px;--fs:28px}}
+.pad{flex:1;min-height:0;display:flex;flex-direction:column;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.pad ol{list-style:none;padding:0;margin:auto 0 0;height:193px;min-height:109px;display:flex;flex-direction:column;border-top:1px solid var(--rule)}.pad ol li{flex:1;min-height:0}
+.pad ol button{display:flex;align-items:center;gap:14px;width:100%;height:100%;border-bottom:1px solid var(--line);font-size:24px;line-height:1.2;font-weight:600}
 .pad ol span{min-width:0;white-space:pre;overflow:hidden;text-overflow:ellipsis}.pad ol i{font-style:normal;font-weight:400;font-size:15px;color:var(--sub);width:12px;flex:none}.pad.del ol i{color:var(--act);font-weight:600}
-.sp{display:block;flex:none;height:68px;margin:12px 0;padding:0 14px;border:1px solid var(--sky);border-radius:8px;font-size:36px;line-height:66px;font-weight:600;white-space:pre;overflow:hidden}
+.sp{display:block;flex:none;height:56px;margin:8px 0 24px;padding:0 14px;border:1px solid var(--sky);border-radius:8px;font-size:var(--fs);line-height:54px;font-weight:600;white-space:pre;overflow:hidden}
+@media (min-height:760px){.sp{height:64px;margin:16px 0 32px;line-height:62px}}
 .sp::after{content:'';display:inline-block;width:3px;height:36px;margin-left:3px;vertical-align:-6px;background:var(--blue)}.pad.del .sp{color:var(--act)}.pad.del .sp::after{display:none}
-.keys{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,60px) 20px repeat(5,1fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:8px}
-.keys button{display:grid;place-items:center;min-width:0;min-height:0;border:1px solid var(--line);border-radius:8px;background:var(--key);color:var(--ink);font-size:24px;font-weight:500;line-height:1;text-align:center}
-.keys button:active{background:var(--line)}.keys .n{border-radius:50%;height:100%;max-height:60px;aspect-ratio:1;justify-self:center;align-self:center}.keys .w{font-size:18px}
-.keys i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid currentColor;border-radius:4px;font-size:22px}
+.keys{flex:none;display:grid;grid-template-columns:repeat(2,var(--k)) calc(var(--k) + var(--g)*.5) repeat(5,var(--k));grid-template-rows:repeat(6,var(--k));gap:var(--g)}
+.keys button{position:relative;display:grid;place-items:center;width:var(--k);height:var(--k);border:1px solid var(--line);border-radius:8px;background:var(--key);color:var(--ink);font-size:24px;line-height:1;text-align:center}
+/* 키 사이 빈 곳은 가까운 키가 눌립니다. */
+.keys button::before{content:'';position:absolute;inset:calc(var(--g)/-2)}.keys button:active{background:var(--line)}.keys .n{border-radius:50%}.keys .w{font-size:18px}
+.keys i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid currentColor;border-radius:4px}
 .keys .on{color:var(--act);border-color:var(--bar);box-shadow:inset 0 0 0 1px var(--bar)}
+
+.go>.no0{flex:none;white-space:nowrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-q" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-s" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-c" viewBox="0 0 16 16"><path d="M15 3L3 15M15 9l-6 6"/></symbol></svg>
 <div id="sbar" aria-hidden="true"></div>
@@ -177,7 +184,8 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 <script src="tooldata.js"></script>
 <script>if(typeof TD==='undefined')window.TD={missing:true,doc:'',ver:'',warn:'',purpose:{},qx:{},type:{},item:{},snow:{validH:'',easa:[]},ash:{}};</script>
 <script>
-addEventListener('error',e=>{const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
+/* 내용도 줄 번호도 없는 오류는 앱 밖(확장 프로그램 등)에서 난 것이라 띄우지 않습니다. */
+addEventListener('error',e=>{if(!e.lineno&&!e.filename&&/^Script error\.?$/i.test(e.message))return;const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
 const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(j)';
 const P=['지상','이륙','상승','순항','강하','접근','착륙','기타'],S=['Engine','Hydraulic','Electrical','Fuel','Flight Control','Landing Gear','Air Conditioning & Pressurization','Flight Instrument','Navigation & Communication','Cabin & Passenger','Weather','Other'];
 const F=[['title','제목'],['month','발생 월'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치',0],['ref','관련근거',0],['lesson','기타',0]];
@@ -237,6 +245,11 @@ function airports(){
  for(const a of m.values())for(const k of ['iata','name'])a[k]=a[k]||a.tips.find(t=>t[k])?.[k]||AP[a.icao]?.[k]||'';
  return [...m.values()].sort((a,b)=>(a.name||'힣'+a.icao).localeCompare(b.name||'힣'+b.icao,'ko'));
 }
+/* 팁이 없는 공항까지 모두. 팁이 있는 공항이 먼저 나옵니다. */
+function allAirports(){
+ const l=airports(),has=new Set(l.map(a=>a.icao)),name=a=>a.name||'힣'+a.icao;
+ return [...l,...[...known()].filter(([c])=>!has.has(c)).map(([icao,x])=>({icao,iata:x.iata||'',name:x.name||'',region:x.region||'기타',tips:[]})).sort((a,b)=>name(a).localeCompare(name(b),'ko'))];
+}
 const isLong=v=>String(v||'').length>150||String(v||'').trim().split('\n').length>5;
 const rvTitle=t=>t.rtitle||String(t.orig||'').trim().split('\n')[0].slice(0,40);
 function stale(t){const [y,m]=(t.month||new Date(t.updated).toLocaleDateString('sv')).split('-').map(Number),n=new Date();return (n.getFullYear()-y)*12+n.getMonth()+1-m>=12}
@@ -279,7 +292,7 @@ const row2=(go,t,a,b,x='')=>`<button class="go two" data-go="${esc(go)}"${x}><sp
 const rowR=r=>{const [c,t]=cut(r.title);return row2('report|'+r.id,t,esc([c,r.phase].filter(Boolean).join(' · ')||sys(r)||'분류 없음')+(isDupNo(r)?' <b class="bad">번호 중복</b>':''),ymd(born(r)))};
 const rowN=n=>row2('note|'+n.id,n.title,esc(n.cat),ymd(born(n)));
 const go1=(go,t,x='')=>`<button class="go" data-go="${esc(go)}"><span>${t}</span>${x}</button>`;
-const rowA=a=>go1('ap|'+a.icao,esc([a.name,a.icao].filter(Boolean).join(' ')),a.tips.some(t=>t.section==='CAUTION')?'<b class="r">주의</b>':'');
+const rowA=a=>go1('ap|'+a.icao,esc([a.name,a.icao].filter(Boolean).join(' ')),!a.tips.length?'<small class="no0">팁 없음</small>':a.tips.some(t=>t.section==='CAUTION')?'<b class="r">주의</b>':'');
 const pager=(n,len,act)=>{const p=Math.ceil(len/20);return p<2?'':`<div class="pg"><button class="t" data-do="${act}" data-v="${n-1}"${n?'':' disabled'}>이전</button><small>${n+1} / ${p}</small><button class="t" data-do="${act}" data-v="${n+1}"${n<p-1?'':' disabled'}>다음</button></div>`};
 const cutPage=(l,n)=>l.slice(n*20,n*20+20);
 const pick2=(k,add)=>`<div class="pk big"><button data-do="fav" data-v=""${ST[k].fav?'':' class="on"'}>최근</button><button data-do="fav" data-v="1"${ST[k].fav?' class="on"':''}>즐겨찾기</button><button class="t" data-do="new" data-v="${k}">${add}</button></div>`;
@@ -301,17 +314,17 @@ function renderFor(){
   +(cutPage(hit,s.n).map(rowR).join('')||'<p class="none">찾지 못했습니다. 검색어를 줄이거나 필터를 풀어 보세요.</p>')+pager(s.n,hit.length,'forpage');
 }
 function renderAir(){
- const s=ST.ap,all=airports(),w=words(s.q),on=w.length||s.r||s.all;
+ const s=ST.ap,all=allAirports(),w=words(s.q),on=w.length||s.r||s.all;
  $('apqx').hidden=!s.q;
  if(!on){
-  const l=s.fav?all.filter(a=>favs.has('ap:'+a.icao)):[...all].sort((a,b)=>b.tips[0].updated-a.tips[0].updated).slice(0,5);
+  const l=s.fav?all.filter(a=>favs.has('ap:'+a.icao)):all.filter(a=>a.tips.length).sort((a,b)=>b.tips[0].updated-a.tips[0].updated).slice(0,5);
   $('apbox').innerHTML=go1('brief','출·도착 브리핑')+go1('notes','운항노트')+pick2('ap','+ 새 팁')
    +(l.map(rowA).join('')||`<p class="none">${s.fav?'공항 화면의 별표를 누르면 여기에 모입니다.':'‘+ 새 팁’으로 첫 공항 정보를 남겨 주세요.'}</p>`)+tail('참고용 · 최신 AIP, NOTAM, 차트, 회사 자료 우선',all.length);return}
  const has=(x,...f)=>f.join(' ').toLowerCase().includes(x);
  const hit=all.filter(a=>(!s.r||a.region===s.r)&&(!w.length||w.some(x=>has(x,a.icao,a.iata,a.name,...a.tips.map(t=>[t.body,t.rtitle,t.orig].join(' '))))));
  const m=known(),nh=w.length?notes().filter(n=>w.some(x=>has(x,n.title,n.body,n.cat,n.orig||''))&&(!s.r||[...m].some(([c,x])=>x.region===s.r&&applies(n,c,m)))).sort(byCat):[];
  $('apbox').innerHTML=`<div class="pk">${['',...REG].map(r=>`<button data-do="reg" data-v="${r}"${s.r===r?' class="on"':''}>${r||'전체'}</button>`).join('')}</div><div class="hd"><b>${w.length||s.r?'검색 결과':'전체 공항'} ${hit.length+nh.length}</b>${s.q?'':'<button class="t" data-do="home">닫기</button>'}</div>`
-  +(hit.map(rowA).join('')+nh.map(n=>row2('note|'+n.id,n.title,'운항노트 · '+esc(n.cat),ymd(born(n)))).join('')||'<p class="none">찾지 못했습니다. 검색어를 줄이거나 지역을 풀어 보세요.</p>');
+  +(hit.map(rowA).join('')+nh.map(n=>row2('note|'+n.id,n.title,'운항노트 · '+esc(n.cat),ymd(born(n)))).join('')||(/^[A-Za-z]{4}$/.test(s.q.trim())?`<p class="none">목록에 없는 공항입니다. ICAO 코드가 맞으면 첫 팁을 올려 추가할 수 있습니다.</p><div class="pk big">${btn('+ '+esc(s.q.trim().toUpperCase())+' 새 팁','newtip',s.q.trim().toUpperCase())}</div>`:'<p class="none">찾지 못했습니다. 검색어를 줄이거나 지역을 풀어 보세요.</p>'));
 }
 /* 알림 한 줄: 쓰던 글, 12시간 미동기화 */
 function notice(){
@@ -3530,8 +3543,8 @@ ACT.wordpage=v=>{wordPage=+v;renderTool();$('toolout').scrollTop=0;if(!wide())pa
 const MKEY='casenote-memo',MKEYS=[',,,A,B,C,D,E',',,,F,G,H,I,J','1,2,3,K,L,M,N,O','4,5,6,P,Q,R,S,T','7,8,9,U,V,W,X,Y','.,0,+/-,Z,SP,DEL,/,CLR'].map(r=>r.split(','));
 let memoDel=false,memoBack=false,clrT;
 const memoGet=()=>{const m=get(MKEY,{});return {l:[0,1,2].map(i=>String(m.l?.[i]||'')),s:String(m.s||'')}};
-PAGES.memo=()=>wide()?{t:'메모',h:`<div class="tl"><h2>메모</h2>${btn('모두 지우기','memoclear')}</div><div class="pad" id="pad"><ol></ol><output class="sp" id="sp" aria-label="입력줄"></output><div class="keys">${MKEYS.map((r,y)=>r.map((k,x)=>k?`<button type="button" data-k="${k}" class="${[x<3?'n':'',k.length>1?'w':''].join(' ').trim()}" style="grid-area:${y+1}/${x<3?x+1:x+2}">${'NSEW'.includes(k)?`<i>${k}</i>`:k}</button>`:'').join('')).join('')}</div></div>`,after:()=>{
-  const p=$('pad');memoPaint();
+PAGES.memo=()=>wide()?{t:'메모',h:`<div class="pad" id="pad"><ol></ol><output class="sp" id="sp" aria-label="입력줄"></output><div class="keys">${MKEYS.map((r,y)=>r.map((k,x)=>k?`<button type="button" data-k="${k}" class="${[x<3?'n':'',k.length>1?'w':''].join(' ').trim()}" style="grid-area:${y+1}/${x+1}">${'NSEW'.includes(k)?`<i>${k}</i>`:k}</button>`:'').join('')).join('')}</div></div>`,after:()=>{
+  const p=$('pad');$('pbody').querySelector('.hr').insertAdjacentHTML('beforeend',btn('모두 지우기','memoclear'));memoPaint();
   /* 두 손가락으로 빠르게 쳐도 빠지지 않게 누르는 순간 받습니다. */
   p.onpointerdown=e=>{const b=e.target.closest('button');if(!b||e.button>0)return;memoKey(b.dataset);if(b.dataset.k==='CLR'){clearTimeout(clrT);clrT=setTimeout(()=>{const m=memoGet();m.s='';put(MKEY,m);memoPaint()},500)}};
   p.onclick=e=>{const b=e.target.closest('button');if(b&&e.detail===0)memoKey(b.dataset)}}}:null;
