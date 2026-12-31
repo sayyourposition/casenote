@@ -201,7 +201,7 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 <script>
 /* 내용도 줄 번호도 없는 오류는 앱 밖(확장 프로그램 등)에서 난 것이라 띄우지 않습니다. */
 addEventListener('error',e=>{if(!e.lineno&&!e.filename&&/^Script error\.?$/i.test(e.message))return;const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
-const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(n)';
+const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(o)';
 const P=['지상','이륙','상승','순항','강하','접근','착륙','기타'],S=['Engine','Hydraulic','Electrical','Fuel','Flight Control','Landing Gear','Air Conditioning & Pressurization','Flight Instrument','Navigation & Communication','Cabin & Passenger','Weather','Other'];
 const F=[['title','제목'],['month','발생 월'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치',0],['ref','관련근거',0],['lesson','기타',0]];
 const OLD={'엔진':'Engine','유압':'Hydraulic','전기':'Electrical','연료':'Fuel','비행조종':'Flight Control','착륙장치':'Landing Gear','여압·공조':'Air Conditioning & Pressurization','화재':'Other','항법·통신':'Navigation & Communication','객실·승객':'Cabin & Passenger','기상':'Weather','기타':'Other'};
@@ -244,7 +244,7 @@ const SECS=['CAUTION','TAXI','DEPARTURE','ARRIVAL','ATC','PARKING / RAMP','WEATH
 /* 화면에는 RAMP로 보이고, 저장하는 값은 예전 그대로 둡니다. 바꾸면 업데이트 전 기기에서 팁이 빠집니다. */
 const secName=n=>n==='PARKING / RAMP'?'RAMP':n;
 /* 후기 항목: 이름과 안내 문구. 고른 항목은 내용 아래에 [TAXI] 같은 줄로 이어 붙여 orig 하나에 저장합니다. 예전 버전에서도 그대로 읽힙니다. */
-const ITEMS=[['DEPARTURE','SID, 초기 고도, 소음 경감 절차'],['ARRIVAL','STAR, 접근, 활주로 변경, 착륙'],['ATC','Clearance, 자주 받는 지시, 주파수 전환'],['TAXI','헷갈리는 유도로, 대기 지점, 제빙장 경로'],['RAMP','푸시백, 시동, 주기장 진입'],['WEATHER','날씨 특성, 제방빙 절차 등'],['METAR / TAF','그날 전문 붙여넣기']],METAR='METAR / TAF';
+const ITEMS=[['DEPARTURE','SID, 초기 고도, 소음 경감 절차'],['ARRIVAL','STAR, 접근, 활주로 변경, 착륙'],['ATC','Clearance, 자주 받는 지시, 주파수 전환'],['TAXI','헷갈리는 유도로, 대기 지점, 제빙장 경로'],['RAMP','푸시백, 시동, 주기장 진입'],['WEATHER','날씨 특성, 제방빙 절차 등'],['METAR / TAF','그날 전문 붙여넣기'],['ETC','입국 심사, 호텔, 셔틀 등']],METAR='METAR / TAF';
 function rvSplit(v){
  const m=new Map([['',[]]]);let k='';
  for(const l of String(v||'').replace(/\r/g,'').split('\n')){const h=l.trim().match(/^\[(.+)\]$/)?.[1];if(h&&ITEMS.some(([n])=>n===h)){k=h;if(m.has(k))m.get(k).push('');else m.set(k,[])}else m.get(k).push(l)}
@@ -670,7 +670,31 @@ function corner(t,name){
  g.onpointerup=g.onpointercancel=()=>{if(y!==null&&v!==h){const x=get('casenote-h',{});x[name]=v;put('casenote-h',x)}y=null};
 }
 /* 화면 키보드가 올라오면 저장 줄이 가려지지 않게 작성창을 줄입니다. */
-if(window.visualViewport){const f=()=>{const v=visualViewport,s=document.documentElement.style;s.setProperty('--vh',v.height+'px');s.setProperty('--vt',v.offsetTop+'px')};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
+/* 쓰는 칸이 키보드나 저장 줄에 가려지면 그만큼만 화면을 옮깁니다. 칸이 보이는 곳보다 길면 커서가 있는 줄을 보여 줍니다. */
+const typing=()=>{const e=document.activeElement;return e&&e.matches('textarea,input:not([type=checkbox],[type=month],[type=file])')?e:null};
+function caretY(t){
+ const m=document.createElement('div'),x=document.createElement('span'),c=getComputedStyle(t);
+ for(const k of ['font','letterSpacing','wordBreak','overflowWrap','textTransform','padding','border'])m.style[k]=c[k];
+ m.style.cssText+=`;position:absolute;visibility:hidden;top:0;left:0;box-sizing:border-box;white-space:pre-wrap;width:${t.offsetWidth}px`;
+ m.textContent=t.value.slice(0,t.selectionEnd);x.textContent='\u200b';m.append(x);document.body.append(m);
+ const y=x.offsetTop,h=x.offsetHeight;m.remove();return [y-t.scrollTop,h]}
+function reveal(line){
+ const e=typing(),v=window.visualViewport;if(!e||v?.scale>1.05)return;
+ const pop=e.closest('.pop'),s=pop||e.closest('.fc,#pane,#toolout,main');if(!s)return;
+ const b=s.getBoundingClientRect(),r=e.getBoundingClientRect(),bar=s.querySelector('.hr,.top')?.offsetHeight||0,vt=v?v.offsetTop:0,vb=vt+(v?v.height:innerHeight);
+ const lo=pop?vt:Math.max(b.top+bar,vt),hi=pop?vb:Math.min(b.bottom,vb),area=e.tagName==='TEXTAREA';
+ /* 위로는 칸 이름까지 함께 보이게 합니다. */
+ let a=r.top-28,z=r.bottom+12;if(z-a>hi-lo){a=r.top;z=r.bottom}
+ if(area&&(line||z-a>hi-lo)){const [y,h]=caretY(e),g=Math.max(0,Math.min(12,(hi-lo-h)/2));a=r.top+y-g;z=r.top+y+h+g}
+ const d=z>hi?Math.min(z-hi,a-lo):a<lo?a-lo:0;if(Math.abs(d)<1)return;
+ if(pop)pop.style.translate=`0 ${(parseFloat(pop.style.translate.split(' ')[1])||0)-d}px`;else s.scrollTop+=d}
+/* 누른 자리로 커서가 옮겨진 뒤에 맞춥니다. */
+let revT;const revealSoon=()=>{clearTimeout(revT);revT=setTimeout(reveal,120)};
+document.addEventListener('focusin',()=>{if(typing())revealSoon()});
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'&&e.target.closest('.fc'))reveal(true)});
+document.addEventListener('close',e=>{if(e.target.matches('.pop'))e.target.style.translate=''},true);
+if(window.visualViewport){const f=()=>{const v=visualViewport,s=document.documentElement.style;s.setProperty('--vh',v.height+'px');s.setProperty('--vt',v.offsetTop+'px')};
+ visualViewport.addEventListener('resize',()=>{f();if(typing()){reveal();revealSoon()}else document.querySelectorAll('.pop').forEach(p=>p.style.translate='')});visualViewport.addEventListener('scroll',f)}
 /* 작성창을 연 뒤 글이 바뀌었으면, 손대지 않은 칸은 최신 내용으로 맞추고 같은 칸을 함께 고쳤을 때만 묻습니다. 그만두면 null. */
 function rebase(old,x){
  const cur=rec(old.id);
