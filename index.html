@@ -127,6 +127,10 @@ html.home .fb,html.home #pane:not(.wide) .hr{padding-top:calc(env(safe-area-inse
 .wd.in em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wd.in{padding-right:14px}.wd.in::after{content:'';width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
 .wd+.ok.mt{border-bottom:1px solid var(--line)}.hd+h3{margin-top:6px}.src{line-height:1.7}
 #toolout>h2:first-child{padding-top:10px}
+/* 밀어서 뒤로: 뒤에 깔리는 앞 쪽과 그늘 */
+#pane.slide{box-shadow:0 0 24px rgba(0,0,0,.14);will-change:transform}#pane.slide::backdrop{background:none}html.home #pane.slide::before{display:none}
+div#pane.under{background:var(--bg);overflow:hidden}div#pane.under:not(.wide){z-index:8}div#pane.under.wide{z-index:1}
+#shade{position:fixed;inset:0;background:#000;opacity:0;z-index:8;pointer-events:none}#shade.wide{left:436px;z-index:1}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-q" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-s" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-c" viewBox="0 0 16 16"><path d="M15 3L3 15M15 9l-6 6"/></symbol></svg>
 <div id="sbar" aria-hidden="true"></div>
@@ -301,23 +305,48 @@ const cur=()=>{const s=stacks[tabNow];return s[s.length-1]};
 function go(key,root){
  openRow='';
  const i=key.indexOf('|'),k=i<0?key:key.slice(0,i),id=i<0?'':key.slice(i+1),s=stacks[tabNow];
- if(root){s.length=0;okUndo.clear()}else if(cur())cur().y=$('pane').scrollTop;
+ if(root){s.length=0;okUndo.clear()}else if(cur()&&$('pane').open){cur().y=$('pane').scrollTop;cur().snap=snap()}
  s.push({k,id,key});draw();$('pane').scrollTop=0;
 }
 /* 글 종류에 맞는 탭으로 옮겨 엽니다. */
 function openIn(key){const t=key.startsWith('report')?'for':key.startsWith('term')?'tool':'airport';if(tabNow!==t)tab(t);go(key,true)}
 function back(){const s=stacks[tabNow];s.pop();if(!s.length)return shut();draw();$('pane').scrollTop=cur().y||0}
 function shut(){opened=null;openRow='';stacks[tabNow].length=0;okUndo.clear();if($('pane').open)$('pane').close();markSel()}
-/* 상세를 오른쪽으로 밀면 한 단계 뒤로 갑니다. 옆으로 미는 줄, 입력칸, 확대한 화면, 글자를 고른 때는 빼고, 가로 화면의 첫 쪽은 닫지 않습니다. */
-{let from=null;const p=$('pane'),sideways=n=>{for(;n&&n!==p;n=n.parentElement)if(n.matches('input,textarea,select,.pk')||(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX)))return true;return false};
- p.addEventListener('touchstart',e=>{const t=e.touches[0];from=e.touches.length>1||(window.visualViewport?.scale||1)>1.05||sideways(e.target)?null:{x:t.clientX,y:t.clientY,at:Date.now()}},{passive:true});
- p.addEventListener('touchmove',e=>{if(from&&(e.touches.length>1||Math.abs(e.touches[0].clientY-from.y)>50))from=null},{passive:true});
- p.addEventListener('touchcancel',()=>from=null);
- p.addEventListener('touchend',e=>{const f=from,t=e.changedTouches[0];from=null;if(!f||!cur()||!p.open)return;
-  const x=t.clientX-f.x,y=Math.abs(t.clientY-f.y);
-  if(x<70||x<y*2.5||Date.now()-f.at>700||String(getSelection()))return;
-  if(wide()&&!p.querySelector('.back'))return;
-  back()},{passive:true})}
+/* 밀 때 뒤에 보일 앞 쪽의 모습. 열어 둔 DOOR 내용은 담지 않습니다. */
+function snap(){
+ if(opened){opened=null;refresh()}
+ const p=$('pane'),n=p.cloneNode(false),b=$('pbody').cloneNode(true),d=document.createElement('div'),v=[...$('pbody').querySelectorAll('input,select,textarea')];
+ b.querySelectorAll('input,select,textarea').forEach((x,k)=>x.value=v[k].value);
+ d.id='pane';d.className='under'+(n.classList.contains('wide')?' wide':'');d.inert=true;d.append(b);return d;
+}
+/* 상세를 오른쪽으로 밀면 화면이 손가락을 따라오고, 절반을 넘기거나 튕기면 한 단계 뒤로 갑니다.
+   옆으로 미는 줄, 입력칸, 확대한 화면은 빼고, 가로 화면의 첫 쪽은 닫지 않습니다. */
+{let f=null,busy=false;const p=$('pane'),shade=document.createElement('div');shade.id='shade';
+ const sideways=n=>{for(;n&&n!==p;n=n.parentElement)if(n.matches('input,textarea,select,.pk')||(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX)))return true;return false};
+ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* 뒤에 앞 쪽(없으면 첫 화면)을 깔아 둡니다. */
+ const lay=()=>{
+  const s=stacks[tabNow],prev=s[s.length-2],main=document.querySelector('main'),top=main.querySelector('.top');f.w=p.clientWidth||1;
+  if(prev?.snap){f.under=prev.snap;document.body.append(f.under);f.under.scrollTop=prev.y||0}
+  else if(!prev&&!wide()){f.under=main;const gap=parseFloat(getComputedStyle(top).top)-top.getBoundingClientRect().top;if(gap>0)top.style.transform=`translateY(${gap}px)`}
+  document.body.append(shade);shade.classList.toggle('wide',wide());p.classList.add('slide')};
+ const put=(x,ease='')=>{const r=Math.min(1,x/f.w),t=ease&&`transform ${ease},opacity ${ease}`;
+  p.style.transition=shade.style.transition=t;p.style.transform=`translateX(${x}px)`;shade.style.opacity=(1-r)*.25;
+  if(f.under){f.under.style.transition=t;f.under.style.transform=`translateX(${(r-1)*25}%)`}};
+ const clear=()=>{const m=document.querySelector('main');for(const n of [p,m,f?.under])if(n)n.style.transform=n.style.transition='';
+  m.querySelector('.top').style.transform='';if(f?.under&&f.under!==m)f.under.remove();shade.remove();p.classList.remove('slide');f=null;busy=false};
+ const end=go=>{const pg=cur();if(!f.on){f=null;return}busy=true;put(go?f.w:0,'.26s cubic-bezier(.2,.8,.2,1)');
+  setTimeout(()=>{const ok=go&&p.open&&cur()===pg;clear();if(ok)back()},270)};
+ p.addEventListener('touchstart',e=>{if(busy)return;if(e.touches.length>1){if(f)end(false);return}const t=e.touches[0];
+  f=(window.visualViewport?.scale||1)>1.05||sideways(e.target)||!cur()||(wide()&&!p.querySelector('.back'))?null:{x:t.clientX,y:t.clientY,lx:t.clientX,at:Date.now(),v:0}},{passive:true});
+ p.addEventListener('touchmove',e=>{if(!f||busy)return;const t=e.touches[0],x=t.clientX-f.x,y=Math.abs(t.clientY-f.y);
+  if(!f.on){if(Math.abs(x)<8&&y<8)return;if(x<y*1.5||!e.cancelable||String(getSelection())){f=null;return}f.on=true;f.x=t.clientX;f.lx=t.clientX;f.at=Date.now();f.calm=calm();if(!f.calm)lay();else f.w=p.clientWidth||1}
+  e.preventDefault();const now=Date.now(),dt=now-f.at;if(dt>0){f.v=f.v*.4+(t.clientX-f.lx)/dt*.6;f.lx=t.clientX;f.at=now}
+  f.d=Math.max(0,t.clientX-f.x);if(!f.calm)put(f.d)},{passive:false});
+ p.addEventListener('touchend',()=>{if(!f||busy)return;const d=f.d||0,v=Date.now()-f.at>90?0:f.v,go=!!f.on&&(d>f.w/2&&v>-.3||d>40&&v>.45);
+  if(f.calm){f=null;if(go)back();return}end(go)},{passive:true});
+ p.addEventListener('touchcancel',()=>{if(f&&!busy)end(false)});
+}
 /* 쪽을 그립니다. 글이 사라졌으면(null) 앞 쪽으로 돌아갑니다. */
 function draw(){
  const s=stacks[tabNow];let v;if(opened&&cur()?.key!==opened.key)opened=null;
