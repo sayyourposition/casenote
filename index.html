@@ -131,9 +131,12 @@ html.home .fb,html.home #pane:not(.wide) .hr{padding-top:calc(env(safe-area-inse
 #toolout>h2:first-child{padding-top:10px}
 /* 밀어서 뒤로: 뒤에 깔리는 앞 쪽과 그늘 */
 #pane.slide{box-shadow:0 0 24px rgba(0,0,0,.14);will-change:transform,opacity}:root{--veil:#e4e8eb}#pane.slide::backdrop{background:none}html.home #pane.slide::before{display:none}
-div#pane.under{background:var(--bg);overflow:hidden;box-shadow:50vw 0 0 var(--bg)}div#pane.under:not(.wide){z-index:8}div#pane.under.wide{z-index:1}
+div#pane.under{background:var(--bg);overflow:hidden;box-shadow:50vw 0 0 var(--bg)}div#pane.under:not(.wide){z-index:8}
+#stage{position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:436px;right:0;overflow:hidden;border-left:1px solid var(--line);z-index:1;pointer-events:none}
+div#pane.under.wide{position:absolute;inset:0;border:0;z-index:0}html.home div#pane.under.wide::before{display:none}
+html.home #stage::before,html.home #pane.wide.slide #veil b{content:'';display:block;position:absolute;top:0;left:0;right:0;height:24px;background:var(--bg);z-index:1}#stage #shade{position:absolute;z-index:2}#veil b{display:none}
 #shade{position:fixed;inset:0;background:var(--veil);opacity:0;z-index:8;pointer-events:none}
-#veil{position:sticky;top:0;height:0;z-index:4}#veil i{position:absolute;left:0;right:0;top:0;height:100vh;background:var(--veil);opacity:0;pointer-events:none}#shade.wide{left:436px;z-index:1}
+#veil{position:sticky;top:0;height:0;z-index:4}#veil i{position:absolute;left:0;right:0;top:0;height:100vh;background:var(--veil);opacity:0;pointer-events:none}
 /* 월 칸: 기기가 정한 너비로 삐져나가지 않게 다른 칸과 맞춥니다 */
 input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:52px;text-align:left}input[type=month]::-webkit-date-and-time-value{margin:0;text-align:left}
 /* 공항 고르기 목록 */
@@ -144,10 +147,10 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 :root{--key:#f6f7f8}:root[data-theme=dark]{--key:#212121}
 @media (min-width:1000px) and (orientation:landscape){.go.wideonly{display:flex}
 #pane.wide:has(.pad){scrollbar-gutter:auto;--k:56px;--g:16px;--fs:34px}
-#pane.wide #pbody:has(.pad){height:100%;max-width:none;width:calc(var(--k)*8 + var(--g)*7.5);margin:0 auto;padding-left:0;padding-right:0;padding-bottom:38px;display:flex;flex-direction:column}}
-@media (min-width:1000px) and (orientation:landscape) and (max-height:679px){#pane.wide:has(.pad){--k:48px;--g:12px;--fs:28px}}
-.pad{flex:1;min-height:0;display:flex;flex-direction:column;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.pad ol{list-style:none;padding:0;margin:auto 0 0;height:193px;min-height:109px;display:flex;flex-direction:column;border-top:1px solid var(--rule)}.pad ol li{flex:1;min-height:0}
+#pane.wide #pbody:has(.pad){height:100%;padding-bottom:min(38px,calc(100vh - 668px));display:flex;flex-direction:column}#pane.wide #pbody:has(.pad) .tl{flex:none}}
+@media (min-width:1000px) and (orientation:landscape) and (max-height:679px){#pane.wide:has(.pad){--k:48px;--g:12px;--fs:28px}#pane.wide #pbody:has(.pad){padding-bottom:20px}}
+.pad{flex:1;min-height:0;width:calc(var(--k)*8 + var(--g)*7.5);margin:0 auto;display:flex;flex-direction:column;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.pad ol{list-style:none;padding:0;margin:auto 0 0;height:193px;min-height:109px;display:flex;flex-direction:column}.pad ol li{flex:1;min-height:0}
 .pad ol button{display:flex;align-items:center;gap:14px;width:100%;height:100%;border-bottom:1px solid var(--line);font-size:24px;line-height:1.2;font-weight:600}
 .pad ol span{min-width:0;white-space:pre;overflow:hidden;text-overflow:ellipsis}.pad ol i{font-style:normal;font-weight:400;font-size:15px;color:var(--sub);width:12px;flex:none}.pad.del ol i{color:var(--act);font-weight:600}
 .sp{display:block;flex:none;height:56px;margin:8px 0 24px;padding:0 14px;border:1px solid var(--sky);border-radius:8px;font-size:var(--fs);line-height:54px;font-weight:600;white-space:pre;overflow:hidden}
@@ -382,22 +385,23 @@ document.addEventListener('focusout',e=>{if(e.target===AC.el)AC.close()});
 document.addEventListener('keydown',e=>AC.key(e),true);
 /* 상세를 오른쪽으로 밀면 화면이 손가락을 따라오고, 3분의 1을 넘기거나 튕기면 한 단계 뒤로 갑니다.
    옆으로 미는 줄, 입력칸, 확대한 화면은 빼고, 가로 화면의 첫 쪽은 닫지 않습니다. */
-{let f=null,busy=false;const p=$('pane'),shade=document.createElement('div');veil=document.createElement('div');shade.id='shade';veil.id='veil';veil.innerHTML='<i></i>';let frame=0;
+{let f=null,busy=false;const p=$('pane'),shade=document.createElement('div'),veil=document.createElement('div'),stage=document.createElement('div');shade.id='shade';veil.id='veil';veil.innerHTML='<b></b><i></i>';stage.id='stage';let frame=0;
  const sideways=n=>{for(;n&&n!==p;n=n.parentElement)if(n.matches('input,textarea,select,.pk,.pad')||(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX)))return true;return false};
  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
- /* 뒤에 앞 쪽(없으면 첫 화면)을 깔아 둡니다. */
+ /* 뒤에 앞 쪽(없으면 첫 화면)을 깔아 둡니다. 가로에서는 오른쪽 칸 크기의 틀(stage) 안에만 깔아 왼쪽 목록을 덮지 않습니다. */
  const lay=()=>{
-  const s=stacks[tabNow],prev=s[s.length-2],main=page;f.w=p.clientWidth||1;
-  if(prev?.snap){f.under=prev.snap;document.body.append(f.under);f.under.scrollTop=prev.y||0}
+  const s=stacks[tabNow],prev=s[s.length-2],main=page,box=wide()?stage:document.body;f.w=p.clientWidth||1;
+  if(box===stage)document.body.append(stage);
+  if(prev?.snap){f.under=prev.snap;box.append(f.under);f.under.scrollTop=prev.y||0}
   else if(!prev&&!wide()){f.under=main;}
-  document.body.append(shade);shade.classList.toggle('wide',wide());p.prepend(veil);p.classList.add('slide')};
+  box.append(shade);p.prepend(veil);p.classList.add('slide')};
  /* 밀려나는 화면은 회색으로 옅어지고, 앞 쪽은 회색에서 점점 선명해집니다. */
- const put=(x,ease='')=>{const r=Math.min(1,x/f.w),t=ease&&`transform ${ease},opacity ${ease}`,v=veil.firstChild;
+ const put=(x,ease='')=>{const r=Math.min(1,x/f.w),t=ease&&`transform ${ease},opacity ${ease}`,v=veil.lastChild;
   p.style.transition=shade.style.transition=v.style.transition=t;p.style.transform=`translate3d(${x}px,0,0)`;p.style.opacity=1-Math.max(0,r-.75)/.25;
   v.style.opacity=Math.min(1,r*1.3);shade.style.opacity=(1-r)*.8;
   if(f.under){f.under.style.transition=t;f.under.style.transform=`translate3d(${(r-1)*25}%,0,0)`}};
  const clear=()=>{const m=page;for(const n of [p,m,f?.under])if(n)n.style.transform=n.style.transition=n.style.opacity='';
-  if(f?.under&&f.under!==m)f.under.remove();shade.remove();veil.remove();p.classList.remove('slide');f=null;busy=false};
+  if(f?.under&&f.under!==m)f.under.remove();shade.remove();stage.remove();veil.remove();p.classList.remove('slide');f=null;busy=false};
  const end=go=>{const pg=cur();f.d=f.d||0;cancelAnimationFrame(frame);if(!f.on){f=null;return}const done=()=>{const ok=go&&p.open&&cur()===pg;clear();if(ok)back()};
   /* 동작 줄이기: 손가락은 따라가되, 손을 뗀 뒤 미끄러지는 움직임만 없앱니다. */
   if(f.calm)return done();
@@ -414,13 +418,15 @@ document.addEventListener('keydown',e=>AC.key(e),true);
   end(go)},{passive:true});
  p.addEventListener('touchcancel',()=>{if(f&&!busy)end(false)});
 }
+/* 가로 TOOL: 풀이를 보다가 들어온 쪽에서만 돌아갈 곳을 적습니다. 메뉴를 다시 누르면 붙여넣은 내용이 지워지기 때문입니다. */
+const outName=()=>tabNow!=='tool'||!$('toolq').value.trim()?'':$('toolout').querySelector('.wd,.none')?'검색 결과':'해석 결과';
 /* 쪽을 그립니다. 글이 사라졌으면(null) 앞 쪽으로 돌아갑니다. */
 function draw(){
  const s=stacks[tabNow];let v;if(opened&&cur()?.key!==opened.key)opened=null;
  while(s.length&&!(v=PAGES[cur().k](cur().id,cur())))s.pop();
  if(!s.length){if($('pane').open)$('pane').close();markSel();return}
  const w=wide(),pg=cur();pg.t=v.t;
- const prev=s[s.length-2],bk=prev?prev.t:w&&tabNow==='tool'?'TOOL':'';
+ const prev=s[s.length-2],bk=prev?prev.t:w&&!v.own?outName():'';
  const c=v.c?`<p class="c">${v.c}</p>`:'';
  $('pbody').innerHTML=(w&&!bk?c:`<div class="hr">${bk?`<button class="back" data-do="back">${esc(bk)}</button>`:c||'<span></span>'}${w?'':`<button class="ib" data-do="shut" aria-label="닫기">${ic('x')}</button>`}</div>${bk?c:''}`)+v.h;
  if(v.after)v.after();
@@ -435,8 +441,14 @@ function markSel(){const k=wide()&&$('pane').open&&stacks[tabNow][0]?.key;docume
 const page=document.querySelector('main');
 /* 가로 화면의 해석 칸은 스크롤되는 목록 밖에 둡니다. */
 function placeOut(){const o=$('toolout'),w=wide();if(w!==(o.parentNode===document.body))w?document.body.append(o):$('toolbox').before(o);o.hidden=w&&tabNow!=='tool'}
-/* 보고 있는 메뉴를 한 번 더 누르면 목록이 맨 위로 올라갑니다. */
-const press=n=>n===tabNow?page.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}):tab(n);
+/* 보고 있는 메뉴를 다시 누르면: 내려와 있으면 상세와 목록을 맨 위로, 이미 맨 위면 그 메뉴의 초기 화면으로. */
+function press(n){
+ if(n!==tabNow)return tab(n);
+ const down=[page,$('pane'),$('toolout')].filter(x=>x.offsetParent!==null||x===page||x.open).filter(x=>x.scrollTop>2);
+ if(down.length){const behavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';for(const x of down)x.scrollTo({top:0,behavior});return}
+ document.activeElement?.blur();shut();
+ if(n==='tool'){$('toolq').value='';wordPage=0;memoDel=memoBack=false;renderTool();page.scrollTop=0}else{ST[n==='for'?'for':'ap'].fav=false;goHome()}
+}
 function tab(n){
  opened=null;tabNow=n;for(const [name,view,btn] of [['for','forview','tfor'],['airport','apview','tap'],['tool','toolview','ttool']]){$(view).hidden=n!==name;$(btn).classList.toggle('on',n===name);$(btn).setAttribute('aria-current',n===name?'page':'false')}
  try{store.setItem('casenote-tab',n)}catch(e){}page.scrollTop=0;placeOut();
@@ -3545,8 +3557,8 @@ ACT.wordpage=v=>{wordPage=+v;renderTool();$('toolout').scrollTop=0;if(!wide())pa
 const MKEY='casenote-memo',MKEYS=[',,,A,B,C,D,E',',,,F,G,H,I,J','1,2,3,K,L,M,N,O','4,5,6,P,Q,R,S,T','7,8,9,U,V,W,X,Y','.,0,+/-,Z,SP,DEL,/,CLR'].map(r=>r.split(','));
 let memoDel=false,memoBack=false,clrT;
 const memoGet=()=>{const m=get(MKEY,{});return {l:[0,1,2].map(i=>String(m.l?.[i]||'')),s:String(m.s||'')}};
-PAGES.memo=()=>wide()?{t:'메모',h:`<div class="pad" id="pad"><ol></ol><output class="sp" id="sp" aria-label="입력줄"></output><div class="keys">${MKEYS.map((r,y)=>r.map((k,x)=>k?`<button type="button" data-k="${k}" class="${[x<3?'n':'',k.length>1?'w':''].join(' ').trim()}" style="grid-area:${y+1}/${x+1}">${'NSEW'.includes(k)?`<i>${k}</i>`:k}</button>`:'').join('')).join('')}</div></div>`,after:()=>{
-  const p=$('pad');$('pbody').querySelector('.hr').insertAdjacentHTML('beforeend',btn('모두 지우기','memoclear'));memoPaint();
+PAGES.memo=()=>wide()?{t:'메모',own:true,h:`<div class="tl">${outName()?`<button class="back" data-do="back">${outName()}</button>`:'<h2>메모</h2>'}${btn('모두 지우기','memoclear')}</div><div class="pad" id="pad"><ol></ol><output class="sp" id="sp" aria-label="입력줄"></output><div class="keys">${MKEYS.map((r,y)=>r.map((k,x)=>k?`<button type="button" data-k="${k}" class="${[x<3?'n':'',k.length>1?'w':''].join(' ').trim()}" style="grid-area:${y+1}/${x+1}">${'NSEW'.includes(k)?`<i>${k}</i>`:k}</button>`:'').join('')).join('')}</div></div>`,after:()=>{
+  const p=$('pad');memoPaint();
   /* 두 손가락으로 빠르게 쳐도 빠지지 않게 누르는 순간 받습니다. */
   p.onpointerdown=e=>{const b=e.target.closest('button');if(!b||e.button>0)return;memoKey(b.dataset);if(b.dataset.k==='CLR'){clearTimeout(clrT);clrT=setTimeout(()=>{const m=memoGet();m.s='';put(MKEY,m);memoPaint()},500)}};
   p.onclick=e=>{const b=e.target.closest('button');if(b&&e.detail===0)memoKey(b.dataset)}}}:null;
@@ -3574,7 +3586,7 @@ ACT.memoclear=()=>{const m=memoGet();if((m.s||m.l.some(Boolean))&&!confirm('메�
 function memoTurn(){if(wide()){if(memoBack&&tabNow==='tool'&&!cur())go('memo',1);memoBack=false}else if(cur()?.k==='memo'){memoBack=true;shut()}}
 
 PAGES.help=()=>({t:'사용법',h:'<h2>사용법</h2>'+[
- ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','보고 있는 메뉴를 한 번 더 누르면 목록 맨 위로 올라갑니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
+ ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','보고 있는 메뉴를 다시 누르면 맨 위로 올라가고, 이미 맨 위면 그 메뉴의 첫 화면으로 돌아갑니다. 검색어와 필터는 지워집니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
  ['FOR 사례',['‘전체 보기’에서 비행단계, 계통, 월로 좁힐 수 있습니다.','보고서와 용어는 누구나 고칠 수 있고, 삭제는 작성자와 관리자만 합니다.','오늘의 사례는 한국시간 0시와 12시에 바뀝니다.']],
  ['AIRPORT 팁과 후기',['공항을 고르면 CAUTION이 맨 위에 보입니다.','›가 있는 팁은 원문이 따로 있습니다. ›가 없는 팁은 보이는 글이 전부이고, 글을 누르면 작성자와 수정이 나옵니다.','1년 넘게 확인하지 않은 팁에는 ‘확인 필요’가 붙습니다. 내용이 맞으면 옆의 ‘지금도 맞아요’를 눌러 주세요. 공항 화면을 나가기 전에는 되돌릴 수 있습니다.','후기는 처음 쓴 글이 원문으로 남고, 요약은 누구나 붙일 수 있습니다.','DOOR는 비밀번호를 넣어야 보입니다. 5번 틀리면 잠시 기다려야 합니다. 넣고 고치는 것은 관리자만 합니다.','팁은 작성자와 관리자만 고칩니다. 삭제, 요약하기, 노트로 옮기기는 수정 화면 아래에 있습니다.']],
  ['운항노트',['여러 공항에 함께 쓰는 팁입니다. 지역이나 공항을 골라 두면 그 공항 화면과 브리핑에 보입니다.','적용 공항은 누구나 바꿀 수 있습니다.']],
