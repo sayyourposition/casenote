@@ -44,7 +44,8 @@ main{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:contain;pad
 .go::after,.tt::after{content:'';width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
 .go>span{flex:1;min-width:0}.go em{font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go .r{color:var(--warn);font-size:var(--f4);font-weight:600;flex:none}.go .s{color:var(--sub);font-size:var(--f4)}
 .go span>small{display:flex;justify-content:space-between;gap:12px;margin-top:1px}.go small i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go small i+i{flex:none}
-.go .apn{display:flex;align-items:baseline;gap:8px}.apn b{font-size:var(--f5);min-width:3.35em;flex:none}.apn i{font-style:normal;color:var(--sub);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.num{font-style:normal;position:relative;top:.07em}
+.apn b{font-size:var(--f5)}.apn i{font-style:normal;color:var(--sub)}
 .go.low{font-size:var(--f4);color:var(--sub);min-height:48px;border:0}
 .sel{background:var(--sel);box-shadow:inset 4px 0 var(--bar)}
 .pk .go,#pbody .go,#toolout .go{padding-left:0}
@@ -196,7 +197,7 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 <script>
 /* 내용도 줄 번호도 없는 오류는 앱 밖(확장 프로그램 등)에서 난 것이라 띄우지 않습니다. */
 addEventListener('error',e=>{if(!e.lineno&&!e.filename&&/^Script error\.?$/i.test(e.message))return;const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
-const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(l)';
+const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(m)';
 const P=['지상','이륙','상승','순항','강하','접근','착륙','기타'],S=['Engine','Hydraulic','Electrical','Fuel','Flight Control','Landing Gear','Air Conditioning & Pressurization','Flight Instrument','Navigation & Communication','Cabin & Passenger','Weather','Other'];
 const F=[['title','제목'],['month','발생 월'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치',0],['ref','관련근거',0],['lesson','기타',0]];
 const OLD={'엔진':'Engine','유압':'Hydraulic','전기':'Electrical','연료':'Fuel','비행조종':'Flight Control','착륙장치':'Landing Gear','여압·공조':'Air Conditioning & Pressurization','화재':'Other','항법·통신':'Navigation & Communication','객실·승객':'Cabin & Passenger','기상':'Weather','기타':'Other'};
@@ -302,7 +303,7 @@ const row2=(go,t,a,b,x='')=>`<button class="go two" data-go="${esc(go)}"${x}><sp
 const rowR=r=>{const [c,t]=cut(r.title);return row2('report|'+r.id,t,esc([c,r.phase].filter(Boolean).join(' · ')||sys(r)||'분류 없음')+(isDupNo(r)?' <b class="bad">번호 중복</b>':''),ymd(born(r)))};
 const rowN=n=>row2('note|'+n.id,n.title,esc(n.cat),ymd(born(n)));
 const go1=(go,t,x='')=>`<button class="go" data-go="${esc(go)}"><span>${t}</span>${x}</button>`;
-const rowA=a=>go1('ap|'+a.icao,`<em class="apn"><b>${esc(a.icao)}</b>${a.name?`<i>${esc(a.name)}</i>`:''}</em>`,!a.tips.length?'<small class="no0">팁 없음</small>':a.tips.some(t=>t.section==='CAUTION')?'<b class="r">주의</b>':'');
+const rowA=a=>go1('ap|'+a.icao,`<em class="apn"><b>${esc(a.icao)}</b>${a.name?` <i>${esc(a.name)}</i>`:''}</em>`,!a.tips.length?'<small class="no0">팁 없음</small>':a.tips.some(t=>t.section==='CAUTION')?'<b class="r">주의</b>':'');
 const pager=(n,len,act)=>{const p=Math.ceil(len/20);return p<2?'':`<div class="pg"><button class="t" data-do="${act}" data-v="${n-1}"${n?'':' disabled'}>이전</button><small>${n+1} / ${p}</small><button class="t" data-do="${act}" data-v="${n+1}"${n<p-1?'':' disabled'}>다음</button></div>`};
 const cutPage=(l,n)=>l.slice(n*20,n*20+20);
 const pick2=(k,add)=>`<div class="pk big"><button data-do="fav" data-v=""${ST[k].fav?'':' class="on"'}>최근</button><button data-do="fav" data-v="1"${ST[k].fav?' class="on"':''}>즐겨찾기</button><button class="t" data-do="new" data-v="${k}">${add}</button></div>`;
@@ -477,12 +478,13 @@ let openRow='';
 const metaLine=(l,b)=>`<div class="ok mt"><span>${l}</span>${b}</div>`;
 const tipRow=t=>t.orig?`<div class="tp"><button class="tt" data-go="tip|${esc(t.id)}"><span>${esc(t.body)}</span></button>${okLine(t)}</div>`
  :`<div class="tp"><button class="tt pl" data-do="row" data-v="${esc(t.id)}" aria-expanded="${openRow===t.id}"><span>${esc(t.body)}</span></button>${okLine(t)}${openRow===t.id?metaLine([esc(who(t)),t.month?`${ym(t.month)} ${t.okBy?esc(t.okBy)+' ':''}확인`:''].filter(Boolean).join(' · '),(can(t)?btn('수정','edit',t.id):'')+(isLong(t.body)?btn('요약','sum',t.id):''))+logView(t):''}</div>`;
-const count=n=>n?' '+n:'';
+/* 아이폰 글꼴은 한글이 숫자보다 아래로 조금 내려와 숫자가 떠 보입니다. 밑선을 한글에 맞춥니다. */
+const count=n=>n?` <i class="num">${n}</i>`:'';
 PAGES.ap=(icao,pg)=>{
  const a=airports().find(x=>x.icao===icao),info=a||{icao,...AP[icao]},T=n=>a?a.tips.filter(t=>t.section===n):[],have=SECS.filter(n=>n!=='CAUTION'&&T(n).length),door=doorOf(icao),tabs=door?[...have,'DOOR']:have;
  if(!tabs.includes(pg.sec))pg.sec='';
  const ct=T('CAUTION'),rv=a?a.tips.filter(t=>t.orig).length:0;
- return {t:info.name||icao,c:esc(info.name||''),h:`<div class="tl"><h2>${esc([icao,info.iata].filter(Boolean).join(' / '))}</h2>${starBtn('ap:'+icao)}${rv?`<button class="t rv" data-go="reviews|${esc(icao)}">후기 ${rv}</button>`:''}${btn('+ 새 팁','newtip',icao)}</div>`
+ return {t:info.name||icao,c:esc(info.name||''),h:`<div class="tl"><h2>${esc([icao,info.iata].filter(Boolean).join(' / '))}</h2>${starBtn('ap:'+icao)}${rv?`<button class="t rv" data-go="reviews|${esc(icao)}">후기${count(rv)}</button>`:''}${btn('+ 새 팁','newtip',icao)}</div>`
   +(ct.length?`<div class="ct"><h3>CAUTION</h3>${ct.map(tipRow).join('')}</div>`:'')
   +(tabs.length>1?`<div class="pk"><button data-do="sec" data-v=""${pg.sec?'':' class="on"'}>전체</button>${tabs.map(n=>`<button data-do="sec" data-v="${n}"${pg.sec===n?' class="on"':''}>${n}</button>`).join('')}</div>`:'')
   +(pg.sec?have.filter(n=>n===pg.sec):have).map(n=>`<h3>${n}</h3>${T(n).map(tipRow).join('')}`).join('')
@@ -674,8 +676,8 @@ function moveTo(id,k){
 
 /* ---- DOOR ----
    비밀번호로 만든 열쇠(PBKDF2)로 암호화(AES-GCM)해 lock에 담습니다. 서버, 기기, 백업에는 암호문만 남습니다.
-   넣고 고치는 것은 관리자만 합니다. 비밀번호는 저장하지 않고, 60분 초기화·로그아웃·앱 종료 때 잊습니다. */
-let lockPw='',opened=null;
+   넣고 고치는 것은 관리자만 합니다. 번호는 기억하지 않습니다. 그 공항 화면을 벗어나거나 앱을 내리면 다시 잠깁니다. */
+let opened=null;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function lockKey(pw,salt,n){
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC')),'PBKDF2',false,['deriveKey']);
@@ -703,7 +705,7 @@ const noCrypto=()=>!crypto.subtle&&(alert('이 화면에서는 DOOR를 쓸 수 �
 async function openLock(id,pw){
  const r=rec(id),key=cur()?.key;if(!r?.lock)return false;
  const text=await unseal(r.lock,pw);if(text===null)return false;
- lockPw=pw;put(TRY,{});if(cur()?.key===key&&!document.hidden){opened={id,c:r.lock.c,text,key};refresh()}return true;
+ put(TRY,{});if(cur()?.key===key&&!document.hidden){opened={id,c:r.lock.c,text,key};refresh()}return true;
 }
 /* 4자리를 다 누르면 바로 확인합니다. 확인하기 전에 칸부터 비웁니다. */
 let lkTimer,lkId='',lkBusy=false;
@@ -712,9 +714,8 @@ function lkState(msg=''){
  $('lkmsg').textContent=w?`번호를 여러 번 틀렸습니다. ${mmss(w)} 뒤에 다시 넣을 수 있습니다.`:msg;
  if(w)lkTimer=setTimeout(lkState,1000);
 }
-async function askLock(id){
- if(noCrypto())return;if(!waitMs()&&lockPw&&await openLock(id,lockPw))return;
- const r=rec(id);if(!r)return;lkId=id;$('lkh').textContent=apShort(r.icao)+' DOOR';openDlg('lkdlg');lkState();if(!waitMs())$('lkno').focus();
+function askLock(id){
+ if(noCrypto())return;const r=rec(id);if(!r)return;lkId=id;$('lkh').textContent=apShort(r.icao)+' DOOR';openDlg('lkdlg');lkState();if(!waitMs())$('lkno').focus();
 }
 $('lkdlg').addEventListener('input',async e=>{
  const x=e.target;if(x.id!=='lkno')return;if(lkBusy){x.value='';return}
@@ -741,7 +742,7 @@ function editDoor(icao){
    const lock=await seal(x.lock.trim(),x.dn1);if(formNow!==st)return;
    const now=doorOf(icao);if((now?.updated||0)!==(old?.updated||0)&&!confirm('작성하는 동안 다른 곳에서 이 DOOR를 고쳤습니다. 내 내용으로 바꿀까요?'))return;
    const n={...(now||{id:newId(),type:'door',icao,title:'[DOOR] '+icao,author:me.id,created:Date.now()}),lock,updated:Date.now()};
-   if(!place(n))return;lockPw=x.dn1;opened=null;return true}});
+   if(!place(n))return;opened=null;return true}});
 }
 /* DOOR 번호 한꺼번에 바꾸기 */
 const online=()=>navigator.onLine&&fb?.auth.currentUser?true:(toast('인터넷에 연결하고 로그인한 뒤에 할 수 있습니다.'),false);
@@ -752,7 +753,7 @@ $('dpform').onsubmit=async e=>{e.preventDefault();if(!me.admin||!online()||noCry
  b.disabled=false;b.textContent='바꾸기';if(!$('dpdlg').open)return;
  if(!done.size)return alert('지금 번호가 다릅니다.');
  if(!save(data.map(r=>done.has(r.id)&&r.lock?.c===done.get(r.id).c?{...r,lock:done.get(r.id).lock,updated:Date.now()}:r)))return;
- lockPw='';opened=null;noCode($('dpdlg'));$('dpdlg').close();alert(`DOOR ${done.size}곳의 번호를 바꿨습니다.${skip.length?'\n번호가 달라 그대로 둔 곳: '+skip.join(', '):''}`)};
+ opened=null;noCode($('dpdlg'));$('dpdlg').close();alert(`DOOR ${done.size}곳의 번호를 바꿨습니다.${skip.length?'\n번호가 달라 그대로 둔 곳: '+skip.join(', '):''}`)};
 $('dpall').onclick=()=>{const l=doors();if(!me.admin||!online())return;if(!l.length)return alert('저장된 DOOR가 없습니다.');
  if(confirm(`DOOR ${l.length}곳의 내용을 모두 지웁니다. 되돌릴 수 없습니다.\n지울까요?`)&&save(data.map(r=>r.type==='door'&&!r.purged?purged(r):r))){opened=null;$('dpdlg').close()}};
 
@@ -762,7 +763,7 @@ const unsent=()=>{const s=syncState().seen;return data.filter(r=>!r.id.includes(
 function wipe(){
  let k=[];try{k=Object.keys(localStorage)}catch(e){}
  for(const x of k)if(x.startsWith('casenote-')&&!KEEPS.includes(x))ls('removeItem',x);
- mem.clear();keepOn=false;data=[];locked=false;favs.clear();lockPw='';opened=null;render();stamp();
+ mem.clear();keepOn=false;data=[];locked=false;favs.clear();opened=null;render();stamp();
 }
 async function flush(){for(let i=0;i<3&&unsent().length;i++){while(busy)await new Promise(r=>setTimeout(r,200));await sync()}while(busy)await new Promise(r=>setTimeout(r,200))}
 async function logout(){
@@ -3631,7 +3632,7 @@ function memoTurn(){if(wide()){if(memoBack&&tabNow==='tool'&&!cur())go('memo',1)
 PAGES.help=()=>({t:'사용법',h:'<h2>사용법</h2>'+[
  ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','보고 있는 메뉴를 다시 누르면 맨 위로 올라가고, 이미 맨 위면 그 메뉴의 첫 화면으로 돌아갑니다. 검색어와 필터는 지워집니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
  ['FOR 사례',['‘전체 보기’에서 비행단계, 계통, 월로 좁힐 수 있습니다.','보고서와 용어는 누구나 고칠 수 있고, 삭제는 작성자와 관리자만 합니다.','오늘의 사례는 한국시간 0시와 12시에 바뀝니다.']],
- ['AIRPORT 팁과 후기',['공항을 고르면 CAUTION이 맨 위에 보입니다.','›가 있는 팁은 원문이 따로 있습니다. ›가 없는 팁은 보이는 글이 전부이고, 글을 누르면 작성자와 수정이 나옵니다.','1년 넘게 확인하지 않은 팁에는 ‘확인 필요’가 붙습니다. 내용이 맞으면 옆의 ‘지금도 맞아요’를 눌러 주세요. 공항 화면을 나가기 전에는 되돌릴 수 있습니다.','후기는 처음 쓴 글이 원문으로 남고, 요약은 누구나 붙일 수 있습니다.','DOOR는 번호 4자리를 넣어야 보입니다. 5번 틀리면 잠시 기다려야 합니다. 넣고 고치는 것은 관리자만 합니다.','팁은 작성자와 관리자만 고칩니다. 삭제, 요약하기, 노트로 옮기기는 수정 화면 아래에 있습니다.',...(me.admin?['관리자는 수정 화면 아래 ‘옮기기’로 공항 팁, 운항노트, 후기 사이에서 글을 옮깁니다.']:[])]],
+ ['AIRPORT 팁과 후기',['공항을 고르면 CAUTION이 맨 위에 보입니다.','›가 있는 팁은 원문이 따로 있습니다. ›가 없는 팁은 보이는 글이 전부이고, 글을 누르면 작성자와 수정이 나옵니다.','1년 넘게 확인하지 않은 팁에는 ‘확인 필요’가 붙습니다. 내용이 맞으면 옆의 ‘지금도 맞아요’를 눌러 주세요. 공항 화면을 나가기 전에는 되돌릴 수 있습니다.','후기는 처음 쓴 글이 원문으로 남고, 요약은 누구나 붙일 수 있습니다.','DOOR는 번호 4자리를 넣어야 보이고, 그 화면을 벗어나면 다시 잠깁니다. 5번 틀리면 잠시 기다려야 합니다. 넣고 고치는 것은 관리자만 합니다.','팁은 작성자와 관리자만 고칩니다. 삭제, 요약하기, 노트로 옮기기는 수정 화면 아래에 있습니다.',...(me.admin?['관리자는 수정 화면 아래 ‘옮기기’로 공항 팁, 운항노트, 후기 사이에서 글을 옮깁니다.']:[])]],
  ['운항노트',['여러 공항에 함께 쓰는 팁입니다. 지역이나 공항을 골라 두면 그 공항 화면과 브리핑에 보입니다.','적용 공항은 누구나 바꿀 수 있습니다.']],
  ['출·도착 브리핑',['출발과 도착을 넣으면 CAUTION부터 비행 순서대로 보여줍니다. ICAO, IATA, 공항명 모두 됩니다.','받을 비행기는 등록번호 숫자 4자리를 넣고 ‘도착 확인’을 누릅니다. 온라인에서만 열리고, 회사 운항정보가 우선입니다.']],
  ['TOOL',['용어는 코드 일부나 한글, 영어 뜻으로 찾습니다. 오른쪽 별을 누르면 ‘저장한 용어’에 모입니다.','NOTAM, SNOWTAM, ASHTAM, FPL 전문은 전체를 붙여넣어 주세요. 활주로 상태는 5/5/3처럼, 비행계획서는 장비 부분만 넣어도 됩니다.','시각은 UTC가 크게, 한국시간이 작게 보입니다.','읽지 못한 코드는 숨기지 않고 ‘해석 불가’로 표시합니다.','해석하려고 넣은 내용은 저장하거나 보내지 않습니다.']],
@@ -3646,7 +3647,7 @@ const lastUse=()=>{try{return +store.getItem('casenote-active')||0}catch(e){retu
 function stamp(){touched=Date.now();try{store.setItem('casenote-active',String(touched))}catch(e){}}
 function resetScreen(){
  const f=formNow;if(f){f.keep();formNow=null;f.off()}
- for(const k in stacks)stacks[k].length=0;okUndo.clear();opened=null;lockPw='';pick=logPick=null;blank();brief=['','',''];hl='';brAlt=false;brSec='';wordPage=0;try{store.removeItem('casenote-brief')}catch(e){}
+ for(const k in stacks)stacks[k].length=0;okUndo.clear();opened=null;pick=logPick=null;blank();brief=['','',''];hl='';brAlt=false;brSec='';wordPage=0;try{store.removeItem('casenote-brief')}catch(e){}
  for(const i of ['pane','dlg','expdlg','lkdlg','dpdlg','mvdlg'])if($(i).open)$(i).close();
  for(const i of ['q','apq','toolq'])$(i).value='';
  render();tab('airport');page.scrollTop=0;
