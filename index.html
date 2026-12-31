@@ -3,9 +3,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="casenote">
 <link rel="apple-touch-icon" href="icon.png">
 <title>casenote</title><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff"><style>
-/* 5.0 색: 강조색은 주간 주황, 야간 하늘색 하나. 누르는 글자 --tap, 선택 --act/--bar, 입력 중인 테두리 --edge. 주의(--warn/--wbar)는 주간과 야간 모두 주황 */
-:root{color-scheme:light;--bg:#fff;--ink:#14202e;--sub:#566577;--line:#b9e1f5;--rule:#aeb6bf;--tap:#d14900;--opt:#566577;--act:#d14900;--bar:#ff5000;--warn:#d14900;--wbar:#ff5000;--btn:#d14900;--on:#fff;--edge:#ff5000;--sel:#f6f7f8}
-:root[data-theme=dark]{color-scheme:dark;--veil:#2c2c2c;--bg:#141414;--ink:#ececec;--sub:#a8a8a8;--line:#303030;--rule:#565656;--tap:#6cc4ea;--opt:#b4b4b4;--act:#6cc4ea;--bar:#6cc4ea;--warn:#ff8a3d;--wbar:#ff8a3d;--btn:#6cc4ea;--on:#141414;--edge:#6cc4ea;--sel:#232323}
+/* 5.0 색: 선택과 막대, NEW는 --act/--bar, 누르는 글자는 --blue, 입력 중인 테두리는 --edge, 주의는 --warn. 주간에는 누르는 글자를 파랑으로 두어 주황(주의, 확인 필요)이 눈에 띄게 하고, 야간에는 주의만 주황 */
+:root{color-scheme:light;--bg:#fff;--ink:#14202e;--sub:#566577;--line:#b9e1f5;--rule:#aeb6bf;--blue:#00648f;--opt:#00648f;--act:#d14900;--bar:#ff5000;--warn:#d14900;--wbar:#ff5000;--btn:#d14900;--on:#fff;--sky:#3db7e4;--edge:#ff5000;--sel:#f6f7f8}
+:root[data-theme=dark]{color-scheme:dark;--veil:#2c2c2c;--bg:#141414;--ink:#ececec;--sub:#a8a8a8;--line:#303030;--rule:#565656;--blue:#6cc4ea;--opt:#b4b4b4;--act:#6cc4ea;--bar:#6cc4ea;--warn:#ff8a3d;--wbar:#ff8a3d;--btn:#6cc4ea;--on:#141414;--sky:#6cc4ea;--edge:#6cc4ea;--sel:#232323}
 /* 글자: 제목, 구역 제목, 본문, 작은 글자, 강조 본문, 앱 이름. 휴대폰은 한 단계 작게 */
 :root{--f1:26px;--f2:22px;--f3:18px;--f4:15px;--f5:20px;--f6:24px;--lh:1.55;--l:28px;--tp:14px}
 @media (max-width:599px),(max-height:479px){:root{--f1:22px;--f2:18px;--f3:16px;--f4:13px;--f5:17px;--f6:22px;--lh:1.6;--l:26px;--tp:15px}}
@@ -20,9 +20,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px;min-height:52px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--edge)}
 input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
-button:focus,summary:focus,a:focus{outline:none}html.kbd button:focus,html.kbd summary:focus,html.kbd a:focus,html.kbd input[type=checkbox]:focus{outline:2px solid var(--edge);outline-offset:1px}
+button:focus,summary:focus,a:focus{outline:none}html.kbd button:focus,html.kbd summary:focus,html.kbd a:focus,html.kbd input[type=checkbox]:focus{outline:2px solid var(--sky);outline-offset:1px}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.t{color:var(--tap);min-height:44px;flex:none}.t.g{color:var(--sub)}.t:disabled{color:var(--sub);cursor:default}
+.t{color:var(--blue);min-height:44px;flex:none}.t.g{color:var(--sub)}.t:disabled{color:var(--sub);cursor:default}
 .main{background:var(--btn);color:var(--on);font-weight:600;min-height:48px;border-radius:8px;padding:0 20px;text-align:center}
 .box{border:1px solid var(--line);min-height:48px;border-radius:8px;padding:0 18px;text-align:center}
 .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--sub);flex:none}.ib svg{width:22px;height:22px}
@@ -42,19 +42,19 @@ main{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:contain;pad
 .q textarea{display:block;padding:var(--tp) 50px var(--tp) 14px;line-height:var(--l);height:58px;min-height:58px;resize:none;overflow:auto}.q textarea.two{height:calc(var(--l)*2 + 30px);padding-bottom:0}
 .go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;border-bottom:1px solid var(--line);padding:6px 14px 6px 10px}
 .go::after,.tt::after{content:'';width:8px;height:8px;border:solid var(--sub);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
-.go>span{flex:1;min-width:0}.go em{font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go .nw{color:var(--tap);font-size:var(--f4);flex:none}.go .s{color:var(--sub);font-size:var(--f4)}
+.go>span{flex:1;min-width:0}.go em{font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go .nw{color:var(--act);font-size:var(--f4);flex:none}.go .s{color:var(--sub);font-size:var(--f4)}
 .go span>small{display:flex;justify-content:space-between;gap:12px;margin-top:1px}.go small i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go small i+i{flex:none}
 .num{font-style:normal;position:relative;top:.022em}
 .apn b{font-size:var(--f5)}.apn i{font-style:normal;color:var(--sub)}
 .go.low{font-size:var(--f4);color:var(--sub);min-height:48px;border:0}
 .sel{background:var(--sel);box-shadow:inset 4px 0 var(--bar)}
 .pk .go,#pbody .go,#toolout .go{padding-left:0}
-.go.ck::after{display:none}.go.ck::before{content:'';width:22px;height:22px;border:1px solid var(--sub);border-radius:6px;flex:none}.go.ck[aria-checked=true]::before{background:var(--tap);border-color:var(--tap);box-shadow:inset 0 0 0 4px var(--bg)}
-.td{display:block;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 6px}.td small{display:flex;justify-content:space-between;gap:12px}.td small b{color:var(--tap)}.td span{display:block;line-height:1.45;font-weight:600;margin-top:4px}
+.go.ck::after{display:none}.go.ck::before{content:'';width:22px;height:22px;border:1px solid var(--sub);border-radius:6px;flex:none}.go.ck[aria-checked=true]::before{background:var(--act);border-color:var(--act);box-shadow:inset 0 0 0 4px var(--bg)}
+.td{display:block;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 6px}.td small{display:flex;justify-content:space-between;gap:12px}.td small b{color:var(--blue)}.td span{display:block;line-height:1.45;font-weight:600;margin-top:4px}
 .pk{display:flex;gap:20px;height:50px;border-bottom:1px solid var(--line);padding:0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap;align-items:flex-start}.pk::-webkit-scrollbar{display:none}
 .pk>*{position:relative;height:44px;line-height:44px;font-size:var(--f4);color:var(--opt);flex:none}.pk>button::before{content:'';position:absolute;inset:0 -9px}.pk .on{color:var(--act);font-weight:600}.pk .on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--bar)}
 .pk label{display:flex;align-items:center;gap:7px}.pk label::before{content:'';order:2;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:3px}.pk select{position:absolute;inset:0;opacity:0;min-height:0;height:44px;padding:0;font-size:16px}
-.pk.big{margin-top:12px}.pk.big>*{font-size:var(--f3)}.pk.big .t{margin-left:auto;color:var(--tap)}#pbody .pk{padding:0;margin-top:14px}
+.pk.big{margin-top:12px}.pk.big>*{font-size:var(--f3)}.pk.big .t{margin-left:auto;color:var(--blue)}#pbody .pk{padding:0;margin-top:14px}
 .hd{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:14px;padding:0 10px;gap:12px}#pbody .hd{padding:0;margin-top:0;align-items:flex-end}
 .foot{font-size:var(--f4);color:var(--sub);padding:18px 10px 4px}.none{padding:16px 10px;color:var(--sub);font-size:var(--f4)}#pbody .none,#pbody .foot,#toolout .none,#toolout .foot,#toolout .hd{padding-left:0}#toolout .hd{margin-top:0;padding-right:0}
 .pg{display:flex;justify-content:center;align-items:center;gap:24px;min-height:60px}
@@ -65,7 +65,7 @@ dialog{color:var(--ink);background:var(--bg)}dialog::backdrop{background:rgba(0,
 #pane:not(.wide){position:fixed;inset:0;width:100%;height:100%}
 #pbody{max-width:792px;margin:auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
 .hr{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;min-height:52px;padding-top:env(safe-area-inset-top)}.hr .ib{margin-right:-11px}.c{font-size:var(--f4);color:var(--sub)}
-.back{color:var(--tap);min-height:44px;display:flex;align-items:center;gap:8px}.back::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:3px}
+.back{color:var(--blue);min-height:44px;display:flex;align-items:center;gap:8px}.back::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:3px}
 .tl{display:flex;align-items:flex-start;gap:4px 8px}.tl h2{min-width:0}.tl{--mid:calc((var(--f1)*1.3 - 44px)/2)}.tl .t{margin:var(--mid) 0 var(--mid) auto}.tl .st{margin-left:-10px}.tl .rv{margin-left:-6px}.st{margin:var(--mid) 0;color:var(--sub)}.st[aria-pressed=true]{color:var(--act)}.st[aria-pressed=true] svg{fill:currentColor}
 .x{white-space:pre-wrap;margin-top:10px}.x.l{font-size:var(--f5)}
 .ct{border-left:4px solid var(--wbar);padding:2px 0 2px 14px;margin:18px 0}.ct h3{color:var(--warn);border:0;margin:0;padding:0}
@@ -94,7 +94,7 @@ details ul{margin:0 0 16px;padding-left:20px}details li{margin:6px 0}.lg .en{bor
 .ta{position:relative;display:block}.ta textarea{display:block;resize:none;field-sizing:content;min-height:var(--h,148px);padding-bottom:30px}.cn{position:absolute;right:0;bottom:0;width:44px;height:44px;cursor:nwse-resize;touch-action:none;color:var(--sub)}.cn svg{position:absolute;right:6px;bottom:6px;width:16px;height:16px}
 .no{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:8px;margin-top:4px;font-size:var(--f3);color:var(--ink)}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.ch button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font-size:var(--f4);color:var(--ink)}.ch .on{color:var(--act);font-weight:600;box-shadow:inset 0 0 0 1px var(--bar);border-color:var(--bar)}
-.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:0 12px}.fc .ag label{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;color:var(--ink)}.ag input{width:20px;min-height:0;height:20px;margin:0;flex:none;accent-color:var(--tap)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:0 12px}.fc .ag label{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;color:var(--ink)}.ag input{width:20px;min-height:0;height:20px;margin:0;flex:none;accent-color:var(--act)}
 .ad{display:flex;gap:10px;align-items:center;margin-top:4px}
 .pre{white-space:pre-wrap;border-left:1px solid var(--rule);padding-left:12px;margin-top:4px;max-height:40vh;overflow:auto}
 .pop{border:0;border-radius:12px;width:min(420px,calc(100vw - 32px));padding:20px}.pop .hd{padding:0;margin:0 0 6px}.pop .hd .ib{margin-right:-11px}.pop h2{font-size:var(--f2)}.pop label{display:block;font-size:var(--f4);color:var(--sub);margin-top:12px}.pop label input{margin-top:4px;font-size:var(--f3);color:var(--ink)}.pop .main{width:100%;margin-top:18px}
@@ -120,13 +120,13 @@ html.home .fb,html.home #pane:not(.wide) .hr{padding-top:calc(env(safe-area-inse
 @media (max-width:339px){.tl .t{font-size:var(--f4)}}
 @media (max-width:359px){.pk{gap:16px}.g3 b{font-size:36px}.g3 div{padding:12px 8px}}
 
-.go.wrap em{white-space:normal}.go.wrap em b{margin-right:10px}.go.wrap span>small{display:block}.gap{height:8px}.empty{display:none}h3 small{overflow-wrap:anywhere}a{color:var(--tap)}.eq small{display:inline}.kv small+small{margin-top:0}
+.go.wrap em{white-space:normal}.go.wrap em b{margin-right:10px}.go.wrap span>small{display:block}.gap{height:8px}.empty{display:none}h3 small{overflow-wrap:anywhere}a{color:var(--blue)}.eq small{display:inline}.kv small+small{margin-top:0}
 .x small{display:inline-block}
 @media (min-width:1000px) and (orientation:landscape){.empty{display:block;padding-left:0}}
 #notice:not(:empty){margin-bottom:12px}
 @media not all and (min-width:1000px) and (orientation:landscape){#toolbox .go,#toolbox .foot{padding-left:0}}
-.door h3,.hb{display:flex;justify-content:space-between;align-items:center;gap:16px}.door h3 small{margin:0}.door h3 span,.hb span{display:flex;gap:20px;flex:none;font-size:var(--f3);font-weight:400;margin:-8px 0}.door .box{width:100%;min-height:56px;margin-top:12px;color:var(--tap);font-weight:600}.door p{margin:0;padding:12px 0}
-.pop .keep{display:flex;gap:12px;margin-top:16px;min-height:44px;cursor:pointer}.pop .keep input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;min-height:0;padding:0;margin:1.5px 0 0;border:1.5px solid var(--sub);border-radius:6px;display:grid;place-items:center}.keep input:checked{background:var(--tap);border-color:var(--tap)}.keep input:checked::after{content:'';width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}.keep span{font-size:var(--f3);color:var(--ink);line-height:1.5}.keep small{display:block}
+.door h3,.hb{display:flex;justify-content:space-between;align-items:center;gap:16px}.door h3 small{margin:0}.door h3 span,.hb span{display:flex;gap:20px;flex:none;font-size:var(--f3);font-weight:400;margin:-8px 0}.door .box{width:100%;min-height:56px;margin-top:12px;color:var(--blue);font-weight:600}.door p{margin:0;padding:12px 0}
+.pop .keep{display:flex;gap:12px;margin-top:16px;min-height:44px;cursor:pointer}.pop .keep input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;min-height:0;padding:0;margin:1.5px 0 0;border:1.5px solid var(--sub);border-radius:6px;display:grid;place-items:center}.keep input:checked{background:var(--act);border-color:var(--act)}.keep input:checked::after{content:'';width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}.keep span{font-size:var(--f3);color:var(--ink);line-height:1.5}.keep small{display:block}
 .pop input:disabled{opacity:.5}
 .g3 p{margin-top:4px}@media (max-width:599px){.g3 p{font-size:var(--f4)}}
 /* 용어 줄 */
@@ -161,9 +161,9 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 .pad ol{list-style:none;padding:0;margin:auto 0 0;height:193px;min-height:109px;display:flex;flex-direction:column}.pad ol li{flex:1;min-height:0}
 .pad ol button{display:flex;align-items:center;gap:14px;width:100%;height:100%;border-bottom:1px solid var(--line);font-size:24px;line-height:1.2;font-weight:600}
 .pad ol span{min-width:0;white-space:pre;overflow:hidden;text-overflow:ellipsis}.pad ol i{font-style:normal;font-weight:400;font-size:15px;color:var(--sub);width:12px;flex:none}.pad.del ol i{color:var(--act);font-weight:600}
-.sp{display:block;flex:none;height:56px;margin:8px 0 24px;padding:0 14px;border:1px solid var(--edge);border-radius:8px;font-size:var(--fs);line-height:54px;font-weight:600;white-space:pre;overflow:hidden}
+.sp{display:block;flex:none;height:56px;margin:8px 0 24px;padding:0 14px;border:1px solid var(--sky);border-radius:8px;font-size:var(--fs);line-height:54px;font-weight:600;white-space:pre;overflow:hidden}
 @media (min-height:760px){.sp{height:64px;margin:16px 0 32px;line-height:62px}}
-.sp::after{content:'';display:inline-block;width:3px;height:36px;margin-left:3px;vertical-align:-6px;background:var(--tap)}.pad.del .sp{color:var(--act)}.pad.del .sp::after{display:none}
+.sp::after{content:'';display:inline-block;width:3px;height:36px;margin-left:3px;vertical-align:-6px;background:var(--blue)}.pad.del .sp{color:var(--act)}.pad.del .sp::after{display:none}
 .keys{flex:none;display:grid;grid-template-columns:repeat(2,var(--k)) calc(var(--k) + var(--g)*.5) repeat(5,var(--k));grid-template-rows:repeat(6,var(--k));gap:var(--g)}
 .keys button{position:relative;display:grid;place-items:center;width:var(--k);height:var(--k);border:1px solid var(--line);border-radius:8px;background:var(--key);color:var(--ink);font-size:24px;line-height:1;text-align:center}
 /* 키 사이 빈 곳은 가까운 키가 눌립니다. */
@@ -173,7 +173,7 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 
 .go>.no0{flex:none;white-space:nowrap}
 /* 출발과 도착 사이 바꾸기 버튼: 그림은 22, 누르는 자리는 44×52 */
-.br label:nth-of-type(3){grid-column:1}.br .sw{align-self:end;height:52px;display:grid;place-items:center;color:var(--tap);border-radius:8px}.br .sw svg{width:22px;height:22px}
+.br label:nth-of-type(3){grid-column:1}.br .sw{align-self:end;height:52px;display:grid;place-items:center;color:var(--blue);border-radius:8px}.br .sw svg{width:22px;height:22px}
 #mvl .go{padding-left:0}#mvdlg .m{margin-top:14px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-q" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-s" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-w" viewBox="0 0 24 24"><path d="M4 8.5h15M15.5 5l3.5 3.5-3.5 3.5M20 15.5H5M8.5 12L5 15.5 8.5 19"/></symbol><symbol id="i-c" viewBox="0 0 16 16"><path d="M15 3L3 15M15 9l-6 6"/></symbol></svg>
@@ -201,7 +201,7 @@ input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-widt
 <script>
 /* 내용도 줄 번호도 없는 오류는 앱 밖(확장 프로그램 등)에서 난 것이라 띄우지 않습니다. */
 addEventListener('error',e=>{if(!e.lineno&&!e.filename&&/^Script error\.?$/i.test(e.message))return;const x=document.getElementById('err');if(x){x.hidden=false;x.textContent='오류: '+e.message+' ('+e.lineno+')'}});
-const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(p)';
+const KEY='casenote-v1',$=id=>document.getElementById(id),VER='5.0(a)';
 const P=['지상','이륙','상승','순항','강하','접근','착륙','기타'],S=['Engine','Hydraulic','Electrical','Fuel','Flight Control','Landing Gear','Air Conditioning & Pressurization','Flight Instrument','Navigation & Communication','Cabin & Passenger','Weather','Other'];
 const F=[['title','제목'],['month','발생 월'],['phase','비행단계',P],['system','계통',S],['body','상황',0],['fix','조치',0],['ref','관련근거',0],['lesson','기타',0]];
 const OLD={'엔진':'Engine','유압':'Hydraulic','전기':'Electrical','연료':'Fuel','비행조종':'Flight Control','착륙장치':'Landing Gear','여압·공조':'Air Conditioning & Pressurization','화재':'Other','항법·통신':'Navigation & Communication','객실·승객':'Cabin & Passenger','기상':'Weather','기타':'Other'};
@@ -3726,7 +3726,7 @@ ACT.memoclear=()=>{const m=memoGet();if((m.s||m.l.some(Boolean))&&!confirm('메�
 function memoTurn(){if(wide()){if(memoBack&&tabNow==='tool'&&!cur())go('memo',1);memoBack=false}else if(cur()?.k==='memo'){memoBack=true;shut()}}
 
 PAGES.help=()=>({t:'사용법',h:'<h2>사용법</h2>'+[
- ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','보고 있는 메뉴를 다시 누르면 맨 위로 올라가고, 이미 맨 위면 그 메뉴의 첫 화면으로 돌아갑니다. 검색어와 필터는 지워집니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','주간의 주황 글자와 야간의 하늘색 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
+ ['기본 표시',['상세 화면을 오른쪽으로 밀면 이전 화면으로 돌아갑니다.','보고 있는 메뉴를 다시 누르면 맨 위로 올라가고, 이미 맨 위면 그 메뉴의 첫 화면으로 돌아갑니다. 검색어와 필터는 지워집니다.','<b>›</b>는 눌러서 더 볼 내용이 있는 줄, <b>⌄</b>는 아래로 펼치는 줄입니다.','파란 글자는 누를 수 있고, 회색 글자는 읽는 정보입니다.','검색은 입력하는 대로 바로 됩니다. X나 ‘닫기’를 누르면 검색어와 필터가 지워지고 첫 화면으로 돌아갑니다.']],
  ['FOR 사례',['‘전체 보기’에서 비행단계, 계통, 월로 좁힐 수 있습니다.','보고서와 용어는 누구나 고칠 수 있고, 삭제는 작성자와 관리자만 합니다.','오늘의 사례는 한국시간 0시와 12시에 바뀝니다.']],
  ['AIRPORT 팁과 후기',['공항을 고르면 CAUTION이 맨 위에 보입니다.','›가 있는 팁은 원문이 따로 있습니다. ›가 없는 팁은 보이는 글이 전부이고, 글을 누르면 작성자와 수정이 나옵니다.','1년 넘게 확인하지 않은 팁에는 ‘확인 필요’가 붙습니다. 내용이 맞으면 옆의 ‘지금도 맞아요’를 눌러 주세요. 공항 화면을 나가기 전에는 되돌릴 수 있습니다.','후기는 제목과 내용만 써도 됩니다. 나눠 쓰고 싶으면 아래 항목을 누르세요.','후기를 읽다가 ‘팁으로 추가’를 누르면 내용을 줄여 공항 팁에 넣을 수 있습니다. 누구나 할 수 있고, 후기 원문은 그대로 남습니다.','CAUTION이나 짧은 팁도 후기에 쓴 뒤 ‘팁으로 추가’에서 분류를 고르면 됩니다.','DOOR는 번호 4자리를 넣어야 보이고, 그 화면을 벗어나면 다시 잠깁니다. 5번 틀리면 잠시 기다려야 합니다. 넣고 고치는 것은 관리자만 합니다.','팁은 작성자와 관리자만 고칩니다. 삭제, 요약하기, 노트로 옮기기는 수정 화면 아래에 있습니다.',...(me.admin?['관리자는 수정 화면 아래 ‘옮기기’로 공항 팁, 운항노트, 후기 사이에서 글을 옮깁니다.']:[])]],
  ['운항노트',['여러 공항에 함께 쓰는 팁입니다. 지역이나 공항을 골라 두면 그 공항 화면과 브리핑에 보입니다.','적용 공항은 누구나 바꿀 수 있습니다.']],
