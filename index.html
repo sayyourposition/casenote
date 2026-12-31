@@ -88,6 +88,9 @@ details ul{margin:0 0 16px;padding-left:20px}details li{margin:6px 0}.lg .en{bor
 .fb,.fc,.fr{width:100%;max-width:1152px;margin:0 auto;padding:0 16px}.fb{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding-top:env(safe-area-inset-top)}.fb .ib{margin-right:-11px}
 .fc{flex:1;overflow:hidden auto;overscroll-behavior:contain;padding-bottom:20px}.warn{border-left:4px solid var(--wbar);padding:0 0 0 12px;font-size:var(--f4);color:var(--sub);margin:4px 0 8px}
 .fr{border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.fr>span{margin-right:auto;display:flex;flex-wrap:wrap;gap:0 18px}
+/* 휴대폰은 쓸 자리가 좁아 저장을 맨 위 닫기 옆에 두고 아래 줄을 없앱니다. */
+.up,.fe{display:none}
+@media (max-width:599px),(max-width:999px) and (max-height:500px){.fr{display:none}.fb{gap:12px;border-bottom:1px solid var(--line)}.fb h2{flex:1;min-width:0;text-wrap:balance}html.home .fb{padding-bottom:8px}.up{display:block;flex:none;position:relative;min-height:36px;padding:0 16px}.up::after{content:'';position:absolute;inset:-4px 0}.fe{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:24px}.fc{padding-top:8px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 .fc label,.lb{display:block;font-size:var(--f4);color:var(--sub);margin-top:14px}.fc label>input,.fc label>select,.ta{margin-top:4px;font-size:var(--f3);color:var(--ink)}
 .cols{display:flex;flex-direction:column}.cols.rf>div:last-child{order:-1}
 @media (min-width:800px){.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 28px}.cols.rf>div:last-child{order:0}.cols.one{display:block}}
@@ -629,11 +632,11 @@ const months=f=>{for(const x of f.querySelectorAll('input[type=month]')){
  if(!x.say){const w=document.createElement('span'),t=document.createElement('span');w.className='mo';x.before(w);w.append(t,x);x.say=()=>{t.textContent=ym(x.value)||'선택 안 함'};
   x.addEventListener('input',x.say);x.addEventListener('change',x.say);x.addEventListener('click',()=>{if(matchMedia('(pointer:fine)').matches)try{x.showPicker()}catch(e){}})}
  x.say()}};
-/* o: key 임시 저장 이름, label 알림에 쓸 이름, args 다시 열 때 쓸 값, old 고치기 전 글, left/right 입력칸, side 왼쪽 아래 버튼, extra 입력칸이 아닌 선택, submit 저장(true면 닫기) */
+/* o: key 임시 저장 이름, label 알림에 쓸 이름, args 다시 열 때 쓸 값, old 고치기 전 글, left/right 입력칸, side 삭제 같은 버튼(휴대폰은 글 맨 끝, 아이패드는 왼쪽 아래), extra 입력칸이 아닌 선택, submit 저장(true면 닫기) */
 function form(o,d){
- const f=$('form'),had=allDrafts()[o.key];
+ const f=$('form'),had=allDrafts()[o.key],side=(o.side||[]).map(([t],i)=>`<button type="button" class="t g" data-side="${i}">${t}</button>`).join('');
  if(!d&&had&&had.me===me.id){if(confirm('쓰던 글이 있습니다. 이어서 쓸까요?\n취소하면 쓰던 글은 지워집니다.'))return openDraft(o.key);dropDraft(o.key)}
- f.innerHTML=`<div class="fb"><h2>${o.title}</h2><button type="button" class="ib" id="x" aria-label="닫기">${ic('x')}</button></div><div class="fc">${o.warn?`<p class="warn">${o.warn}</p>`:''}<div class="cols${o.right?(o.rf?' rf':''):' one'}"><div>${o.left}</div>${o.right?`<div>${o.right}</div>`:''}</div></div><div class="fr"><span>${(o.side||[]).map(([t],i)=>`<button type="button" class="t g" data-side="${i}">${t}</button>`).join('')}</span><button class="main">${o.ok||'저장'}</button><button type="button" class="box" id="cancel">취소</button></div>`;
+ f.innerHTML=`<div class="fb"><h2>${o.title}</h2><button class="main up">${o.ok||'저장'}</button><button type="button" class="ib" id="x" aria-label="닫기">${ic('x')}</button></div><div class="fc">${o.warn?`<p class="warn">${o.warn}</p>`:''}<div class="cols${o.right?(o.rf?' rf':''):' one'}"><div>${o.left}</div>${o.right?`<div>${o.right}</div>`:''}</div>${side?`<div class="fe">${side}</div>`:''}</div><div class="fr"><span>${side}</span><button class="main">${o.ok||'저장'}</button><button type="button" class="box" id="cancel">취소</button></div>`;
  f.onclick=f.onchange=f.oninput=null;
  const own=me.id,snap=()=>JSON.stringify([[...new FormData(f)],o.extra?o.extra.get():0]),st=formNow={key:o.key,busy:false};
  for(const t of f.querySelectorAll('textarea'))corner(t,o.key.split('|')[0]+'.'+t.name);
@@ -687,18 +690,34 @@ function reveal(line){
  let a=r.top-28,z=r.bottom+12;if(z-a>hi-lo){a=r.top;z=r.bottom}
  if(area&&(line||z-a>hi-lo)){const [y,h]=caretY(e),g=Math.max(0,Math.min(12,(hi-lo-h)/2));a=r.top+y-g;z=r.top+y+h+g}
  const d=z>hi?Math.min(z-hi,a-lo):a<lo?a-lo:0;if(Math.abs(d)<1)return;
- if(pop)pop.style.translate=`0 ${(parseFloat(pop.style.translate.split(' ')[1])||0)-d}px`;else s.scrollTop+=d}
+ if(pop)pop.style.translate=`0 ${(parseFloat(pop.style.translate.split(' ')[1])||0)-d}px`;else{s.scrollTop+=d;moved=s}}
 /* 아이폰은 키보드가 올라오는 동안 화면 크기를 여러 번 바꾸고, 마지막 크기를 resize가 아닌 scroll로 알리기도 합니다.
    그래서 알림 종류를 가리지 않고 크기가 바뀐 것을 보고, 자리가 잡힐 때까지 1.5초 동안 다시 맞춥니다. 손으로 넘기면 바로 멈춥니다. */
 let setT,setEnd=0,seenH=0,seenY=0;
 function sizeNow(){const v=window.visualViewport;if(!v||(v.height===seenH&&v.offsetTop===seenY))return false;
  const s=document.documentElement.style,h=v.height!==seenH;seenH=v.height;seenY=v.offsetTop;s.setProperty('--vh',seenH+'px');s.setProperty('--vt',seenY+'px');return h}
 function settle(wait=0){clearTimeout(setT);setEnd=Date.now()+1500;setT=setTimeout(step,wait)}
-function step(){if(sizeNow())setEnd=Date.now()+1500;if(!typing())return;reveal();if(Date.now()<setEnd)setT=setTimeout(step,80)}
+function step(){if(sizeNow())setEnd=Date.now()+1500;if(!typing())return;reveal();const left=setEnd-Date.now();if(moved&&left<900)resync();if(left>0)setT=setTimeout(step,80);else trim()}
 function sized(){if(!sizeNow())return;if(typing()){reveal();settle(80)}else document.querySelectorAll('.pop').forEach(p=>p.style.translate='')}
 for(const t of ['touchstart','touchmove','wheel'])document.addEventListener(t,()=>clearTimeout(setT),{passive:true,capture:true});
-/* 누른 자리로 커서가 옮겨진 뒤에 맞춥니다. */
-document.addEventListener('focusin',()=>{if(typing())settle(120)});
+/* 키보드가 올라온 뒤에 옮기면 아이폰에서 화면에 반영되지 않는 일이 있어, 올라오기 전에 쓸 칸을 작성창 위쪽으로 먼저 옮깁니다.
+   키보드 크기나 알림 순서와 상관없이 보이게 하려는 것입니다. 아래 내용이 짧아 다 올라가지 못하면 쓰는 동안만 아래에 빈 자리를 둡니다. */
+function lead(e){
+ const s=e.closest('.fc');if(!s||!matchMedia('(pointer:coarse)').matches||window.visualViewport?.scale>1.05)return;
+ const t=s.getBoundingClientRect().top,r=e.getBoundingClientRect(),safe=innerHeight*.4,long=e.tagName==='TEXTAREA'&&r.height+40>safe-t;let z=r.bottom+12;
+ if(long){const [y,h]=caretY(e);z=r.top+y+h+12}
+ const up=r.top-28-t,d=z>safe?(long?Math.max(up,z-safe):z-safe):up<0?up:0;if(!d)return;
+ const y=s.scrollTop+d;room(s,y);s.scrollTop=y}
+/* 아래에 두는 빈 자리: y까지 올라갈 만큼만 둡니다. */
+function room(s,y){s.style.paddingBottom='';const gap=y+s.clientHeight-s.scrollHeight;if(gap>0)s.style.paddingBottom=parseFloat(getComputedStyle(s).paddingBottom)+Math.ceil(gap)+'px'}
+/* 자리가 잡히면 빈 자리를 지금 위치에 필요한 만큼만 남기고, 다 쓰면 없앱니다. */
+function trim(){for(const s of document.querySelectorAll('.fc'))if(s.style.paddingBottom){const y=s.scrollTop;if(typing()){room(s,y);if(s.scrollTop!==y)s.scrollTop=y}else s.style.paddingBottom=''}}
+/* 키보드가 움직이는 동안 옮긴 위치가 아이폰 화면에 빠졌을 수 있어, 다 멈춘 뒤 1px 움직였다 되돌려 다시 알립니다. */
+let moved=null;
+function resync(){const s=moved,y=s.scrollTop,y1=y>0?y-1:y+1;moved=null;s.scrollTop=y1;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(Math.abs(s.scrollTop-y1)<1)s.scrollTop=y}))}
+/* 글이 있는 칸을 직접 누르면, 누른 자리로 커서가 옮겨진 뒤에 맞춥니다. */
+document.addEventListener('focusin',()=>{const e=typing();if(!e)return;if(!e.value)lead(e);settle(120)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())trim()},300));
 document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'&&e.target.closest('.fc'))reveal(true)});
 document.addEventListener('close',e=>{if(e.target.matches('.pop'))e.target.style.translate=''},true);
 if(window.visualViewport){visualViewport.addEventListener('resize',sized);visualViewport.addEventListener('scroll',sized)}
@@ -915,7 +934,7 @@ function editReview(t={},icao='',d,mv){
    +'<div class="lb">항목별로 나눠 쓰기 (선택)</div><div class="ch">'+ITEMS.map(([n],i)=>`<button type="button" data-it="${i}" aria-controls="it${i}">${n}</button>`).join('')+'</div>'
    +ITEMS.map(([n,h],i)=>area(n,'it'+i,parts.get(n)||'',`data-h="96" placeholder="${h}"`+(n===METAR?' autocapitalize="characters" autocorrect="off" spellcheck="false"':'')).replace('<label>',`<label id="it${i}" hidden>`)).join(''),
   after:f=>{ITEMS.forEach((_,i)=>show(i,false));full();port();if(ask)f.elements.namedItem('icao').addEventListener('input',port);
-   f.onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;const i=+b.dataset.it,x=f.elements.namedItem('it'+i);if($('it'+i).hidden||x.value.trim()){show(i,true);x.focus()}else show(i,false)}},
+   f.onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;const i=+b.dataset.it,x=f.elements.namedItem('it'+i);if($('it'+i).hidden||x.value.trim()){show(i,true);lead(x);x.focus()}else show(i,false)}},
   extra:{get:()=>1,set:()=>{full();port()}},right:(from?'<div class="acw">'+inp(...ICAO,code,ICAOA)+'</div>':'')+inp('확인한 월','month',t.month||(t.id?'':thisMonth()),'type="month"')+(from?movedBy(src):byline(author)),
   submit:x=>{const its=ITEMS.map(([n],i)=>[n,x['it'+i]]);ITEMS.forEach((_,i)=>delete x['it'+i]);x.orig=rvJoin(x.orig,its);
    if(!x.rtitle.trim()||!x.orig)return alert('제목과 내용을 입력해 주세요.');
